@@ -19,7 +19,7 @@ export function AboutContent() {
             <p className="text-eyebrow text-gold-600">
               {t("Tentang Kami · Sejak 2017", "About Us · Since 2017")}
             </p>
-            <h1 className="text-hero mt-3 text-navy-900">
+            <h1 className="text-hero mt-3 text-gold-900">
               {t(
                 "Dari Padang Membawa Rempah Indonesia ke Dunia.",
                 "From Padang, Bringing Indonesian Spices to the World."
@@ -38,7 +38,7 @@ export function AboutContent() {
               <PillLink
                 href={siteConfig.media.publicProfilePdfUrl}
                 external
-                variant="navy"
+                variant="deep"
                 size="lg"
               >
                 <FileDown className="h-4 w-4" aria-hidden="true" />
@@ -48,7 +48,7 @@ export function AboutContent() {
               </PillLink>
             ) : (
               <div className="inline-flex flex-col rounded-3xl border border-dashed border-black/15 bg-surface-warm px-5 py-3.5 text-left">
-                <span className="inline-flex items-center gap-2 text-xs font-bold text-navy-900">
+                <span className="inline-flex items-center gap-2 text-xs font-bold text-gold-900">
                   <FileDown className="h-4 w-4 text-gold-600" aria-hidden="true" />
                   {t("Company Profile Publik (PDF)", "Public Company Profile (PDF)")}
                 </span>
@@ -64,7 +64,7 @@ export function AboutContent() {
         </div>
 
         {/* Visi */}
-        <div className="on-dark minang-pattern-dark mt-10 rounded-[32px] bg-navy-900 p-7 text-white sm:p-10">
+        <div className="on-dark minang-pattern-dark mt-10 rounded-[32px] bg-gold-900 p-7 text-white sm:p-10">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-eyebrow text-gold-400">
@@ -88,7 +88,7 @@ export function AboutContent() {
           <p className="text-eyebrow text-gold-600">
             {t("Perjalanan Kami", "Our Journey")}
           </p>
-          <h2 className="text-section mt-2 text-navy-900">
+          <h2 className="text-section mt-2 text-gold-900">
             {t("Tonggak Sejarah 2017–2026", "Milestones 2017–2026")}
           </h2>
 
@@ -101,7 +101,7 @@ export function AboutContent() {
                 <span className="tabular-nums font-display text-2xl font-bold text-spice-700">
                   {item.year}
                 </span>
-                <h3 className="mt-2 text-base font-bold text-navy-900">
+                <h3 className="mt-2 text-base font-bold text-gold-900">
                   {t(item.titleId, item.titleEn)}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
@@ -115,11 +115,11 @@ export function AboutContent() {
         {/* Manajemen (Honest Placeholder tanpa nama fiktif) */}
         <section className="mt-14 rounded-[28px] border border-black/6 bg-surface-warm p-6 sm:p-8">
           <div className="flex items-start gap-3.5">
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy-900 text-gold-400">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold-900 text-gold-400">
               <Users className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <h2 className="font-display text-2xl font-semibold text-navy-900">
+              <h2 className="font-display text-2xl font-semibold text-gold-900">
                 {t("Tim & Manajemen", "Team & Leadership")}
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-secondary">
@@ -138,7 +138,7 @@ export function AboutContent() {
             <Globe2 className="h-4 w-4" aria-hidden="true" />
             <span>{t("Diplomasi Kuliner", "Culinary Diplomacy")}</span>
           </div>
-          <h2 className="text-section mt-2 text-navy-900">
+          <h2 className="text-section mt-2 text-gold-900">
             {t("Sorotan Media & Kurasi Nasional", "Media Spotlights & National Curations")}
           </h2>
 
@@ -151,7 +151,7 @@ export function AboutContent() {
                 <p className="text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-gold-600">
                   {t(item.tagId, item.tagEn)}
                 </p>
-                <h3 className="mt-2 font-display text-xl font-bold text-navy-900">
+                <h3 className="mt-2 font-display text-xl font-bold text-gold-900">
                   {item.title}
                 </h3>
                 <p className="mt-1 text-xs font-semibold text-ink-secondary">

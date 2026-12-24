@@ -102,7 +102,7 @@ export function CatalogClient() {
           <p className="text-eyebrow text-gold-600">
             {t("Katalog Resmi · Showcase Only", "Official Catalog · Showcase Only")}
           </p>
-          <h1 className="text-hero mt-3 text-navy-900">
+          <h1 className="text-hero mt-3 text-gold-900">
             {t("Semua Produk KATUJU", "All KATUJU Products")}
           </h1>
           <p className="mt-4 text-base leading-relaxed text-ink-secondary sm:text-lg">
@@ -131,7 +131,7 @@ export function CatalogClient() {
                   "Search beef, vegan, kids, hampers..."
                 )}
                 aria-label={t("Cari produk", "Search products")}
-                className="min-h-11 w-full rounded-full border border-black/10 bg-canvas pr-10 pl-11 text-sm text-ink-primary placeholder:text-ink-secondary/75 focus:border-navy-900"
+                className="min-h-11 w-full rounded-full border border-black/10 bg-canvas pr-10 pl-11 text-sm text-ink-primary placeholder:text-ink-secondary/75 focus:border-gold-900"
               />
               {searchQuery && (
                 <button
@@ -167,7 +167,7 @@ export function CatalogClient() {
                       "min-h-9 rounded-full px-3.5 text-xs font-bold transition-colors",
                       active
                         ? "bg-spice-700 text-white"
-                        : "bg-surface-warm text-navy-900 hover:bg-surface-sand"
+                        : "bg-surface-warm text-gold-900 hover:bg-surface-sand"
                     )}
                   >
                     {brand === "SEMUA" ? t("Semua Merek", "All Brands") : brand}
@@ -196,14 +196,14 @@ export function CatalogClient() {
                     "relative min-h-10 rounded-full px-4 text-[0.8125rem] font-semibold transition-colors",
                     active
                       ? "text-white"
-                      : "border border-black/8 bg-surface-warm text-navy-900 hover:bg-surface-sand"
+                      : "border border-black/8 bg-surface-warm text-gold-900 hover:bg-surface-sand"
                   )}
                 >
                   {active && (
                     <motion.span
                       layoutId="catalogPageFilterPill"
                       transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-navy-900"
+                      className="absolute inset-0 rounded-full bg-gold-900"
                     />
                   )}
                   <span className="relative z-10">
@@ -222,7 +222,7 @@ export function CatalogClient() {
         >
           <p className="tabular-nums">
             {t("Menampilkan", "Showing")}{" "}
-            <strong className="text-navy-900">
+            <strong className="text-gold-900">
               {filteredProducts.length > PRODUCTS_PER_PAGE
                 ? `${pageStart + 1}–${pageStart + pagedProducts.length}`
                 : filteredProducts.length}
@@ -268,7 +268,7 @@ export function CatalogClient() {
               onClick={() => goToPage(currentPage - 1)}
               disabled={currentPage === 1}
               aria-label={t("Halaman sebelumnya", "Previous page")}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/8 bg-surface-warm text-navy-900 transition-colors hover:bg-surface-sand disabled:pointer-events-none disabled:opacity-40"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/8 bg-surface-warm text-gold-900 transition-colors hover:bg-surface-sand disabled:pointer-events-none disabled:opacity-40"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -292,8 +292,8 @@ export function CatalogClient() {
                   className={cn(
                     "inline-flex h-10 min-w-10 items-center justify-center rounded-full px-3 text-sm font-bold tabular-nums transition-colors",
                     item === currentPage
-                      ? "bg-navy-900 text-white"
-                      : "border border-black/8 bg-surface-warm text-navy-900 hover:bg-surface-sand"
+                      ? "bg-gold-900 text-white"
+                      : "border border-black/8 bg-surface-warm text-gold-900 hover:bg-surface-sand"
                   )}
                 >
                   {item}
@@ -306,7 +306,7 @@ export function CatalogClient() {
               onClick={() => goToPage(currentPage + 1)}
               disabled={currentPage === totalPages}
               aria-label={t("Halaman berikutnya", "Next page")}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/8 bg-surface-warm text-navy-900 transition-colors hover:bg-surface-sand disabled:pointer-events-none disabled:opacity-40"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/8 bg-surface-warm text-gold-900 transition-colors hover:bg-surface-sand disabled:pointer-events-none disabled:opacity-40"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -315,7 +315,7 @@ export function CatalogClient() {
 
         {filteredProducts.length === 0 && (
           <div className="mt-8 rounded-[28px] border border-dashed border-black/15 bg-surface p-10 text-center">
-            <h2 className="font-display text-2xl font-semibold text-navy-900">
+            <h2 className="font-display text-2xl font-semibold text-gold-900">
               {activeBrand === "MAMBUMI"
                 ? t(
                     "SKU MAMBUMI Sedang Dalam Konfirmasi",
@@ -340,7 +340,7 @@ export function CatalogClient() {
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-navy-900 px-6 text-sm font-semibold text-white hover:bg-navy-700"
+              className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-gold-900 px-6 text-sm font-semibold text-white hover:bg-gold-700"
             >
               {t("Tampilkan Semua Produk", "Show All Products")}
             </button>
@@ -349,7 +349,7 @@ export function CatalogClient() {
 
         {/* Catatan konfirmasi data KKI */}
         <div className="mt-10 rounded-3xl border border-black/6 bg-surface-warm p-5 text-xs leading-relaxed text-ink-secondary sm:text-[0.8125rem]">
-          <p className="font-bold text-navy-900">
+          <p className="font-bold text-gold-900">
             {t("Catatan Data Katalog Awal (KKI 2026)", "Initial Catalog Note (KKI 2026)")}
           </p>
           <p className="mt-1">

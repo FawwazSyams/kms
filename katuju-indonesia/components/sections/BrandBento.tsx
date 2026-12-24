@@ -20,7 +20,7 @@ export function BrandBento() {
             <p className="text-eyebrow text-gold-600">
               {t("Ekosistem Merek", "Brand Ecosystem")}
             </p>
-            <h2 className="text-section mt-2 text-navy-900">
+            <h2 className="text-section mt-2 text-gold-900">
               {t("Tiga Lini Cita Rasa Nusantara", "Three Pillars of Nusantara Flavor")}
             </h2>
           </div>
@@ -69,7 +69,7 @@ export function BrandBento() {
             </Link>
           </motion.div>
 
-          {/* BARANUSA: Kartu Navy col-span-12 lg:col-span-5 */}
+          {/* BARANUSA: Kartu Gold Gelap col-span-12 lg:col-span-5 */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -79,7 +79,7 @@ export function BrandBento() {
           >
             <Link
               href={`/produk?brand=${baranusa.filterQuery}`}
-              className="on-dark group minang-pattern-dark relative flex h-full min-h-[300px] flex-col justify-between overflow-hidden rounded-[28px] bg-navy-900 p-7 text-white shadow-[0_18px_40px_-20px_rgba(7,21,38,0.5)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 sm:p-9"
+              className="on-dark group minang-pattern-dark relative flex h-full min-h-[300px] flex-col justify-between overflow-hidden rounded-[28px] bg-gold-900 p-7 text-white shadow-[0_18px_40px_-20px_rgba(42,29,6,0.5)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 sm:p-9"
             >
               <div className="flex items-start justify-between gap-4">
                 <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-gold-400">
@@ -124,7 +124,7 @@ export function BrandBento() {
                     {t(mambumi.highlightId, mambumi.highlightEn)}
                   </span>
                 </div>
-                <h3 className="mt-3 font-display text-3xl font-bold tracking-tight text-navy-900">
+                <h3 className="mt-3 font-display text-3xl font-bold tracking-tight text-gold-900">
                   {mambumi.name}
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary sm:text-[0.9375rem]">
@@ -135,7 +135,7 @@ export function BrandBento() {
               <div className="shrink-0">
                 <Link
                   href="/b2b-ekspor"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-navy-900 px-6 text-sm font-semibold text-white transition-all duration-300 hover:bg-navy-700"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gold-900 px-6 text-sm font-semibold text-white transition-all duration-300 hover:bg-gold-700"
                 >
                   <span>{t("Tanya Ketersediaan B2B", "Inquire B2B Availability")}</span>
                   <ArrowUpRight className="h-4 w-4 text-gold-400" aria-hidden="true" />

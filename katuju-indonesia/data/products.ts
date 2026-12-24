@@ -47,7 +47,7 @@ export interface Product {
   allergensEn: string;
   servingId: string;
   servingEn: string;
-  accentTone: "terracotta" | "navy" | "gold" | "herbal";
+  accentTone: "terracotta" | "deep" | "gold" | "herbal";
 }
 
 export const filterCategories: Array<{
@@ -223,7 +223,7 @@ const additionalProducts: Product[] = [
     subCategoryId: "Nasi Siap Saji",
     subCategoryEn: "Ready Rice Meal",
     weightLabel: "250 g",
-    accentTone: "navy",
+    accentTone: "deep",
     shortDescId: "Nasi gurih dengan gulai ikan berkuah kuning kaya rempah, praktis dalam pouch 250 g.",
     shortDescEn: "Savory rice with turmeric-rich fish gulai curry in a convenient 250 g pouch.",
   }),
@@ -641,7 +641,7 @@ export const products: Product[] = [
       "Hangatkan 3–5 menit dengan merendam pouch di air panas, atau tumis sebentar hingga aroma keluar.",
     servingEn:
       "Warm the sealed pouch in hot water for 3–5 minutes, or briefly toss in a pan to release aroma.",
-    accentTone: "navy",
+    accentTone: "deep",
   },
   {
     slug: "rendang-ayam-katuju",
@@ -735,7 +735,7 @@ export const products: Product[] = [
       "Panaskan pouch tertutup dalam air panas 3–5 menit sebelum dibuka dan disajikan.",
     servingEn:
       "Warm the sealed pouch in hot water for 3–5 minutes before opening and serving.",
-    accentTone: "navy",
+    accentTone: "deep",
   },
   {
     slug: "rendang-tuna",
@@ -780,7 +780,7 @@ export const products: Product[] = [
       "Rendam pouch tertutup dalam air panas 3–5 menit atau hangatkan singkat di wajan.",
     servingEn:
       "Submerge sealed pouch in hot water for 3–5 minutes or warm briefly in a skillet.",
-    accentTone: "navy",
+    accentTone: "deep",
   },
   {
     slug: "rendang-jamur",
@@ -967,7 +967,7 @@ export const products: Product[] = [
       "Tumis pasta rendang bersama santan dan bahan lauk pilihan hingga matang dan meresap.",
     servingEn:
       "Simmer paste with coconut milk and your chosen protein or vegetables until tender and fragrant.",
-    accentTone: "navy",
+    accentTone: "deep",
   },
   {
     slug: "rendang-ayam-for-kids",

@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { siteConfig } from "@/data/site-config";
 import { buildWhatsAppUrl } from "@/lib/utils";
@@ -20,7 +21,7 @@ export function B2BCtaBanner() {
 
   return (
     <section className="px-5 py-8 sm:px-8 lg:py-12">
-      <div className="on-dark minang-pattern-dark mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-navy-950 bg-gradient-to-br from-navy-950 via-navy-900 to-[#4a1811] px-6 py-10 text-white shadow-[0_24px_56px_-22px_rgba(7,21,38,0.45)] sm:px-10 sm:py-14">
+      <div className="on-dark minang-pattern-dark mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-gold-950 bg-gradient-to-br from-gold-950 via-gold-900 to-[#4a1811] px-6 py-10 text-white shadow-[0_24px_56px_-22px_rgba(42,29,6,0.45)] sm:px-10 sm:py-14">
         <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-eyebrow text-gold-400">
@@ -62,7 +63,7 @@ export function B2BCtaBanner() {
                 })
               }
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
               <span>{t("WhatsApp B2B", "B2B WhatsApp")}</span>
             </PillLink>
           </div>

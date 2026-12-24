@@ -31,13 +31,13 @@ const toneStyles: Record<
     ring: "border-[#9A2B1D]/18",
     iconBg: "bg-[#9A2B1D] text-white",
   },
-  navy: {
-    bg: "bg-gradient-to-br from-[#0F2746] via-[#0B1F3A] to-[#071526]",
+  deep: {
+    bg: "bg-gradient-to-br from-[#3B290B] via-[#4A3410] to-[#2A1D06]",
     orb: "bg-[#D4AF6A]/18",
     text: "text-white",
     subtext: "text-gold-400",
     ring: "border-gold-400/25",
-    iconBg: "bg-gold-400 text-navy-950",
+    iconBg: "bg-gold-400 text-gold-950",
   },
   herbal: {
     bg: "bg-gradient-to-br from-[#E7F0EA] via-[#DCE9E0] to-[#C6DACD]",
@@ -53,7 +53,7 @@ const toneStyles: Record<
     text: "text-[#4F350D]",
     subtext: "text-[#7A5316]",
     ring: "border-[#B88A3B]/25",
-    iconBg: "bg-navy-900 text-gold-400",
+    iconBg: "bg-gold-900 text-gold-400",
   },
 };
 
@@ -144,13 +144,13 @@ export function EditorialProductMedia({
           className={cn(
             "flex h-24 w-[76px] sm:h-28 sm:w-[88px] flex-col items-center justify-between rounded-t-[10px] rounded-b-[16px] border p-2.5 backdrop-blur-[2px]",
             tone.ring,
-            product.accentTone === "navy" ? "bg-white/6" : "bg-white/45"
+            product.accentTone === "deep" ? "bg-white/6" : "bg-white/45"
           )}
         >
           <span
             className={cn(
               "h-1 w-8 rounded-full",
-              product.accentTone === "navy" ? "bg-gold-400/50" : "bg-current opacity-25"
+              product.accentTone === "deep" ? "bg-gold-400/50" : "bg-current opacity-25"
             )}
           />
           <span

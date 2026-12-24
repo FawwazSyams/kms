@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, MessageCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { faqItems } from "@/data/timeline";
 import { siteConfig } from "@/data/site-config";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -27,7 +28,7 @@ export function FaqContent() {
         <p className="text-eyebrow text-gold-600">
           {t("Bantuan & Informasi", "Help & Information")}
         </p>
-        <h1 className="text-hero mt-3 text-navy-900">
+        <h1 className="text-hero mt-3 text-gold-900">
           {t("Pertanyaan yang Sering Diajukan", "Frequently Asked Questions")}
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
@@ -50,7 +51,7 @@ export function FaqContent() {
                   onClick={() => setOpenId(isOpen ? "" : item.id)}
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${item.id}`}
-                  className="flex min-h-14 w-full items-center justify-between gap-4 px-6 py-4 text-left font-bold text-navy-900 transition-colors hover:bg-surface-warm/50"
+                  className="flex min-h-14 w-full items-center justify-between gap-4 px-6 py-4 text-left font-bold text-gold-900 transition-colors hover:bg-surface-warm/50"
                 >
                   <span className="text-[0.9375rem] sm:text-base">
                     {t(item.qId, item.qEn)}
@@ -87,7 +88,7 @@ export function FaqContent() {
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[28px] bg-surface-warm p-6 sm:p-8">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-navy-900">
+            <h2 className="font-display text-2xl font-semibold text-gold-900">
               {t("Masih ada pertanyaan lain?", "Still have a question?")}
             </h2>
             <p className="mt-1 text-sm text-ink-secondary">
@@ -98,7 +99,7 @@ export function FaqContent() {
             </p>
           </div>
           <PillLink href={waUrl} external variant="wa" size="lg">
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
             <span>{t("Chat KATUJU", "Chat KATUJU")}</span>
           </PillLink>
         </div>

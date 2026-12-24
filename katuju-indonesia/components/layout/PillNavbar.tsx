@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, MessageCircle, ShoppingBag, X } from "lucide-react";
+import { Menu, ShoppingBag, X } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { KatujuLogo } from "@/components/ui/KatujuLogo";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useUiOverlay } from "@/contexts/UiOverlayContext";
@@ -78,8 +79,8 @@ export function PillNavbar() {
           className={cn(
             "flex items-center justify-between rounded-full border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
             scrolled
-              ? "border-navy-900/10 bg-white/95 px-3 py-1.5 shadow-[0_12px_32px_-8px_rgba(7,21,38,0.16)] backdrop-blur-[18px] sm:px-4"
-              : "border-white/70 bg-white/82 px-3.5 py-2.5 shadow-[0_12px_32px_-8px_rgba(7,21,38,0.14)] backdrop-blur-[18px] sm:px-5"
+              ? "border-gold-900/10 bg-white/95 px-3 py-1.5 shadow-[0_12px_32px_-8px_rgba(42,29,6,0.16)] backdrop-blur-[18px] sm:px-4"
+              : "border-white/70 bg-white/82 px-3.5 py-2.5 shadow-[0_12px_32px_-8px_rgba(42,29,6,0.14)] backdrop-blur-[18px] sm:px-5"
           )}
         >
           {/* Zona 1: Logo */}
@@ -104,8 +105,8 @@ export function PillNavbar() {
                     className={cn(
                       "relative z-10 inline-flex min-h-10 items-center rounded-full px-3.5 text-[0.875rem] font-semibold transition-colors",
                       active
-                        ? "text-navy-900"
-                        : "text-ink-secondary hover:text-navy-900"
+                        ? "text-gold-900"
+                        : "text-ink-secondary hover:text-gold-900"
                     )}
                   >
                     {active && (
@@ -139,8 +140,8 @@ export function PillNavbar() {
                 className={cn(
                   "min-h-8 min-w-8 rounded-full px-2 text-xs font-bold transition-colors",
                   locale === "id"
-                    ? "bg-white text-navy-900 shadow-xs"
-                    : "text-ink-secondary hover:text-navy-900"
+                    ? "bg-white text-gold-900 shadow-xs"
+                    : "text-ink-secondary hover:text-gold-900"
                 )}
                 aria-pressed={locale === "id"}
               >
@@ -152,8 +153,8 @@ export function PillNavbar() {
                 className={cn(
                   "min-h-8 min-w-8 rounded-full px-2 text-xs font-bold transition-colors",
                   locale === "en"
-                    ? "bg-white text-navy-900 shadow-xs"
-                    : "text-ink-secondary hover:text-navy-900"
+                    ? "bg-white text-gold-900 shadow-xs"
+                    : "text-ink-secondary hover:text-gold-900"
                 )}
                 aria-pressed={locale === "en"}
               >
@@ -174,7 +175,7 @@ export function PillNavbar() {
               }
               className="hidden min-h-10 items-center gap-1.5 rounded-full bg-wa-600 px-4 text-[0.875rem] font-semibold text-white transition-all duration-300 hover:bg-wa-700 sm:inline-flex"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
               <span>WhatsApp</span>
             </a> */}
 
@@ -183,7 +184,7 @@ export function PillNavbar() {
               onClick={() => setMobileOpen(true)}
               aria-label={t("Buka menu navigasi", "Open navigation menu")}
               aria-expanded={mobileOpen}
-              className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-black/8 bg-surface-warm text-navy-900 transition-colors hover:bg-surface-sand md:hidden"
+              className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-black/8 bg-surface-warm text-gold-900 transition-colors hover:bg-surface-sand md:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -206,7 +207,7 @@ export function PillNavbar() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={() => setMobileOpen(false)}
-              className="absolute inset-0 bg-navy-950/55 backdrop-blur-[2px]"
+              className="absolute inset-0 bg-gold-950/55 backdrop-blur-[2px]"
             />
 
             <motion.div
@@ -230,7 +231,7 @@ export function PillNavbar() {
                   type="button"
                   onClick={() => setMobileOpen(false)}
                   aria-label={t("Tutup menu", "Close menu")}
-                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-surface-warm text-navy-900"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-surface-warm text-gold-900"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -248,7 +249,7 @@ export function PillNavbar() {
                           "flex min-h-12 items-center justify-between rounded-2xl px-4 text-base font-semibold transition-colors",
                           active
                             ? "bg-gold-500 text-white"
-                            : "bg-white text-navy-900 hover:bg-surface-warm"
+                            : "bg-white text-gold-900 hover:bg-surface-warm"
                         )}
                       >
                         <span>{t(item.labelId, item.labelEn)}</span>
@@ -263,8 +264,8 @@ export function PillNavbar() {
                     className={cn(
                       "flex min-h-12 items-center justify-between rounded-2xl px-4 text-base font-semibold transition-colors",
                       isActive("/kontak")
-                        ? "bg-navy-900 text-white"
-                        : "bg-white text-navy-900 hover:bg-surface-warm"
+                        ? "bg-gold-900 text-white"
+                        : "bg-white text-gold-900 hover:bg-surface-warm"
                     )}
                   >
                     <span>{t("Kontak & Lokasi", "Contact & Location")}</span>
@@ -316,7 +317,7 @@ export function PillNavbar() {
                   }}
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-wa-600 px-5 text-sm font-semibold text-white"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
                   <span>{t("Chat via WhatsApp", "Chat on WhatsApp")}</span>
                 </a>
                 */}

@@ -1,6 +1,7 @@
 "use client";
 
-import { ExternalLink, MessageCircle, ShoppingBag } from "lucide-react";
+import { ExternalLink, ShoppingBag } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import type { Product } from "@/data/products";
 import { siteConfig } from "@/data/site-config";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -152,7 +153,7 @@ export function MarketplaceLinks({
           onClick={handleWaClick}
           className={getPillClassName("wa", "lg", "w-full justify-center")}
         >
-          <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
           <span>
             {t("Tanya / Pesan via WhatsApp", "Ask / Order via WhatsApp")}
           </span>

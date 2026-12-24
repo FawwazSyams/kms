@@ -17,7 +17,7 @@ export function LegalContent({ type }: LegalContentProps) {
           <p className="text-eyebrow text-gold-600">
             {t("Dokumen Legal", "Legal Document")}
           </p>
-          <h1 className="text-section mt-2 text-navy-900">
+          <h1 className="text-section mt-2 text-gold-900">
             {t("Kebijakan Privasi", "Privacy Policy")}
           </h1>
           <p className="mt-2 text-xs text-ink-secondary">
@@ -26,7 +26,7 @@ export function LegalContent({ type }: LegalContentProps) {
 
           <div className="mt-8 flex flex-col gap-6 text-sm leading-[1.75] text-ink-secondary">
             <section>
-              <h2 className="text-base font-bold text-navy-900">
+              <h2 className="text-base font-bold text-gold-900">
                 {t("1. Ruang Lingkup", "1. Scope")}
               </h2>
               <p className="mt-1.5">
@@ -38,7 +38,7 @@ export function LegalContent({ type }: LegalContentProps) {
             </section>
 
             <section>
-              <h2 className="text-base font-bold text-navy-900">
+              <h2 className="text-base font-bold text-gold-900">
                 {t("2. Informasi yang Kami Terima", "2. Information We Collect")}
               </h2>
               <p className="mt-1.5">
@@ -50,7 +50,7 @@ export function LegalContent({ type }: LegalContentProps) {
             </section>
 
             <section>
-              <h2 className="text-base font-bold text-navy-900">
+              <h2 className="text-base font-bold text-gold-900">
                 {t("3. Tautan Eksternal", "3. External Links")}
               </h2>
               <p className="mt-1.5">
@@ -62,7 +62,7 @@ export function LegalContent({ type }: LegalContentProps) {
             </section>
 
             <section>
-              <h2 className="text-base font-bold text-navy-900">
+              <h2 className="text-base font-bold text-gold-900">
                 {t("4. Kontak Privasi", "4. Privacy Contact")}
               </h2>
               <p className="mt-1.5">
@@ -84,7 +84,7 @@ export function LegalContent({ type }: LegalContentProps) {
         <p className="text-eyebrow text-gold-600">
           {t("Dokumen Legal", "Legal Document")}
         </p>
-        <h1 className="text-section mt-2 text-navy-900">
+        <h1 className="text-section mt-2 text-gold-900">
           {t("Syarat & Ketentuan", "Terms of Service")}
         </h1>
         <p className="mt-2 text-xs text-ink-secondary">
@@ -93,7 +93,7 @@ export function LegalContent({ type }: LegalContentProps) {
 
         <div className="mt-8 flex flex-col gap-6 text-sm leading-[1.75] text-ink-secondary">
           <section>
-            <h2 className="text-base font-bold text-navy-900">
+            <h2 className="text-base font-bold text-gold-900">
               {t("1. Sifat Katalog Informasi", "1. Showcase Catalog Purpose")}
             </h2>
             <p className="mt-1.5">
@@ -105,7 +105,7 @@ export function LegalContent({ type }: LegalContentProps) {
           </section>
 
           <section>
-            <h2 className="text-base font-bold text-navy-900">
+            <h2 className="text-base font-bold text-gold-900">
               {t("2. Pemrosesan Pesanan", "2. Order Fulfillment")}
             </h2>
             <p className="mt-1.5">
@@ -117,7 +117,7 @@ export function LegalContent({ type }: LegalContentProps) {
           </section>
 
           <section>
-            <h2 className="text-base font-bold text-navy-900">
+            <h2 className="text-base font-bold text-gold-900">
               {t("3. Hak Kekayaan Intelektual", "3. Intellectual Property")}
             </h2>
             <p className="mt-1.5">

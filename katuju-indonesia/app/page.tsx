@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/sections/HeroSection";
+import { CertificationLogoStrip } from "@/components/sections/CertificationLogoStrip";
 import { VideoProfileSection } from "@/components/sections/VideoProfileSection";
 import { TrustMetricsStrip } from "@/components/sections/TrustMetricsStrip";
 import { BrandBento } from "@/components/sections/BrandBento";
@@ -12,6 +13,8 @@ export default function HomePage() {
     <>
       {/* 2. Hero Editorial F&B */}
       <HeroSection />
+      {/* 2b. Logo Loop Sertifikasi (logo saja) */}
+      <CertificationLogoStrip />
       {/* 3. Video Profil KATUJU (Scroll-Expand tepat setelah Hero) */}
       <VideoProfileSection />
       {/* 4. Trust Metrics Strip */}

@@ -158,7 +158,7 @@ export function VideoProfileSection() {
               ? { scale: 1, borderRadius: 32 }
               : { scale, borderRadius }
           }
-          className="on-dark group relative aspect-[16/9] sm:aspect-[21/10] w-full overflow-hidden bg-navy-950 shadow-[0_28px_64px_-24px_rgba(7,21,38,0.42)]"
+          className="on-dark group relative aspect-[16/9] sm:aspect-[21/10] w-full overflow-hidden bg-gold-950 shadow-[0_28px_64px_-24px_rgba(42,29,6,0.42)]"
         >
           {/* Poster / Latar Sinematik */}
           {showInlinePreview && profileVideo.videoSrc ? (
@@ -186,7 +186,7 @@ export function VideoProfileSection() {
               className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
             />
           ) : (
-            <div className="minang-pattern-dark absolute inset-0 bg-gradient-to-br from-[#071526] via-[#13263d] to-[#5e1f16]">
+            <div className="minang-pattern-dark absolute inset-0 bg-gradient-to-br from-[#2A1D06] via-[#3B290B] to-[#5e1f16]">
               {/* Elemen film strip subtle */}
               <div
                 className="pointer-events-none absolute inset-0 opacity-20"
@@ -200,13 +200,13 @@ export function VideoProfileSection() {
 
           {/* Dark Scrim untuk kontras teks & tombol Play */}
           <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/88 via-navy-950/25 to-navy-950/35"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-gold-950/88 via-gold-950/25 to-gold-950/35"
             aria-hidden="true"
           />
 
           {/* Label atas */}
           <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-3 sm:top-6 sm:left-6 sm:right-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-navy-950/50 px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-gold-400 backdrop-blur-md">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-gold-950/50 px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-gold-400 backdrop-blur-md">
               <Film className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t("Video Profil Resmi", "Official Brand Film")}</span>
             </span>
@@ -229,7 +229,7 @@ export function VideoProfileSection() {
                 className="play-pulse-ring pointer-events-none absolute -inset-1 rounded-full border border-gold-400/60"
                 aria-hidden="true"
               />
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gold-400 text-navy-950">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gold-400 text-gold-950">
                 <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
               </span>
               <span className="tabular-nums">
@@ -275,7 +275,7 @@ export function VideoProfileSection() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsModalOpen(false)}
-              className="absolute inset-0 bg-navy-950/90 backdrop-blur-sm"
+              className="absolute inset-0 bg-gold-950/90 backdrop-blur-sm"
             />
 
             <motion.div
@@ -283,7 +283,7 @@ export function VideoProfileSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 12 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="on-dark relative z-10 w-full max-w-4xl overflow-hidden rounded-[32px] border border-white/12 bg-navy-900 shadow-2xl"
+              className="on-dark relative z-10 w-full max-w-4xl overflow-hidden rounded-[32px] border border-white/12 bg-gold-900 shadow-2xl"
             >
               <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5 sm:px-6">
                 <div>
@@ -305,7 +305,7 @@ export function VideoProfileSection() {
                 </button>
               </div>
 
-              <div className="relative aspect-video w-full bg-navy-950">
+              <div className="relative aspect-video w-full bg-gold-950">
                 {profileVideo.videoSrc ? (
                   <>
                     <video
@@ -338,7 +338,7 @@ export function VideoProfileSection() {
                       )}
                     </video>
 
-                    <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-2 rounded-full bg-navy-950/75 px-4 py-2 backdrop-blur-md">
+                    <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-2 rounded-full bg-gold-950/75 px-4 py-2 backdrop-blur-md">
                       <div className="flex items-center gap-2">
                         <button
                           type="button"

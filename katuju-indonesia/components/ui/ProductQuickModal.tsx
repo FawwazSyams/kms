@@ -53,7 +53,7 @@ export function ProductQuickModal({ product, onClose }: ProductQuickModalProps) 
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="absolute inset-0 bg-navy-950/60 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-gold-950/60 backdrop-blur-[2px]"
           />
 
           <motion.div
@@ -67,7 +67,7 @@ export function ProductQuickModal({ product, onClose }: ProductQuickModalProps) 
               type="button"
               onClick={onClose}
               aria-label={t("Tutup detail produk", "Close product details")}
-              className="absolute top-4 right-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-warm text-navy-900 transition-colors hover:bg-surface-sand"
+              className="absolute top-4 right-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-warm text-gold-900 transition-colors hover:bg-surface-sand"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -86,7 +86,7 @@ export function ProductQuickModal({ product, onClose }: ProductQuickModalProps) 
                   </span>
                 </div>
 
-                <h2 className="mt-2 pr-8 font-display text-2xl font-bold leading-tight text-navy-900 sm:text-3xl">
+                <h2 className="mt-2 pr-8 font-display text-2xl font-bold leading-tight text-gold-900 sm:text-3xl">
                   {locale === "en" ? product.nameEn : product.name}
                 </h2>
 
@@ -101,7 +101,7 @@ export function ProductQuickModal({ product, onClose }: ProductQuickModalProps) 
                 {/* Info ringkas */}
                 <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs">
                   <div className="rounded-2xl bg-surface-warm px-3.5 py-2.5">
-                    <span className="flex items-center gap-1.5 font-semibold text-navy-900">
+                    <span className="flex items-center gap-1.5 font-semibold text-gold-900">
                       <Clock className="h-3.5 w-3.5 text-gold-600" aria-hidden="true" />
                       {t("Umur Simpan", "Shelf Life")}
                     </span>
@@ -110,7 +110,7 @@ export function ProductQuickModal({ product, onClose }: ProductQuickModalProps) 
                     </p>
                   </div>
                   <div className="rounded-2xl bg-surface-warm px-3.5 py-2.5">
-                    <span className="flex items-center gap-1.5 font-semibold text-navy-900">
+                    <span className="flex items-center gap-1.5 font-semibold text-gold-900">
                       <Flame className="h-3.5 w-3.5 text-spice-700" aria-hidden="true" />
                       {t("Gramasi / Isi", "Net Weight")}
                     </span>
@@ -119,7 +119,7 @@ export function ProductQuickModal({ product, onClose }: ProductQuickModalProps) 
                 </div>
 
                 <div className="mt-4 rounded-2xl border border-black/6 bg-canvas p-3.5 text-xs leading-relaxed text-ink-secondary">
-                  <p className="font-semibold text-navy-900">
+                  <p className="font-semibold text-gold-900">
                     {t("Cara Penyajian", "How to Serve")}
                   </p>
                   <p className="mt-1">
@@ -143,7 +143,7 @@ export function ProductQuickModal({ product, onClose }: ProductQuickModalProps) 
                   <Link
                     href={`/produk/${product.slug}`}
                     onClick={onClose}
-                    className="font-semibold text-navy-900 underline underline-offset-4 hover:text-spice-700"
+                    className="font-semibold text-gold-900 underline underline-offset-4 hover:text-spice-700"
                   >
                     {t("Halaman lengkap", "Full details")}
                   </Link>

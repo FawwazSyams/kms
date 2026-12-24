@@ -27,7 +27,7 @@ export function TrustMetricsStrip() {
               }}
               className="rounded-3xl border border-black/6 bg-surface p-5 shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)] sm:p-6"
             >
-              <p className="tabular-nums font-display text-3xl font-bold tracking-tight text-navy-900 sm:text-[2.25rem]">
+              <p className="tabular-nums font-display text-3xl font-bold tracking-tight text-gold-900 sm:text-[2.25rem]">
                 {item.value}
               </p>
               <p className="mt-1.5 text-sm font-bold text-ink-primary">

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { MessageCircle } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import type { Product, ProductBadgeType } from "@/data/products";
 import { siteConfig } from "@/data/site-config";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -19,9 +19,9 @@ interface ProductCardProps {
 const badgeStyles: Record<ProductBadgeType, string> = {
   "Best Seller": "bg-spice-700 text-white",
   Vegan: "bg-wa-600 text-white",
-  Kids: "bg-navy-900 text-gold-400",
-  Hampers: "bg-navy-900 text-white",
-  Bumbu: "bg-navy-700 text-white",
+  Kids: "bg-gold-900 text-gold-400",
+  Hampers: "bg-gold-900 text-white",
+  Bumbu: "bg-gold-700 text-white",
 };
 
 export function ProductCard({
@@ -77,12 +77,12 @@ export function ProductCard({
         </div>
 
         <Link href={`/produk/${product.slug}`} className="mt-1.5">
-          <h3 className="line-clamp-2 text-[1rem] sm:text-[1.0625rem] font-bold leading-[1.28] tracking-[-0.01em] text-navy-900 transition-colors group-hover:text-spice-700">
+          <h3 className="line-clamp-2 text-[1rem] sm:text-[1.0625rem] font-bold leading-[1.28] tracking-[-0.01em] text-gold-900 transition-colors group-hover:text-spice-700">
             {displayName}
           </h3>
         </Link>
 
-        <p className="mt-2 tabular-nums text-[1.05rem] sm:text-[1.125rem] font-bold text-navy-900">
+        <p className="mt-2 tabular-nums text-[1.05rem] sm:text-[1.125rem] font-bold text-gold-900">
           {formatPriceLabel(product.price, locale)}
         </p>
 
@@ -99,14 +99,14 @@ export function ProductCard({
               <button
                 type="button"
                 onClick={() => onQuickView(product)}
-                className="inline-flex min-h-9 flex-1 items-center justify-center rounded-full border border-black/8 bg-surface-warm px-3 text-[0.75rem] font-semibold text-navy-900 transition-colors hover:bg-surface-sand"
+                className="inline-flex min-h-9 flex-1 items-center justify-center rounded-full border border-black/8 bg-surface-warm px-3 text-[0.75rem] font-semibold text-gold-900 transition-colors hover:bg-surface-sand"
               >
                 {t("Lihat Detail", "Quick View")}
               </button>
             ) : (
               <Link
                 href={`/produk/${product.slug}`}
-                className="inline-flex min-h-9 flex-1 items-center justify-center rounded-full border border-black/8 bg-surface-warm px-3 text-[0.75rem] font-semibold text-navy-900 transition-colors hover:bg-surface-sand"
+                className="inline-flex min-h-9 flex-1 items-center justify-center rounded-full border border-black/8 bg-surface-warm px-3 text-[0.75rem] font-semibold text-gold-900 transition-colors hover:bg-surface-sand"
               >
                 {t("Lihat Detail", "View Details")}
               </Link>
@@ -130,7 +130,7 @@ export function ProductCard({
               )}
               className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-wa-600 text-white transition-colors hover:bg-wa-700"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
 

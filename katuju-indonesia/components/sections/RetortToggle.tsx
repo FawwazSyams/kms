@@ -108,7 +108,7 @@ export function RetortToggle({ compact = false }: RetortToggleProps) {
 
   return (
     <section className="px-5 py-12 sm:px-8 lg:py-16">
-      <div className="on-dark mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-navy-900 px-6 py-10 text-white shadow-[0_28px_60px_-24px_rgba(7,21,38,0.42)] sm:px-10 sm:py-14">
+      <div className="on-dark mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-gold-900 px-6 py-10 text-white shadow-[0_28px_60px_-24px_rgba(42,29,6,0.42)] sm:px-10 sm:py-14">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-eyebrow text-gold-400">
@@ -130,7 +130,7 @@ export function RetortToggle({ compact = false }: RetortToggleProps) {
 
           {/* Segmented Pill Toggle */}
           <div
-            className="inline-flex self-start rounded-full border border-white/15 bg-navy-950/60 p-1 lg:self-auto"
+            className="inline-flex self-start rounded-full border border-white/15 bg-gold-950/60 p-1 lg:self-auto"
             role="tablist"
             aria-label={t("Bandingkan teknologi rantai pasok", "Compare supply chain technologies")}
           >
@@ -141,7 +141,7 @@ export function RetortToggle({ compact = false }: RetortToggleProps) {
               onClick={() => setMode("hot")}
               className={cn(
                 "relative inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-xs font-bold transition-colors sm:px-5 sm:text-sm",
-                mode === "hot" ? "text-navy-950" : "text-white/78 hover:text-white"
+                mode === "hot" ? "text-gold-950" : "text-white/78 hover:text-white"
               )}
             >
               {mode === "hot" && (
@@ -164,7 +164,7 @@ export function RetortToggle({ compact = false }: RetortToggleProps) {
               onClick={() => setMode("cold")}
               className={cn(
                 "relative inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-xs font-bold transition-colors sm:px-5 sm:text-sm",
-                mode === "cold" ? "text-navy-950" : "text-white/78 hover:text-white"
+                mode === "cold" ? "text-gold-950" : "text-white/78 hover:text-white"
               )}
             >
               {mode === "cold" && (
@@ -250,14 +250,14 @@ export function RetortToggle({ compact = false }: RetortToggleProps) {
                   "flex gap-3.5 rounded-2xl border p-4",
                   item.step === 7
                     ? "border-gold-400/45 bg-gold-400/10"
-                    : "border-white/10 bg-navy-950/35"
+                    : "border-white/10 bg-gold-950/35"
                 )}
               >
                 <span
                   className={cn(
                     "tabular-nums inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold",
                     item.step === 7
-                      ? "bg-gold-400 text-navy-950"
+                      ? "bg-gold-400 text-gold-950"
                       : "bg-white/10 text-gold-400"
                   )}
                 >

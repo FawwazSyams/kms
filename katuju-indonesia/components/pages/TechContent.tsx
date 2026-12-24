@@ -15,7 +15,7 @@ export function TechContent() {
         <p className="text-eyebrow text-gold-600">
           {t("Teknologi & Mutu Pangan", "Food Technology & Quality")}
         </p>
-        <h1 className="text-hero mt-3 max-w-4xl text-navy-900">
+        <h1 className="text-hero mt-3 max-w-4xl text-gold-900">
           {t(
             "Keamanan Steril Tanpa Pengawet untuk Ritel hingga Ekspor.",
             "Preservative-Free Sterile Safety from Retail to Export."
@@ -39,7 +39,7 @@ export function TechContent() {
         <p className="text-eyebrow text-gold-600">
           {t("Sertifikasi & Kepatuhan", "Certifications & Compliance")}
         </p>
-        <h2 className="text-section mt-2 text-navy-900">
+        <h2 className="text-section mt-2 text-gold-900">
           {t("6 Pilar Legalitas Utama", "6 Core Regulatory & Safety Pillars")}
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-ink-secondary">
@@ -56,7 +56,7 @@ export function TechContent() {
               className="flex flex-col rounded-3xl border border-black/6 bg-surface p-6 shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)]"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-display text-2xl font-bold text-navy-900">
+                <span className="font-display text-2xl font-bold text-gold-900">
                   {cert.code}
                 </span>
                 <LottieBadge name="seal-check" className="h-9 w-9" />
@@ -75,7 +75,7 @@ export function TechContent() {
         </div>
 
         <div className="mt-10 flex flex-wrap gap-3">
-          <PillLink href="/b2b-ekspor#form-rfq" variant="navy" size="lg">
+          <PillLink href="/b2b-ekspor#form-rfq" variant="deep" size="lg">
             {t("Minta Dokumen Kemitraan B2B", "Request B2B Compliance Pack")}
           </PillLink>
           <PillLink href="/produk" variant="outline" size="lg">

@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 export type PillVariant =
   | "spice"
-  | "navy"
+  | "deep"
   | "wa"
   | "warm"
   | "outline"
@@ -21,18 +21,18 @@ interface BaseProps {
 const variantClasses: Record<PillVariant, string> = {
   spice:
     "bg-spice-700 text-white hover:bg-spice-600 shadow-[0_8px_20px_-8px_rgba(154,43,29,0.55)]",
-  navy:
-    "bg-navy-900 text-white hover:bg-navy-700 shadow-[0_8px_20px_-8px_rgba(11,31,58,0.45)]",
+  deep:
+    "bg-gold-900 text-white hover:bg-gold-700 shadow-[0_8px_20px_-8px_rgba(74,52,16,0.45)]",
   wa:
     "bg-wa-600 text-white hover:bg-wa-700 shadow-[0_8px_20px_-8px_rgba(29,122,82,0.5)]",
   warm:
-    "bg-surface-warm text-navy-900 hover:bg-surface-sand border border-black/8",
+    "bg-surface-warm text-gold-900 hover:bg-surface-sand border border-black/8",
   outline:
-    "bg-transparent text-navy-900 border border-navy-900/20 hover:bg-surface-warm hover:border-navy-900/35",
+    "bg-transparent text-gold-900 border border-gold-900/20 hover:bg-surface-warm hover:border-gold-900/35",
   outlineLight:
     "bg-white/10 text-white border border-white/25 hover:bg-white/18",
   gold:
-    "bg-gold-400 text-navy-950 hover:bg-[#dec082]",
+    "bg-gold-400 text-gold-950 hover:bg-[#dec082]",
 };
 
 const sizeClasses = {

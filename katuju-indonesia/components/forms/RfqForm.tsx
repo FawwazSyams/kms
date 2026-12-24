@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Loader2, MessageCircle, Send } from "lucide-react";
+import { Loader2, Send } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { siteConfig } from "@/data/site-config";
 import { buildWhatsAppUrl } from "@/lib/utils";
@@ -118,7 +119,7 @@ Pesan: ${form.message || "Saya ingin berdiskusi tentang kebutuhan B2B/Ekspor."}`
             ariaLabel={t("Formulir berhasil terkirim", "Form submitted successfully")}
           />
         </div>
-        <h3 className="mt-4 font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+        <h3 className="mt-4 font-display text-2xl font-bold text-gold-900 sm:text-3xl">
           {t("Inquiry RFQ Berhasil Diterima", "RFQ Inquiry Received")}
         </h3>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-secondary">
@@ -127,7 +128,7 @@ Pesan: ${form.message || "Saya ingin berdiskusi tentang kebutuhan B2B/Ekspor."}`
             "Thank you. Your inquiry has been logged under the reference below. For faster follow-up, you can also forward the summary to our B2B WhatsApp."
           )}
         </p>
-        <p className="mt-4 inline-flex rounded-full bg-surface-warm px-4 py-1.5 tabular-nums text-xs font-bold text-navy-900">
+        <p className="mt-4 inline-flex rounded-full bg-surface-warm px-4 py-1.5 tabular-nums text-xs font-bold text-gold-900">
           REF: {referenceId}
         </p>
 
@@ -145,7 +146,7 @@ Pesan: ${form.message || "Saya ingin berdiskusi tentang kebutuhan B2B/Ekspor."}`
             }
             className="inline-flex min-h-11 items-center gap-2 rounded-full bg-wa-600 px-5 text-sm font-semibold text-white hover:bg-wa-700"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
             <span>{t("Teruskan ke WhatsApp", "Forward to WhatsApp")}</span>
           </a>
           <button
@@ -154,7 +155,7 @@ Pesan: ${form.message || "Saya ingin berdiskusi tentang kebutuhan B2B/Ekspor."}`
               setForm(initialForm);
               setStatus("idle");
             }}
-            className="inline-flex min-h-11 items-center rounded-full border border-black/10 bg-surface-warm px-5 text-sm font-semibold text-navy-900 hover:bg-surface-sand"
+            className="inline-flex min-h-11 items-center rounded-full border border-black/10 bg-surface-warm px-5 text-sm font-semibold text-gold-900 hover:bg-surface-sand"
           >
             {t("Kirim Inquiry Lain", "Submit Another Inquiry")}
           </button>
@@ -184,7 +185,7 @@ Pesan: ${form.message || "Saya ingin berdiskusi tentang kebutuhan B2B/Ekspor."}`
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="rfq-name" className="block text-xs font-bold text-navy-900">
+          <label htmlFor="rfq-name" className="block text-xs font-bold text-gold-900">
             {t("Nama Lengkap", "Full Name")} *
           </label>
           <input
@@ -199,7 +200,7 @@ Pesan: ${form.message || "Saya ingin berdiskusi tentang kebutuhan B2B/Ekspor."}`
         </div>
 
         <div>
-          <label htmlFor="rfq-company" className="block text-xs font-bold text-navy-900">
+          <label htmlFor="rfq-company" className="block text-xs font-bold text-gold-900">
             {t("Perusahaan / Instansi", "Company / Organization")} *
           </label>
           <input
@@ -214,7 +215,7 @@ Pesan: ${form.message || "Saya ingin berdiskusi tentang kebutuhan B2B/Ekspor."}`
         </div>
 
         <div>
-          <label htmlFor="rfq-email" className="block text-xs font-bold text-navy-900">
+          <label htmlFor="rfq-email" className="block text-xs font-bold text-gold-900">
             {t("Email Bisnis", "Business Email")} *
           </label>
           <input
@@ -229,7 +230,7 @@ Pesan: ${form.message || "Saya ingin berdiskusi tentang kebutuhan B2B/Ekspor."}`
         </div>
 
         <div>
-          <label htmlFor="rfq-phone" className="block text-xs font-bold text-navy-900">
+          <label htmlFor="rfq-phone" className="block text-xs font-bold text-gold-900">
             {t("WhatsApp / Telepon", "WhatsApp / Phone")}
           </label>
           <input
@@ -243,7 +244,7 @@ Pesan: ${form.message || "Saya ingin berdiskusi tentang kebutuhan B2B/Ekspor."}`
         </div>
 
         <div>
-          <label htmlFor="rfq-country" className="block text-xs font-bold text-navy-900">
+          <label htmlFor="rfq-country" className="block text-xs font-bold text-gold-900">
             {t("Negara Tujuan", "Destination Country")} *
           </label>
           <input
@@ -258,7 +259,7 @@ Pesan: ${form.message || "Saya ingin berdiskusi tentang kebutuhan B2B/Ekspor."}`
         </div>
 
         <div>
-          <label htmlFor="rfq-service" className="block text-xs font-bold text-navy-900">
+          <label htmlFor="rfq-service" className="block text-xs font-bold text-gold-900">
             {t("Kategori Layanan", "Service Category")} *
           </label>
           <select
@@ -276,7 +277,7 @@ Pesan: ${form.message || "Saya ingin berdiskusi tentang kebutuhan B2B/Ekspor."}`
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="rfq-volume" className="block text-xs font-bold text-navy-900">
+          <label htmlFor="rfq-volume" className="block text-xs font-bold text-gold-900">
             {t("Estimasi Volume / Frekuensi", "Estimated Volume / Frequency")}
           </label>
           <input
@@ -293,7 +294,7 @@ Pesan: ${form.message || "Saya ingin berdiskusi tentang kebutuhan B2B/Ekspor."}`
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="rfq-message" className="block text-xs font-bold text-navy-900">
+          <label htmlFor="rfq-message" className="block text-xs font-bold text-gold-900">
             {t("Detail Kebutuhan", "Project Details")} *
           </label>
           <textarea
@@ -332,7 +333,7 @@ Pesan: ${form.message || "Saya ingin berdiskusi tentang kebutuhan B2B/Ekspor."}`
       <div className="mt-6 flex flex-wrap gap-3">
         <PillButton
           type="submit"
-          variant="navy"
+          variant="deep"
           size="lg"
           disabled={status === "submitting"}
         >
@@ -361,7 +362,7 @@ Pesan: ${form.message || "Saya ingin berdiskusi tentang kebutuhan B2B/Ekspor."}`
           }
           className="inline-flex min-h-12 items-center gap-2 rounded-full bg-wa-600 px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-wa-700"
         >
-          <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
           <span>{t("Kirim via WhatsApp", "Send via WhatsApp")}</span>
         </a>
       </div>

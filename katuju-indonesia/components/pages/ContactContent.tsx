@@ -1,6 +1,7 @@
 "use client";
 
-import { ExternalLink, Mail, MapPin, MessageCircle, ShoppingBag } from "lucide-react";
+import { ExternalLink, Mail, MapPin, ShoppingBag } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { InstagramIcon } from "@/components/ui/SocialIcons";
 import { siteConfig } from "@/data/site-config";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -36,7 +37,7 @@ export function ContactContent() {
           <p className="text-eyebrow text-gold-600">
             {t("Kontak & Lokasi", "Contact & Location")}
           </p>
-          <h1 className="text-hero mt-3 text-navy-900">
+          <h1 className="text-hero mt-3 text-gold-900">
             {t("Terhubung dengan Tim KATUJU.", "Connect with KATUJU.")}
           </h1>
           <p className="mt-4 text-base leading-[1.7] text-ink-secondary sm:text-lg">
@@ -56,7 +57,7 @@ export function ContactContent() {
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h2 className="text-sm font-bold text-navy-900">
+                  <h2 className="text-sm font-bold text-gold-900">
                     {t("Alamat Resmi", "Official Address")}
                   </h2>
                   <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
@@ -80,10 +81,10 @@ export function ContactContent() {
             <div className="rounded-[28px] border border-black/6 bg-surface p-6 shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)]">
               <div className="flex items-start gap-3">
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-wa-600/12 text-wa-600">
-                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                  <FaWhatsapp className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h2 className="text-sm font-bold text-navy-900">WhatsApp</h2>
+                  <h2 className="text-sm font-bold text-gold-900">WhatsApp</h2>
                   <p className="mt-1 tabular-nums text-sm text-ink-secondary">
                     {siteConfig.whatsappNumberDisplay}
                   </p>
@@ -100,7 +101,7 @@ export function ContactContent() {
                         })
                       }
                     >
-                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
                       <span>{t("Chat Sekarang", "Chat Now")}</span>
                     </PillLink>
                   </div>
@@ -111,7 +112,7 @@ export function ContactContent() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
               <div className="rounded-[28px] border border-black/6 bg-surface p-5 shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)]">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-warm text-navy-900">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-warm text-gold-900">
                     <Mail className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
@@ -120,7 +121,7 @@ export function ContactContent() {
                     </h2>
                     <a
                       href={`mailto:${siteConfig.email}`}
-                      className="truncate text-sm font-semibold text-navy-900 hover:text-spice-700"
+                      className="truncate text-sm font-semibold text-gold-900 hover:text-spice-700"
                     >
                       {siteConfig.email}
                     </a>
@@ -141,7 +142,7 @@ export function ContactContent() {
                       href={siteConfig.instagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm font-semibold text-navy-900 hover:text-spice-700"
+                      className="text-sm font-semibold text-gold-900 hover:text-spice-700"
                     >
                       {siteConfig.instagramHandle}
                     </a>
@@ -164,14 +165,14 @@ export function ContactContent() {
                 />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
-                <p className="text-xs font-semibold text-navy-900">
+                <p className="text-xs font-semibold text-gold-900">
                   Kec. Kuranji, Kota Padang, Sumatera Barat 25159
                 </p>
                 <a
                   href={siteConfig.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-navy-900 px-4 py-2 text-xs font-semibold text-white hover:bg-navy-700"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-gold-900 px-4 py-2 text-xs font-semibold text-white hover:bg-gold-700"
                 >
                   <span>{t("Arahkan Rute", "Get Directions")}</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -181,7 +182,7 @@ export function ContactContent() {
 
             {/* Kanal Marketplace */}
             <div className="rounded-[28px] border border-black/6 bg-surface p-6 shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)]">
-              <h2 className="flex items-center gap-2 font-display text-xl font-bold text-navy-900">
+              <h2 className="flex items-center gap-2 font-display text-xl font-bold text-gold-900">
                 <ShoppingBag className="h-5 w-5 text-spice-700" aria-hidden="true" />
                 <span>{t("Toko Marketplace Resmi", "Official Marketplace Stores")}</span>
               </h2>

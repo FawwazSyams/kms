@@ -40,14 +40,14 @@ export function CatalogShowcase() {
             <p className="text-eyebrow text-gold-600">
               {t("Katalog Pilihan", "Featured Catalog")}
             </p>
-            <h2 className="text-section mt-2 text-navy-900">
+            <h2 className="text-section mt-2 text-gold-900">
               {t("Pilih Varian Favorit Anda", "Choose Your Favorite Rendang")}
             </h2>
           </div>
 
           <Link
             href="/produk"
-            className="inline-flex min-h-10 items-center gap-1.5 self-start rounded-full border border-navy-900/15 bg-surface px-4 text-sm font-semibold text-navy-900 transition-colors hover:bg-surface-warm sm:self-auto"
+            className="inline-flex min-h-10 items-center gap-1.5 self-start rounded-full border border-gold-900/15 bg-surface px-4 text-sm font-semibold text-gold-900 transition-colors hover:bg-surface-warm sm:self-auto"
           >
             <span>
               {t(`Lihat Semua (${products.length} SKU)`, `View All (${products.length} SKUs)`)}
@@ -75,14 +75,14 @@ export function CatalogShowcase() {
                   "relative min-h-10 rounded-full px-4 text-[0.8125rem] font-semibold transition-colors",
                   active
                     ? "text-white"
-                    : "border border-black/8 bg-surface-warm text-navy-900 hover:bg-surface-sand"
+                    : "border border-black/8 bg-surface-warm text-gold-900 hover:bg-surface-sand"
                 )}
               >
                 {active && (
                   <motion.span
                     layoutId="homeCatalogFilterPill"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 -z-0 rounded-full bg-navy-900"
+                    className="absolute inset-0 -z-0 rounded-full bg-gold-900"
                   />
                 )}
                 <span className="relative z-10">

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, ShoppingBag } from "lucide-react";
+import { Mail, MapPin, ShoppingBag } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { InstagramIcon } from "@/components/ui/SocialIcons";
 import { KatujuLogo } from "@/components/ui/KatujuLogo";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -198,7 +199,7 @@ export function Footer() {
                 }
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-wa-600 px-4 text-xs font-semibold text-white transition-colors hover:bg-wa-700"
               >
-                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                <FaWhatsapp className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>WhatsApp</span>
               </a>
             </div>

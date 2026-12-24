@@ -1,11 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import { useMemo, type CSSProperties } from "react";
 import { Award, BookOpen, Globe2, ShieldCheck, Tv } from "lucide-react";
-import LogoLoop from "@/components/LogoLoop";
 import {
-  certifications,
   institutionalTrackRecord,
   mediaRecognitions,
 } from "@/data/certifications";
@@ -18,39 +14,7 @@ const mediaIcons = {
 } as const;
 
 export function CertificationsMediaSection() {
-  const { locale, t } = useLanguage();
-
-  // Logo Loop (React Bits) berisi 6 logo sertifikasi resmi
-  const certificationLogos = useMemo(
-    () =>
-      certifications.map((cert) => ({
-        ariaLabel: `${cert.code} – ${locale === "en" ? cert.nameEn : cert.nameId}`,
-        title: cert.code,
-        node: (
-          <span className="flex h-[168px] w-[148px] flex-col items-center justify-between gap-3 rounded-3xl border border-black/6 bg-surface px-5 py-5 shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)] sm:w-[168px]">
-            <span className="relative block h-16 w-full sm:h-20">
-              <Image
-                src={cert.logoSrc}
-                alt=""
-                fill
-                sizes="168px"
-                draggable={false}
-                className="object-contain"
-              />
-            </span>
-            <span className="flex min-h-[2.75rem] flex-col items-center gap-1 text-center">
-              <span className="font-display text-base font-bold leading-none text-navy-900">
-                {cert.code}
-              </span>
-              <span className="line-clamp-2 text-[0.65rem] font-semibold leading-tight text-gold-600">
-                {locale === "en" ? cert.issuerEn : cert.issuerId}
-              </span>
-            </span>
-          </span>
-        ),
-      })),
-    [locale]
-  );
+  const { t } = useLanguage();
 
   return (
     <section className="px-5 py-12 sm:px-8 lg:py-16">
@@ -61,7 +25,7 @@ export function CertificationsMediaSection() {
             <p className="text-eyebrow text-gold-600">
               {t("Jaminan Mutu & Legalitas", "Quality & Compliance")}
             </p>
-            <h2 className="text-section mt-2 text-navy-900">
+            <h2 className="text-section mt-2 text-gold-900">
               {t("6 Sertifikasi Utama Keamanan Pangan", "6 Core Food-Safety Certifications")}
             </h2>
           </div>
@@ -73,25 +37,9 @@ export function CertificationsMediaSection() {
           </p>
         </div>
 
-        <div className="mt-7">
-          <LogoLoop
-            logos={certificationLogos}
-            speed={60}
-            direction="left"
-            logoHeight={16}
-            gap={16}
-            hoverSpeed={0}
-            scaleOnHover={false}
-            fadeOut
-            fadeOutWidth={0.08}
-            ariaLabel={t("Logo sertifikasi KATUJU", "KATUJU certification logos")}
-            style={{ "--logoloop-pad": "8px" } as CSSProperties}
-          />
-        </div>
-
         {/* Bagian 2: Rekam Jejak Institusional Publik (tanpa nominal transaksi rahasia) */}
         <div className="mt-10 rounded-[28px] border border-black/6 bg-surface-warm p-6 sm:p-8">
-          <div className="mb-5 flex items-center gap-2 text-eyebrow text-navy-900">
+          <div className="mb-5 flex items-center gap-2 text-eyebrow text-gold-900">
             <ShieldCheck className="h-4 w-4 text-spice-700" aria-hidden="true" />
             <span>
               {t(
@@ -106,7 +54,7 @@ export function CertificationsMediaSection() {
                 key={item.id}
                 className="rounded-2xl border border-black/6 bg-surface p-4"
               >
-                <p className="text-sm font-bold text-navy-900">{item.title}</p>
+                <p className="text-sm font-bold text-gold-900">{item.title}</p>
                 <p className="mt-1 tabular-nums text-xs font-bold text-spice-700">
                   {"metric" in item
                     ? t(item.metric, item.metricEn)
@@ -137,7 +85,7 @@ export function CertificationsMediaSection() {
                     {t(item.tagId, item.tagEn)}
                   </span>
                 </div>
-                <h3 className="mt-4 font-display text-xl font-bold text-navy-900">
+                <h3 className="mt-4 font-display text-xl font-bold text-gold-900">
                   {item.title}
                 </h3>
                 <p className="mt-1 text-xs font-semibold text-ink-secondary">

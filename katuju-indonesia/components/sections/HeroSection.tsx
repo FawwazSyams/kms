@@ -13,7 +13,7 @@ export function HeroSection() {
   const { t } = useLanguage();
 
   return (
-    <section className="on-dark relative flex min-h-[580px] items-center overflow-x-clip bg-navy-950 px-5 pt-28 pb-14 sm:min-h-[650px] sm:px-8 sm:pt-32 sm:pb-16 lg:min-h-[760px] lg:pt-36 lg:pb-20">
+    <section className="on-dark relative flex min-h-[580px] items-center overflow-x-clip bg-gold-950 px-5 pt-28 pb-14 sm:min-h-[650px] sm:px-8 sm:pt-32 sm:pb-16 lg:min-h-[760px] lg:pt-36 lg:pb-20">
       {/* Full-bleed background hero image */}
       {siteConfig.media.heroImageSrc && (
         <Image

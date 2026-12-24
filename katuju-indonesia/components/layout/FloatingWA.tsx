@@ -55,9 +55,9 @@ export function FloatingWA() {
             })
           }
           aria-label={t("Chat KATUJU via WhatsApp", "Chat KATUJU on WhatsApp")}
-          className="fixed right-5 bottom-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-wa-600 text-white shadow-[0_14px_30px_-8px_rgba(29,122,82,0.55)] transition-all duration-300 hover:bg-wa-700 hover:scale-[1.03] sm:h-14 sm:w-auto sm:px-5"
+          className="fixed right-5 bottom-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-wa-600 text-white shadow-[0_14px_30px_-8px_rgba(29,122,82,0.55)] transition-all duration-300 hover:bg-wa-700 hover:scale-[1.03]"
         >
-          <FaWhatsapp className="w-10 h-10 text-white" />
+          <FaWhatsapp className="h-8 w-8 text-white" aria-hidden="true" />
         </motion.a>
       )}
     </AnimatePresence>

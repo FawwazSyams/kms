@@ -40,7 +40,7 @@ export function ProductDetailClient({
         >
           <Link
             href="/produk"
-            className="inline-flex items-center gap-1.5 font-semibold text-navy-900 hover:text-spice-700"
+            className="inline-flex items-center gap-1.5 font-semibold text-gold-900 hover:text-spice-700"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{t("Kembali ke Katalog", "Back to Catalog")}</span>
@@ -85,7 +85,7 @@ export function ProductDetailClient({
               </p>
             )}
 
-            <h1 className="mt-3 font-display text-3xl font-bold leading-tight text-navy-900 sm:text-4xl">
+            <h1 className="mt-3 font-display text-3xl font-bold leading-tight text-gold-900 sm:text-4xl">
               {displayName}
             </h1>
 
@@ -111,7 +111,7 @@ export function ProductDetailClient({
             {/* Quick specs */}
             <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="rounded-2xl bg-surface-warm p-3.5">
-                <p className="flex items-center gap-1.5 text-xs font-bold text-navy-900">
+                <p className="flex items-center gap-1.5 text-xs font-bold text-gold-900">
                   <Clock className="h-3.5 w-3.5 text-gold-600" aria-hidden="true" />
                   <span>{t("Umur Simpan", "Shelf Life")}</span>
                 </p>
@@ -120,7 +120,7 @@ export function ProductDetailClient({
                 </p>
               </div>
               <div className="rounded-2xl bg-surface-warm p-3.5">
-                <p className="flex items-center gap-1.5 text-xs font-bold text-navy-900">
+                <p className="flex items-center gap-1.5 text-xs font-bold text-gold-900">
                   <Package className="h-3.5 w-3.5 text-spice-700" aria-hidden="true" />
                   <span>{t("Berat / Isi", "Weight / Pack")}</span>
                 </p>
@@ -129,7 +129,7 @@ export function ProductDetailClient({
                 </p>
               </div>
               <div className="rounded-2xl bg-surface-warm p-3.5">
-                <p className="flex items-center gap-1.5 text-xs font-bold text-navy-900">
+                <p className="flex items-center gap-1.5 text-xs font-bold text-gold-900">
                   <Flame className="h-3.5 w-3.5 text-spice-700" aria-hidden="true" />
                   <span>{t("Level Rempah", "Spice Level")}</span>
                 </p>
@@ -143,7 +143,7 @@ export function ProductDetailClient({
 
             {/* Blok CTA Pembelian Multi-Kanal (PRD Sec. 6) */}
             <div className="mt-7 rounded-3xl border border-black/8 bg-canvas p-5">
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.1em] text-navy-900">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.1em] text-gold-900">
                 {t("Pilih Kanal Pembelian Resmi", "Choose Official Purchase Channel")}
               </p>
               <MarketplaceLinks
@@ -165,7 +165,7 @@ export function ProductDetailClient({
         {/* Komposisi, Penyajian & Alergen */}
         <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
           <div className="rounded-3xl border border-black/6 bg-surface p-6">
-            <h2 className="flex items-center gap-2 font-display text-xl font-semibold text-navy-900">
+            <h2 className="flex items-center gap-2 font-display text-xl font-semibold text-gold-900">
               <Package className="h-5 w-5 text-gold-600" aria-hidden="true" />
               <span>{t("Komposisi Utama", "Key Ingredients")}</span>
             </h2>
@@ -183,7 +183,7 @@ export function ProductDetailClient({
           </div>
 
           <div className="rounded-3xl border border-black/6 bg-surface p-6">
-            <h2 className="flex items-center gap-2 font-display text-xl font-semibold text-navy-900">
+            <h2 className="flex items-center gap-2 font-display text-xl font-semibold text-gold-900">
               <Utensils className="h-5 w-5 text-spice-700" aria-hidden="true" />
               <span>{t("Cara Penyajian", "Serving Instructions")}</span>
             </h2>
@@ -193,8 +193,8 @@ export function ProductDetailClient({
           </div>
 
           <div className="rounded-3xl border border-black/6 bg-surface p-6">
-            <h2 className="flex items-center gap-2 font-display text-xl font-semibold text-navy-900">
-              <AlertCircle className="h-5 w-5 text-navy-900" aria-hidden="true" />
+            <h2 className="flex items-center gap-2 font-display text-xl font-semibold text-gold-900">
+              <AlertCircle className="h-5 w-5 text-gold-900" aria-hidden="true" />
               <span>{t("Informasi Alergen", "Allergen Information")}</span>
             </h2>
             <p className="mt-3.5 text-sm leading-relaxed text-ink-secondary">
@@ -206,7 +206,7 @@ export function ProductDetailClient({
         {/* Produk Terkait */}
         <section className="mt-14">
           <div className="mb-6 flex items-end justify-between gap-4">
-            <h2 className="text-section text-navy-900">
+            <h2 className="text-section text-gold-900">
               {t("Varian Lainnya", "More to Explore")}
             </h2>
             <Link

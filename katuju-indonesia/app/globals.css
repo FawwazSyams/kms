@@ -6,9 +6,10 @@
 
 @theme {
   /* Brand & F&B Palette */
-  --color-navy-950: #071526;
-  --color-navy-900: #0b1f3a;
-  --color-navy-700: #1e3a5f;
+  /* Gold gelap (pengganti navy): latar gelap, judul & tombol utama */
+  --color-gold-950: #2a1d06;
+  --color-gold-900: #4a3410;
+  --color-gold-700: #6b4c17;
   --color-spice-700: #9a2b1d;
   --color-spice-600: #b83726;
   --color-shopee-600: #ee4d2d;
@@ -39,8 +40,8 @@
 
   /* Soft Shadows */
   --shadow-card-rest: 0 2px 8px -2px rgba(27, 25, 23, 0.04);
-  --shadow-pill-nav: 0 12px 32px -8px rgba(7, 21, 38, 0.14);
-  --shadow-card-hover: 0 20px 40px -16px rgba(11, 31, 58, 0.14);
+  --shadow-pill-nav: 0 12px 32px -8px rgba(42,29,6, 0.14);
+  --shadow-card-hover: 0 20px 40px -16px rgba(74,52,16, 0.14);
 }
 
 :root {
@@ -151,7 +152,7 @@ body {
 .katuju-card:hover {
   transform: translateY(-5px);
   box-shadow: var(--shadow-card-hover);
-  border-color: rgba(11, 31, 58, 0.12);
+  border-color: rgba(74,52,16, 0.12);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -197,7 +198,7 @@ body {
   z-index: 100;
   padding: 10px 18px;
   border-radius: 9999px;
-  background-color: var(--color-navy-900);
+  background-color: var(--color-gold-900);
   color: #ffffff;
   font-size: 0.875rem;
   font-weight: 600;
