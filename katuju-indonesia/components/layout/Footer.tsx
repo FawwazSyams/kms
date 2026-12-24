@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, MapPin, ShoppingBag } from "lucide-react";
+import type { ComponentType } from "react";
+import { Mail, MapPin } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
-import { InstagramIcon } from "@/components/ui/SocialIcons";
+import { SiShopee, SiTiktok } from "react-icons/si";
+import { InstagramIcon, TokopediaIcon } from "@/components/ui/SocialIcons";
 import { KatujuLogo } from "@/components/ui/KatujuLogo";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { siteConfig } from "@/data/site-config";
-import { buildWhatsAppUrl, isExternalHttpUrl } from "@/lib/utils";
+import { buildWhatsAppUrl, cn, isExternalHttpUrl } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 
 export function Footer() {
@@ -30,6 +32,51 @@ export function Footer() {
   const tiktokUrl = isExternalHttpUrl(siteConfig.marketplaces.tiktokShopStoreUrl)
     ? siteConfig.marketplaces.tiktokShopStoreUrl
     : "";
+
+  // Kanal resmi: ikon saja dengan warna brand masing-masing
+  const channels: Array<{
+    id: string;
+    label: string;
+    href: string;
+    internal?: boolean;
+    icon: ComponentType<{ className?: string }>;
+    bgClass: string;
+    onClick?: () => void;
+  }> = [
+    {
+      id: "shopee",
+      label: shopeeUrl ? "Shopee" : t("Shopee · Lihat Katalog", "Shopee · View Catalog"),
+      href: shopeeUrl || "/produk",
+      internal: !shopeeUrl,
+      icon: SiShopee,
+      bgClass: "bg-[#EE4D2D]",
+      onClick: () =>
+        trackEvent("click_shopee_product", { channel: "shopee", page: "footer" }),
+    },
+    {
+      id: "tokopedia",
+      label: "Tokopedia",
+      href: tokopediaUrl,
+      icon: TokopediaIcon,
+      bgClass: "bg-[#03AC0E]",
+    },
+    {
+      id: "tiktok",
+      label: "TikTok Shop",
+      href: tiktokUrl,
+      icon: SiTiktok,
+      bgClass: "bg-black",
+    },
+    {
+      id: "whatsapp",
+      label: "WhatsApp",
+      href: waUrl,
+      icon: FaWhatsapp,
+      bgClass: "bg-[#25D366]",
+      onClick: () =>
+        trackEvent("click_whatsapp_cta", { channel: "whatsapp", page: "footer" }),
+    },
+  ];
 
   return (
     <footer className="on-dark mt-20 rounded-t-[32px] bg-gold-500 text-white/85">
@@ -130,78 +177,45 @@ export function Footer() {
                 "This site is a showcase catalog. Retail orders redirect to Shopee, backup marketplaces, or WhatsApp."
               )}
             </p>
-            <div className="mt-4 flex flex-wrap gap-2.5">
-              {shopeeUrl ? (
-                <a
-                  href={shopeeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent("click_shopee_product", {
-                      channel: "shopee",
-                      page: "footer",
-                    })
-                  }
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-spice-700 px-4 text-xs font-semibold text-white transition-colors hover:bg-spice-600"
-                >
-                  <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Shopee</span>
-                </a>
-              ) : (
-                <Link
-                  href="/produk"
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/10 px-4 text-xs font-semibold text-white/90 hover:bg-white/15"
-                >
-                  <ShoppingBag className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" />
-                  <span>Shopee · {t("Lihat Katalog", "Catalog")}</span>
-                </Link>
-              )}
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              {channels.map((channel) => {
+                const Icon = channel.icon;
+                const className = cn(
+                  "inline-flex h-11 w-11 items-center justify-center rounded-full text-white shadow-[0_8px_18px_-8px_rgba(42,29,6,0.55)] transition-transform duration-300 hover:scale-[1.08]",
+                  channel.bgClass,
+                  !channel.href && "pointer-events-none opacity-60"
+                );
+                const label = channel.href
+                  ? channel.label
+                  : `${channel.label} · ${t("Segera Hadir", "Coming Soon")}`;
 
-              {tokopediaUrl ? (
-                <a
-                  href={tokopediaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-10 items-center rounded-full border border-white/20 px-4 text-xs font-semibold text-white/90 hover:bg-white/10"
-                >
-                  Tokopedia
-                </a>
-              ) : (
-                <span className="inline-flex min-h-10 items-center rounded-full border border-dashed border-white/20 px-4 text-xs text-white/60">
-                  Tokopedia
-                </span>
-              )}
-
-              {tiktokUrl ? (
-                <a
-                  href={tiktokUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-10 items-center rounded-full border border-white/20 px-4 text-xs font-semibold text-white/90 hover:bg-white/10"
-                >
-                  TikTok Shop
-                </a>
-              ) : (
-                <span className="inline-flex min-h-10 items-center rounded-full border border-dashed border-white/20 px-4 text-xs text-white/60">
-                  TikTok Shop
-                </span>
-              )}
-
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackEvent("click_whatsapp_cta", {
-                    channel: "whatsapp",
-                    page: "footer",
-                  })
+                if (!channel.href) {
+                  return (
+                    <span key={channel.id} className={className} title={label} aria-label={label} role="img">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                  );
                 }
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-wa-600 px-4 text-xs font-semibold text-white transition-colors hover:bg-wa-700"
-              >
-                <FaWhatsapp className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>WhatsApp</span>
-              </a>
+
+                return channel.internal ? (
+                  <Link key={channel.id} href={channel.href} className={className} title={label} aria-label={label}>
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <a
+                    key={channel.id}
+                    href={channel.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={channel.onClick}
+                    className={className}
+                    title={label}
+                    aria-label={label}
+                  >
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>

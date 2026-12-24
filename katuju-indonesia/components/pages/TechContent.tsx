@@ -1,9 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { certifications } from "@/data/certifications";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { RetortToggle } from "@/components/sections/RetortToggle";
-import { LottieBadge } from "@/components/ui/LottieBadge";
 import { PillLink } from "@/components/ui/PillButton";
 
 export function TechContent() {
@@ -49,27 +49,24 @@ export function TechContent() {
           )}
         </p>
 
-        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {certifications.map((cert) => (
             <article
               key={cert.id}
-              className="flex flex-col rounded-3xl border border-black/6 bg-surface p-6 shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)]"
+              className="flex flex-col items-center gap-4 rounded-3xl border border-black/6 bg-surface px-4 py-6 text-center shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)]"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-display text-2xl font-bold text-gold-900">
-                  {cert.code}
-                </span>
-                <LottieBadge name="seal-check" className="h-9 w-9" />
+              <div className="relative h-20 w-full">
+                <Image
+                  src={cert.logoSrc}
+                  alt={t(`Logo ${cert.code}`, `${cert.code} logo`)}
+                  fill
+                  sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 160px"
+                  className="object-contain"
+                />
               </div>
-              <p className="mt-2 text-sm font-bold text-ink-primary">
-                {t(cert.nameId, cert.nameEn)}
-              </p>
-              <p className="mt-0.5 text-xs font-semibold text-gold-600">
-                {t(cert.issuerId, cert.issuerEn)}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                {t(cert.scopeId, cert.scopeEn)}
-              </p>
+              <h3 className="font-display text-lg font-bold leading-tight text-gold-900">
+                {cert.code}
+              </h3>
             </article>
           ))}
         </div>
