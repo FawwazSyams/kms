@@ -20,7 +20,7 @@ export function B2BCtaBanner() {
 
   return (
     <section className="px-5 py-8 sm:px-8 lg:py-12">
-      <div className="on-dark minang-pattern-dark mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-gradient-to-br from-navy-950 via-navy-900 to-[#4a1811] px-6 py-10 text-white shadow-[0_24px_56px_-22px_rgba(7,21,38,0.45)] sm:px-10 sm:py-14">
+      <div className="on-dark minang-pattern-dark mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-navy-950 bg-gradient-to-br from-navy-950 via-navy-900 to-[#4a1811] px-6 py-10 text-white shadow-[0_24px_56px_-22px_rgba(7,21,38,0.45)] sm:px-10 sm:py-14">
         <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-eyebrow text-gold-400">

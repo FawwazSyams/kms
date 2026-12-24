@@ -1,13 +1,15 @@
 "use client";
 
+import Image from "next/image";
+import { useMemo, type CSSProperties } from "react";
 import { Award, BookOpen, Globe2, ShieldCheck, Tv } from "lucide-react";
+import LogoLoop from "@/components/LogoLoop";
 import {
   certifications,
   institutionalTrackRecord,
   mediaRecognitions,
 } from "@/data/certifications";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { LottieBadge } from "@/components/ui/LottieBadge";
 
 const mediaIcons = {
   natgeo: Tv,
@@ -16,7 +18,39 @@ const mediaIcons = {
 } as const;
 
 export function CertificationsMediaSection() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
+
+  // Logo Loop (React Bits) berisi 6 logo sertifikasi resmi
+  const certificationLogos = useMemo(
+    () =>
+      certifications.map((cert) => ({
+        ariaLabel: `${cert.code} – ${locale === "en" ? cert.nameEn : cert.nameId}`,
+        title: cert.code,
+        node: (
+          <span className="flex h-[168px] w-[148px] flex-col items-center justify-between gap-3 rounded-3xl border border-black/6 bg-surface px-5 py-5 shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)] sm:w-[168px]">
+            <span className="relative block h-16 w-full sm:h-20">
+              <Image
+                src={cert.logoSrc}
+                alt=""
+                fill
+                sizes="168px"
+                draggable={false}
+                className="object-contain"
+              />
+            </span>
+            <span className="flex min-h-[2.75rem] flex-col items-center gap-1 text-center">
+              <span className="font-display text-base font-bold leading-none text-navy-900">
+                {cert.code}
+              </span>
+              <span className="line-clamp-2 text-[0.65rem] font-semibold leading-tight text-gold-600">
+                {locale === "en" ? cert.issuerEn : cert.issuerId}
+              </span>
+            </span>
+          </span>
+        ),
+      })),
+    [locale]
+  );
 
   return (
     <section className="px-5 py-12 sm:px-8 lg:py-16">
@@ -39,34 +73,20 @@ export function CertificationsMediaSection() {
           </p>
         </div>
 
-        <div className="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-          {certifications.map((cert) => (
-            <div
-              key={cert.id}
-              className="flex items-start gap-3.5 rounded-3xl border border-black/6 bg-surface p-5 shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)]"
-            >
-              <LottieBadge
-                name="seal-check"
-                className="mt-0.5 h-10 w-10 shrink-0"
-              />
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-display text-lg font-bold text-navy-900">
-                    {cert.code}
-                  </span>
-                  <span className="rounded-full bg-surface-warm px-2.5 py-0.5 text-[0.65rem] font-semibold text-gold-600">
-                    {t(cert.issuerId, cert.issuerEn)}
-                  </span>
-                </div>
-                <p className="mt-1 text-xs font-semibold text-ink-primary">
-                  {t(cert.nameId, cert.nameEn)}
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
-                  {t(cert.scopeId, cert.scopeEn)}
-                </p>
-              </div>
-            </div>
-          ))}
+        <div className="mt-7">
+          <LogoLoop
+            logos={certificationLogos}
+            speed={60}
+            direction="left"
+            logoHeight={16}
+            gap={16}
+            hoverSpeed={0}
+            scaleOnHover={false}
+            fadeOut
+            fadeOutWidth={0.08}
+            ariaLabel={t("Logo sertifikasi KATUJU", "KATUJU certification logos")}
+            style={{ "--logoloop-pad": "8px" } as CSSProperties}
+          />
         </div>
 
         {/* Bagian 2: Rekam Jejak Institusional Publik (tanpa nominal transaksi rahasia) */}

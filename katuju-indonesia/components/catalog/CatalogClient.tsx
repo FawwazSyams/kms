@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from "lucide-react";
 import {
   filterCategories,
   products,
@@ -22,6 +22,21 @@ const brandOptions: Array<"SEMUA" | ProductBrand> = [
   "BARANUSA",
   "MAMBUMI",
 ];
+
+const PRODUCTS_PER_PAGE = 20;
+
+/** Nomor halaman ringkas: 1 … 4 5 6 … 10 */
+function getPageItems(current: number, total: number): Array<number | "gap"> {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const items: Array<number | "gap"> = [1];
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+  if (start > 2) items.push("gap");
+  for (let i = start; i <= end; i++) items.push(i);
+  if (end < total - 1) items.push("gap");
+  items.push(total);
+  return items;
+}
 
 export function CatalogClient() {
   const { locale, t } = useLanguage();
@@ -55,6 +70,23 @@ export function CatalogClient() {
       return true;
     });
   }, [activeBrand, activeCategory, searchQuery]);
+
+  // Halaman otomatis kembali ke 1 setiap kali filter/pencarian berubah
+  const filterKey = `${activeBrand}|${activeCategory}|${searchQuery.trim().toLowerCase()}`;
+  const [pageState, setPageState] = useState({ key: filterKey, page: 1 });
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE));
+  const currentPage =
+    pageState.key === filterKey ? Math.min(pageState.page, totalPages) : 1;
+  const pageStart = (currentPage - 1) * PRODUCTS_PER_PAGE;
+  const pagedProducts = filteredProducts.slice(pageStart, pageStart + PRODUCTS_PER_PAGE);
+  const resultsRef = useRef<HTMLDivElement | null>(null);
+
+  const goToPage = (page: number) => {
+    const next = Math.min(Math.max(page, 1), totalPages);
+    if (next === currentPage) return;
+    setPageState({ key: filterKey, page: next });
+    resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const resetFilters = () => {
     setActiveBrand("SEMUA");
@@ -184,10 +216,17 @@ export function CatalogClient() {
         </div>
 
         {/* Status jumlah hasil */}
-        <div className="mt-6 flex items-center justify-between gap-3 text-xs text-ink-secondary sm:text-sm">
+        <div
+          ref={resultsRef}
+          className="mt-6 flex scroll-mt-28 items-center justify-between gap-3 text-xs text-ink-secondary sm:text-sm"
+        >
           <p className="tabular-nums">
             {t("Menampilkan", "Showing")}{" "}
-            <strong className="text-navy-900">{filteredProducts.length}</strong>{" "}
+            <strong className="text-navy-900">
+              {filteredProducts.length > PRODUCTS_PER_PAGE
+                ? `${pageStart + 1}–${pageStart + pagedProducts.length}`
+                : filteredProducts.length}
+            </strong>{" "}
             {t(`dari ${products.length} produk`, `of ${products.length} products`)}
             {activeBrand !== "SEMUA" ? ` · ${activeBrand}` : ""}
             {activeCategory !== "Semua" ? ` · ${activeCategory}` : ""}
@@ -208,7 +247,7 @@ export function CatalogClient() {
         {/* Grid Produk atau Empty State */}
         {filteredProducts.length > 0 ? (
           <div className="mt-5 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
-            {filteredProducts.map((product) => (
+            {pagedProducts.map((product) => (
               <ProductCard
                 key={product.slug}
                 product={product}
@@ -217,7 +256,64 @@ export function CatalogClient() {
               />
             ))}
           </div>
-        ) : (
+        ) : null}
+
+        {filteredProducts.length > 0 && totalPages > 1 && (
+          <nav
+            className="mt-8 flex flex-wrap items-center justify-center gap-1.5"
+            aria-label={t("Navigasi halaman katalog", "Catalog pagination")}
+          >
+            <button
+              type="button"
+              onClick={() => goToPage(currentPage - 1)}
+              disabled={currentPage === 1}
+              aria-label={t("Halaman sebelumnya", "Previous page")}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/8 bg-surface-warm text-navy-900 transition-colors hover:bg-surface-sand disabled:pointer-events-none disabled:opacity-40"
+            >
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
+
+            {getPageItems(currentPage, totalPages).map((item, idx) =>
+              item === "gap" ? (
+                <span
+                  key={`gap-${idx}`}
+                  className="inline-flex h-10 w-6 items-center justify-center text-sm text-ink-secondary"
+                  aria-hidden="true"
+                >
+                  …
+                </span>
+              ) : (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => goToPage(item)}
+                  aria-current={item === currentPage ? "page" : undefined}
+                  aria-label={t(`Halaman ${item}`, `Page ${item}`)}
+                  className={cn(
+                    "inline-flex h-10 min-w-10 items-center justify-center rounded-full px-3 text-sm font-bold tabular-nums transition-colors",
+                    item === currentPage
+                      ? "bg-navy-900 text-white"
+                      : "border border-black/8 bg-surface-warm text-navy-900 hover:bg-surface-sand"
+                  )}
+                >
+                  {item}
+                </button>
+              )
+            )}
+
+            <button
+              type="button"
+              onClick={() => goToPage(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              aria-label={t("Halaman berikutnya", "Next page")}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/8 bg-surface-warm text-navy-900 transition-colors hover:bg-surface-sand disabled:pointer-events-none disabled:opacity-40"
+            >
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </nav>
+        )}
+
+        {filteredProducts.length === 0 && (
           <div className="mt-8 rounded-[28px] border border-dashed border-black/15 bg-surface p-10 text-center">
             <h2 className="font-display text-2xl font-semibold text-navy-900">
               {activeBrand === "MAMBUMI"

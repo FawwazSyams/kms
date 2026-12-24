@@ -7,6 +7,8 @@ export type ProductFilterCategory =
   | "Vegan"
   | "Bumbu"
   | "For Kids"
+  | "Nasi Siap Saji"
+  | "Paket Duo"
   | "Hampers";
 
 export type ProductBadgeType = "Best Seller" | "Vegan" | "Kids" | "Hampers" | "Bumbu";
@@ -20,7 +22,7 @@ export interface Product {
   category: Exclude<ProductFilterCategory, "Semua">;
   subCategoryId: string;
   subCategoryEn: string;
-  price: number;
+  price: number | null; // null = harga dikonfirmasi via admin
   weightLabel: string;
   shelfLifeId: string;
   shelfLifeEn: string;
@@ -59,7 +61,391 @@ export const filterCategories: Array<{
   { id: "Vegan", labelId: "Vegan", labelEn: "Vegan" },
   { id: "Bumbu", labelId: "Bumbu", labelEn: "Spice Pastes" },
   { id: "For Kids", labelId: "For Kids", labelEn: "For Kids" },
+  { id: "Nasi Siap Saji", labelId: "Nasi Siap Saji", labelEn: "Ready Rice Meals" },
+  { id: "Paket Duo", labelId: "Paket Duo", labelEn: "Duo Bundles" },
   { id: "Hampers", labelId: "Hampers", labelEn: "Hampers" },
+];
+
+// ---------------------------------------------------------------------------
+// SKU tambahan berdasarkan foto produk resmi di public/images/products.
+// Harga, gramasi & isi paket final dikonfirmasi via admin (price: null).
+// ---------------------------------------------------------------------------
+
+type ProductSeed = Pick<
+  Product,
+  "slug" | "name" | "nameEn" | "category" | "subCategoryId" | "subCategoryEn" | "shortDescId" | "shortDescEn"
+> &
+  Partial<Omit<Product, "slug">> & {
+    /** Isi paket / komponen yang tertera di foto kemasan */
+    contentsId?: string[];
+    contentsEn?: string[];
+  };
+
+const AMBIENT_SHELF_ID = "Hingga 12 bulan suhu ruang*";
+const AMBIENT_SHELF_EN = "Up to 12 months ambient*";
+
+function createProduct(seed: ProductSeed): Product {
+  const { contentsId, contentsEn, ...rest } = seed;
+  const isBundle = seed.category === "Hampers" || seed.category === "Paket Duo";
+  const isRice = seed.category === "Nasi Siap Saji";
+
+  return {
+    brand: "KATUJU",
+    price: null,
+    weightLabel: "[Konfirmasi]",
+    shelfLifeId: AMBIENT_SHELF_ID,
+    shelfLifeEn: AMBIENT_SHELF_EN,
+    spiceLevel: 2,
+    badges: [],
+    featured: false,
+    inStock: true,
+    imageSrc: `/images/products/${seed.slug}.webp`,
+    shopeeUrl: "",
+    fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
+    whatsappMessage: `Halo KATUJU, saya tertarik memesan *${seed.name}*. Boleh info harga${
+      isBundle ? ", isi paket," : ""
+    } dan ketersediaan stoknya?`,
+    descriptionId: `${seed.shortDescId} Diproses steril komersial retort ±121°C sehingga aman disimpan di suhu ruang tanpa pengawet, praktis untuk stok rumah, bekal perjalanan, maupun oleh-oleh khas Padang.`,
+    descriptionEn: `${seed.shortDescEn} Commercially sterilized via ±121°C retort for safe room-temperature storage with no preservatives — ideal for the pantry, travel, or Padang souvenirs.`,
+    ingredientsId: contentsId ?? ["Komposisi lengkap tertera pada label kemasan"],
+    ingredientsEn: contentsEn ?? ["Full ingredients listed on the pack label"],
+    allergensId: isBundle
+      ? "Menyesuaikan varian di dalam paket. Periksa label setiap kemasan."
+      : "Periksa label kemasan final untuk informasi alergen.",
+    allergensEn: isBundle
+      ? "Depends on the variants inside. Check each pack label."
+      : "Check final pack label for complete allergen details.",
+    servingId: isRice
+      ? "Rendam pouch tertutup dalam air panas 5–7 menit, atau tuang ke piring lalu hangatkan di microwave. Siap santap tanpa perlu memasak nasi."
+      : isBundle
+        ? "Setiap pouch siap dihangatkan dalam air panas 3–5 menit sebelum disajikan."
+        : "Rendam pouch tertutup dalam air panas 3–5 menit, atau tuang lalu panaskan sebentar di wajan/microwave. Siap santap bersama nasi hangat.",
+    servingEn: isRice
+      ? "Submerge the sealed pouch in hot water for 5–7 minutes, or plate and warm in a microwave. Ready to eat, no rice cooking needed."
+      : isBundle
+        ? "Each pouch is ready to warm in hot water for 3–5 minutes before serving."
+        : "Submerge the sealed pouch in hot water for 3–5 minutes, or empty and warm briefly in a pan or microwave. Serve with steamed rice.",
+    accentTone: "terracotta",
+    ...rest,
+  };
+}
+
+const additionalProducts: Product[] = [
+  // --- Satuan ---
+  createProduct({
+    slug: "rendang-singkong",
+    name: "Rendang Singkong",
+    nameEn: "Cassava Rendang",
+    category: "Vegan",
+    subCategoryId: "Nabati",
+    subCategoryEn: "Plant-Based",
+    badges: ["Vegan"],
+    accentTone: "herbal",
+    shortDescId: "Potongan singkong pulen berbalut bumbu rendang Minang yang pekat dan legit.",
+    shortDescEn: "Tender cassava chunks coated in rich, caramelized Minang rendang spices.",
+  }),
+  createProduct({
+    slug: "rendang-seporsi",
+    name: "Rendang Seporsi Isi 3 Potong",
+    nameEn: "Single-Serve Rendang (3 Pieces)",
+    category: "Daging",
+    subCategoryId: "Kemasan Cicip",
+    subCategoryEn: "Tasting Pack",
+    weightLabel: "80 g",
+    shortDescId: "Kemasan cicip 80 g berisi 3 potong rendang meatball / daging giling, pas untuk sekali makan.",
+    shortDescEn: "80 g tasting pack with 3 pieces of meatball / minced beef rendang, perfect for one meal.",
+  }),
+  createProduct({
+    slug: "rendang-seporsi-isi-1",
+    name: "Rendang Seporsi Isi 1 Potong",
+    nameEn: "Single-Serve Rendang (1 Piece)",
+    category: "Daging",
+    subCategoryId: "Kemasan Cicip",
+    subCategoryEn: "Tasting Pack",
+    weightLabel: "80 g",
+    shortDescId: "Kemasan cicip 80 g berisi 1 potong rendang daging sapi utuh untuk sekali santap.",
+    shortDescEn: "80 g tasting pack with one whole piece of beef rendang for a single serving.",
+  }),
+
+  // --- Nasi Siap Saji ---
+  createProduct({
+    slug: "nasi-goreng-rendang",
+    name: "Nasi Goreng Rendang",
+    nameEn: "Rendang Fried Rice",
+    category: "Nasi Siap Saji",
+    subCategoryId: "Nasi Siap Saji",
+    subCategoryEn: "Ready Rice Meal",
+    weightLabel: "250 g",
+    badges: ["Best Seller"],
+    featured: true,
+    shortDescId: "Nasi goreng berbumbu rendang dalam pouch retort 250 g — pertama di Indonesia, tinggal hangatkan.",
+    shortDescEn: "Rendang-spiced fried rice in a 250 g retort pouch — a first in Indonesia, just heat and eat.",
+  }),
+  createProduct({
+    slug: "nasi-gurih-siap-saji-rendang-daging",
+    name: "Nasi Gurih Siap Saji Rendang Daging",
+    nameEn: "Ready-to-Eat Savory Rice with Beef Rendang",
+    category: "Nasi Siap Saji",
+    subCategoryId: "Nasi Siap Saji",
+    subCategoryEn: "Ready Rice Meal",
+    weightLabel: "250 g",
+    shortDescId: "Nasi gurih lengkap dengan lauk rendang daging sapi dalam satu pouch 250 g.",
+    shortDescEn: "Savory rice complete with beef rendang in a single 250 g pouch.",
+  }),
+  createProduct({
+    slug: "nasi-gurih-siap-saji-ayam-balado",
+    name: "Nasi Gurih Siap Saji Ayam Balado",
+    nameEn: "Ready-to-Eat Savory Rice with Chicken Balado",
+    category: "Nasi Siap Saji",
+    subCategoryId: "Nasi Siap Saji",
+    subCategoryEn: "Ready Rice Meal",
+    weightLabel: "250 g",
+    shortDescId: "Nasi gurih dengan ayam balado pedas khas Minang, praktis dalam pouch 250 g.",
+    shortDescEn: "Savory rice with spicy Minang-style chicken balado in a handy 250 g pouch.",
+  }),
+  createProduct({
+    slug: "nasi-gurih-siap-saji-ayam-asam-manis",
+    name: "Nasi Gurih Siap Saji Ayam Asam Manis",
+    nameEn: "Ready-to-Eat Savory Rice with Sweet & Sour Chicken",
+    category: "Nasi Siap Saji",
+    subCategoryId: "Nasi Siap Saji",
+    subCategoryEn: "Ready Rice Meal",
+    weightLabel: "250 g",
+    spiceLevel: 1,
+    shortDescId: "Nasi gurih dengan ayam saus asam manis yang segar, siap santap dalam pouch 250 g.",
+    shortDescEn: "Savory rice with tangy sweet & sour chicken, ready to eat in a 250 g pouch.",
+  }),
+  createProduct({
+    slug: "nasi-gurih-siap-saji-gulai-ikan",
+    name: "Nasi Gurih Siap Saji Gulai Ikan",
+    nameEn: "Ready-to-Eat Savory Rice with Fish Gulai",
+    category: "Nasi Siap Saji",
+    subCategoryId: "Nasi Siap Saji",
+    subCategoryEn: "Ready Rice Meal",
+    weightLabel: "250 g",
+    accentTone: "navy",
+    shortDescId: "Nasi gurih dengan gulai ikan berkuah kuning kaya rempah, praktis dalam pouch 250 g.",
+    shortDescEn: "Savory rice with turmeric-rich fish gulai curry in a convenient 250 g pouch.",
+  }),
+
+  // --- Paket Duo ---
+  createProduct({
+    slug: "paket-duo-best-seller-1",
+    name: "Paket Duo Best Seller 1",
+    nameEn: "Best Seller Duo Bundle 1",
+    category: "Paket Duo",
+    subCategoryId: "Paket Duo",
+    subCategoryEn: "Duo Bundle",
+    badges: ["Best Seller"],
+    featured: true,
+    shortDescId: "Paket dua varian terlaris: Rendang Daging dan Rendang Lokan.",
+    shortDescEn: "Two best-selling variants: Beef Rendang and Lokan Clam Rendang.",
+    contentsId: ["1 pouch Rendang Daging", "1 pouch Rendang Lokan"],
+    contentsEn: ["1 pouch Beef Rendang", "1 pouch Lokan Clam Rendang"],
+  }),
+  createProduct({
+    slug: "paket-duo-best-seller-3",
+    name: "Paket Duo Best Seller 3",
+    nameEn: "Best Seller Duo Bundle 3",
+    category: "Paket Duo",
+    subCategoryId: "Paket Duo",
+    subCategoryEn: "Duo Bundle",
+    badges: ["Best Seller"],
+    shortDescId: "Paket dua varian terlaris: Rendang Lokan dan Rendang Ayam.",
+    shortDescEn: "Two best-selling variants: Lokan Clam Rendang and Chicken Rendang.",
+    contentsId: ["1 pouch Rendang Lokan", "1 pouch Rendang Ayam"],
+    contentsEn: ["1 pouch Lokan Clam Rendang", "1 pouch Chicken Rendang"],
+  }),
+  createProduct({
+    slug: "paket-duo-hemat-1",
+    name: "Paket Duo Hemat 1",
+    nameEn: "Value Duo Bundle 1",
+    category: "Paket Duo",
+    subCategoryId: "Paket Duo",
+    subCategoryEn: "Duo Bundle",
+    shortDescId: "Paket hemat Nasi Goreng Rendang dan Rendang Daging untuk makan praktis.",
+    shortDescEn: "Value bundle of Rendang Fried Rice and Beef Rendang for an easy meal.",
+    contentsId: ["1 pouch Nasi Goreng Rendang", "1 pouch Rendang Daging"],
+    contentsEn: ["1 pouch Rendang Fried Rice", "1 pouch Beef Rendang"],
+  }),
+  createProduct({
+    slug: "paket-duo-hemat-2",
+    name: "Paket Duo Hemat 2",
+    nameEn: "Value Duo Bundle 2",
+    category: "Paket Duo",
+    subCategoryId: "Paket Duo",
+    subCategoryEn: "Duo Bundle",
+    shortDescId: "Paket hemat Nasi Goreng Rendang dan Rendang Lokan untuk makan praktis.",
+    shortDescEn: "Value bundle of Rendang Fried Rice and Lokan Clam Rendang for an easy meal.",
+    contentsId: ["1 pouch Nasi Goreng Rendang", "1 pouch Rendang Lokan"],
+    contentsEn: ["1 pouch Rendang Fried Rice", "1 pouch Lokan Clam Rendang"],
+  }),
+  createProduct({
+    slug: "paket-duo-super-hemat-1",
+    name: "Paket Duo Super Hemat 1",
+    nameEn: "Super Value Duo Bundle 1",
+    category: "Paket Duo",
+    subCategoryId: "Paket Duo",
+    subCategoryEn: "Duo Bundle",
+    shortDescId: "Paket super hemat Nasi Goreng Rendang dan Rendang Jamur.",
+    shortDescEn: "Super value bundle of Rendang Fried Rice and Mushroom Rendang.",
+    contentsId: ["1 pouch Nasi Goreng Rendang", "1 pouch Rendang Jamur"],
+    contentsEn: ["1 pouch Rendang Fried Rice", "1 pouch Mushroom Rendang"],
+  }),
+  createProduct({
+    slug: "paket-duo-super-hemat-2",
+    name: "Paket Duo Super Hemat 2",
+    nameEn: "Super Value Duo Bundle 2",
+    category: "Paket Duo",
+    subCategoryId: "Paket Duo",
+    subCategoryEn: "Duo Bundle",
+    shortDescId: "Paket super hemat Nasi Goreng Rendang dan Rendang Jengkol.",
+    shortDescEn: "Super value bundle of Rendang Fried Rice and Jengkol Rendang.",
+    contentsId: ["1 pouch Nasi Goreng Rendang", "1 pouch Rendang Jengkol"],
+    contentsEn: ["1 pouch Rendang Fried Rice", "1 pouch Jengkol Rendang"],
+  }),
+  createProduct({
+    slug: "paket-duo-vegan-1",
+    name: "Paket Duo Vegan 1",
+    nameEn: "Vegan Duo Bundle 1",
+    category: "Paket Duo",
+    subCategoryId: "Paket Duo Vegan",
+    subCategoryEn: "Vegan Duo Bundle",
+    badges: ["Vegan"],
+    accentTone: "herbal",
+    shortDescId: "Paket nabati Rendang Jantung Pisang dan Rendang Singkong.",
+    shortDescEn: "Plant-based bundle of Banana Blossom Rendang and Cassava Rendang.",
+    contentsId: ["1 pouch Rendang Jantung Pisang", "1 pouch Rendang Singkong"],
+    contentsEn: ["1 pouch Banana Blossom Rendang", "1 pouch Cassava Rendang"],
+  }),
+  createProduct({
+    slug: "paket-duo-vegan-2",
+    name: "Paket Duo Vegan 2",
+    nameEn: "Vegan Duo Bundle 2",
+    category: "Paket Duo",
+    subCategoryId: "Paket Duo Vegan",
+    subCategoryEn: "Vegan Duo Bundle",
+    badges: ["Vegan"],
+    accentTone: "herbal",
+    shortDescId: "Paket nabati Rendang Jamur dan Rendang Jengkol.",
+    shortDescEn: "Plant-based bundle of Mushroom Rendang and Jengkol Rendang.",
+    contentsId: ["1 pouch Rendang Jamur", "1 pouch Rendang Jengkol"],
+    contentsEn: ["1 pouch Mushroom Rendang", "1 pouch Jengkol Rendang"],
+  }),
+
+  // --- Hampers ---
+  createProduct({
+    slug: "hampers-best-seller",
+    name: "Hampers Best Seller",
+    nameEn: "Best Seller Hampers",
+    category: "Hampers",
+    subCategoryId: "Hampers",
+    subCategoryEn: "Gift Hampers",
+    badges: ["Hampers", "Best Seller"],
+    accentTone: "gold",
+    shortDescId: "Hampers berisi tiga varian terlaris: Rendang Lokan, Rendang Daging, dan Rendang Jantung Pisang.",
+    shortDescEn: "Gift box with three best sellers: Lokan Clam, Beef, and Banana Blossom Rendang.",
+    contentsId: ["Rendang Lokan", "Rendang Daging", "Rendang Jantung Pisang"],
+    contentsEn: ["Lokan Clam Rendang", "Beef Rendang", "Banana Blossom Rendang"],
+  }),
+  createProduct({
+    slug: "hampers-idul-fitri",
+    name: "Hampers Idul Fitri",
+    nameEn: "Eid al-Fitr Hampers",
+    category: "Hampers",
+    subCategoryId: "Hampers Hari Raya",
+    subCategoryEn: "Festive Hampers",
+    badges: ["Hampers"],
+    accentTone: "gold",
+    shortDescId: "Produk baru: tas hampers Idul Fitri bermotif rumah gadang berisi pilihan rendang KATUJU.",
+    shortDescEn: "New: Eid al-Fitr gift bag with Rumah Gadang motif, filled with selected KATUJU rendang.",
+    contentsId: ["Kombinasi varian rendang KATUJU (isi final dikonfirmasi bersama admin)"],
+    contentsEn: ["Assorted KATUJU rendang pouches (final contents confirmed upon order)"],
+  }),
+  createProduct({
+    slug: "hampers-rendang-ramadhan",
+    name: "Hampers Rendang Ramadhan",
+    nameEn: "Ramadan Rendang Hampers",
+    category: "Hampers",
+    subCategoryId: "Hampers Hari Raya",
+    subCategoryEn: "Festive Hampers",
+    badges: ["Hampers"],
+    accentTone: "gold",
+    shortDescId: "Hampers Ramadhan berisi Rendang Suwir, Rendang Daging Giling, dan Rendang Jamur.",
+    shortDescEn: "Ramadan gift box with Shredded Beef, Minced Beef, and Mushroom Rendang.",
+    contentsId: ["Rendang Suwir", "Rendang Daging Giling", "Rendang Jamur"],
+    contentsEn: ["Shredded Beef Rendang", "Minced Beef Rendang", "Mushroom Rendang"],
+  }),
+  createProduct({
+    slug: "hampers-meat-series",
+    name: "Hampers Meat Series",
+    nameEn: "Meat Series Hampers",
+    category: "Hampers",
+    subCategoryId: "Hampers",
+    subCategoryEn: "Gift Hampers",
+    badges: ["Hampers"],
+    accentTone: "gold",
+    shortDescId: "Hampers khusus pencinta daging: Rendang Daging Giling, Rendang Daging, dan Rendang Suwir.",
+    shortDescEn: "For meat lovers: Minced Beef, Beef, and Shredded Beef Rendang.",
+    contentsId: ["Rendang Daging Giling", "Rendang Daging", "Rendang Suwir"],
+    contentsEn: ["Minced Beef Rendang", "Beef Rendang", "Shredded Beef Rendang"],
+  }),
+  createProduct({
+    slug: "hampers-seafood",
+    name: "Hampers Seafood",
+    nameEn: "Seafood Hampers",
+    category: "Hampers",
+    subCategoryId: "Hampers",
+    subCategoryEn: "Gift Hampers",
+    badges: ["Hampers"],
+    accentTone: "gold",
+    shortDescId: "Hampers hasil laut berisi Rendang Lokan dan Rendang Tuna.",
+    shortDescEn: "Seafood gift box with Lokan Clam Rendang and Tuna Rendang.",
+    contentsId: ["2 pouch Rendang Lokan", "1 pouch Rendang Tuna"],
+    contentsEn: ["2 pouches Lokan Clam Rendang", "1 pouch Tuna Rendang"],
+  }),
+  createProduct({
+    slug: "hampers-spesial",
+    name: "Hampers Spesial",
+    nameEn: "Special Hampers",
+    category: "Hampers",
+    subCategoryId: "Hampers",
+    subCategoryEn: "Gift Hampers",
+    badges: ["Hampers"],
+    accentTone: "gold",
+    shortDescId: "Hampers spesial berisi Rendang Tuna, Rendang Daging, dan Rendang Ayam.",
+    shortDescEn: "Special gift box with Tuna, Beef, and Chicken Rendang.",
+    contentsId: ["Rendang Tuna", "Rendang Daging", "Rendang Ayam"],
+    contentsEn: ["Tuna Rendang", "Beef Rendang", "Chicken Rendang"],
+  }),
+  createProduct({
+    slug: "hampers-vegan-series",
+    name: "Hampers Vegan Series",
+    nameEn: "Vegan Series Hampers",
+    category: "Hampers",
+    subCategoryId: "Hampers Vegan",
+    subCategoryEn: "Vegan Hampers",
+    badges: ["Hampers", "Vegan"],
+    accentTone: "herbal",
+    shortDescId: "Hampers nabati berisi Rendang Jantung Pisang, Rendang Jamur, dan Rendang Singkong.",
+    shortDescEn: "Plant-based gift box with Banana Blossom, Mushroom, and Cassava Rendang.",
+    contentsId: ["Rendang Jantung Pisang", "Rendang Jamur", "Rendang Singkong"],
+    contentsEn: ["Banana Blossom Rendang", "Mushroom Rendang", "Cassava Rendang"],
+  }),
+  createProduct({
+    slug: "hampers-vegan-series-2",
+    name: "Hampers Vegan Series 2",
+    nameEn: "Vegan Series Hampers 2",
+    category: "Hampers",
+    subCategoryId: "Hampers Vegan",
+    subCategoryEn: "Vegan Hampers",
+    badges: ["Hampers", "Vegan"],
+    accentTone: "herbal",
+    shortDescId: "Hampers nabati berisi Rendang Jantung Pisang, Rendang Jamur, dan Rendang Jengkol.",
+    shortDescEn: "Plant-based gift box with Banana Blossom, Mushroom, and Jengkol Rendang.",
+    contentsId: ["Rendang Jantung Pisang", "Rendang Jamur", "Rendang Jengkol"],
+    contentsEn: ["Banana Blossom Rendang", "Mushroom Rendang", "Jengkol Rendang"],
+  }),
 ];
 
 export const products: Product[] = [
@@ -79,7 +465,7 @@ export const products: Product[] = [
     badges: ["Best Seller"],
     featured: true,
     inStock: true,
-    imageSrc: null,
+    imageSrc: "/images/products/rendang-daging.webp",
     shopeeUrl: "",
     fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
@@ -130,7 +516,7 @@ export const products: Product[] = [
     badges: ["Best Seller"],
     featured: true,
     inStock: true,
-    imageSrc: null,
+    imageSrc: "/images/products/rendang-daging-giling.webp",
     shopeeUrl: "",
     fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
@@ -179,7 +565,7 @@ export const products: Product[] = [
     badges: [],
     featured: true,
     inStock: true,
-    imageSrc: null,
+    imageSrc: "/images/products/rendang-suwir.webp",
     shopeeUrl: "",
     fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
@@ -226,7 +612,7 @@ export const products: Product[] = [
     badges: [],
     featured: false,
     inStock: true,
-    imageSrc: null,
+    imageSrc: "/images/products/rendang-paru.webp",
     shopeeUrl: "",
     fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
@@ -273,7 +659,7 @@ export const products: Product[] = [
     badges: ["Best Seller"],
     featured: true,
     inStock: true,
-    imageSrc: null,
+    imageSrc: "/images/products/rendang-ayam.webp",
     shopeeUrl: "",
     fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
@@ -320,7 +706,7 @@ export const products: Product[] = [
     badges: [],
     featured: false,
     inStock: true,
-    imageSrc: null,
+    imageSrc: "/images/products/rendang-lokan.webp",
     shopeeUrl: "",
     fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
@@ -367,7 +753,7 @@ export const products: Product[] = [
     badges: [],
     featured: true,
     inStock: true,
-    imageSrc: null,
+    imageSrc: "/images/products/rendang-tuna.webp",
     shopeeUrl: "",
     fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
@@ -412,7 +798,7 @@ export const products: Product[] = [
     badges: ["Vegan"],
     featured: true,
     inStock: true,
-    imageSrc: null,
+    imageSrc: "/images/products/rendang-jamur.webp",
     shopeeUrl: "",
     fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
@@ -459,7 +845,7 @@ export const products: Product[] = [
     badges: ["Vegan"],
     featured: false,
     inStock: true,
-    imageSrc: null,
+    imageSrc: "/images/products/rendang-jengkol.webp",
     shopeeUrl: "",
     fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
@@ -506,7 +892,7 @@ export const products: Product[] = [
     badges: ["Vegan"],
     featured: false,
     inStock: true,
-    imageSrc: null,
+    imageSrc: "/images/products/rendang-jantung-pisang.webp",
     shopeeUrl: "",
     fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
@@ -552,7 +938,7 @@ export const products: Product[] = [
     badges: ["Bumbu"],
     featured: true,
     inStock: true,
-    imageSrc: null,
+    imageSrc: "/images/products/pasta-rendang.webp",
     shopeeUrl: "",
     fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
@@ -599,7 +985,7 @@ export const products: Product[] = [
     badges: ["Kids"],
     featured: false,
     inStock: true,
-    imageSrc: null,
+    imageSrc: "/images/products/rendang-suwir-khusus-anak-daging-ayam.webp",
     shopeeUrl: "",
     fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
@@ -644,7 +1030,7 @@ export const products: Product[] = [
     badges: ["Kids"],
     featured: false,
     inStock: true,
-    imageSrc: null,
+    imageSrc: "/images/products/rendang-suwir-khusus-anak-rendang-daging.webp",
     shopeeUrl: "",
     fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
@@ -689,7 +1075,7 @@ export const products: Product[] = [
     badges: ["Hampers"],
     featured: true,
     inStock: true,
-    imageSrc: null,
+    imageSrc: "/images/products/hampers-rendang-lebaran.webp",
     shopeeUrl: "",
     fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
@@ -714,6 +1100,7 @@ export const products: Product[] = [
       "Each pouch inside is ready to warm in hot water for 3–5 minutes.",
     accentTone: "gold",
   },
+  ...additionalProducts,
 ];
 
 export function getProductBySlug(slug: string): Product | undefined {

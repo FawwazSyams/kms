@@ -7,7 +7,7 @@ import { siteConfig } from "@/data/site-config";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { EditorialProductMedia } from "@/components/ui/EditorialMedia";
 import { MarketplaceLinks } from "@/components/ui/MarketplaceLinks";
-import { buildWhatsAppUrl, cn, formatRupiah, isExternalHttpUrl } from "@/lib/utils";
+import { buildWhatsAppUrl, cn, formatPriceLabel, isExternalHttpUrl } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 
 interface ProductCardProps {
@@ -83,7 +83,7 @@ export function ProductCard({
         </Link>
 
         <p className="mt-2 tabular-nums text-[1.05rem] sm:text-[1.125rem] font-bold text-navy-900">
-          {formatRupiah(product.price)}
+          {formatPriceLabel(product.price, locale)}
         </p>
 
         {/* Spacer agar semua tombol sejajar di bawah kartu */}

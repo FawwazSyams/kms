@@ -1,5 +1,11 @@
 export { cn } from "cn";
 
+/** Label harga yang belum ditetapkan (dikonfirmasi via admin). */
+export function formatPriceLabel(amount: number | null, locale: "id" | "en" = "id"): string {
+  if (amount === null) return locale === "en" ? "Price on Request" : "Tanya Harga";
+  return formatRupiah(amount);
+}
+
 export function formatRupiah(amount: number): string {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",

@@ -15,7 +15,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { EditorialProductMedia } from "@/components/ui/EditorialMedia";
 import { MarketplaceLinks } from "@/components/ui/MarketplaceLinks";
 import { ProductCard } from "@/components/ui/ProductCard";
-import { formatRupiah } from "@/lib/utils";
+import { formatPriceLabel } from "@/lib/utils";
 
 interface ProductDetailClientProps {
   product: Product;
@@ -90,13 +90,18 @@ export function ProductDetailClient({
             </h1>
 
             <p className="mt-3 tabular-nums text-3xl font-bold text-spice-700">
-              {formatRupiah(product.price)}
+              {formatPriceLabel(product.price, locale)}
             </p>
             <p className="mt-1 text-xs text-ink-secondary">
-              {t(
-                "Harga referensi katalog KKI 2026 (harga akhir mengikuti kanal marketplace).",
-                "Reference price from KKI 2026 catalog (final pricing follows marketplace channel)."
-              )}
+              {product.price === null
+                ? t(
+                    "Harga & ketersediaan dikonfirmasi langsung oleh admin via WhatsApp atau marketplace.",
+                    "Pricing & availability are confirmed directly by our admin via WhatsApp or marketplace."
+                  )
+                : t(
+                    "Harga referensi katalog KKI 2026 (harga akhir mengikuti kanal marketplace).",
+                    "Reference price from KKI 2026 catalog (final pricing follows marketplace channel)."
+                  )}
             </p>
 
             <p className="mt-5 text-[0.9375rem] leading-[1.7] text-ink-primary">

@@ -1,6 +1,8 @@
 export interface CertificationItem {
   id: string;
   code: string;
+  /** Logo resmi di public/images untuk Logo Loop sertifikasi */
+  logoSrc: string;
   nameId: string;
   nameEn: string;
   issuerId: string;
@@ -13,6 +15,7 @@ export interface CertificationItem {
 export const certifications: CertificationItem[] = [
   {
     id: "halal",
+    logoSrc: "/images/halal.svg.webp",
     code: "HALAL",
     nameId: "Sertifikasi Halal Indonesia",
     nameEn: "Indonesia Halal Certification",
@@ -24,6 +27,7 @@ export const certifications: CertificationItem[] = [
   },
   {
     id: "bpom",
+    logoSrc: "/images/bpom.png",
     code: "BPOM",
     nameId: "Izin Edar BPOM RI",
     nameEn: "BPOM RI Distribution License",
@@ -35,6 +39,7 @@ export const certifications: CertificationItem[] = [
   },
   {
     id: "sni",
+    logoSrc: "/images/sni.svg.webp",
     code: "SNI",
     nameId: "Standar Nasional Indonesia",
     nameEn: "Indonesian National Standard (SNI)",
@@ -46,6 +51,7 @@ export const certifications: CertificationItem[] = [
   },
   {
     id: "haccp",
+    logoSrc: "/images/haccp.png",
     code: "HACCP",
     nameId: "Hazard Analysis & Critical Control Points",
     nameEn: "Hazard Analysis & Critical Control Points",
@@ -57,6 +63,7 @@ export const certifications: CertificationItem[] = [
   },
   {
     id: "iso-22000",
+    logoSrc: "/images/iso22000.png",
     code: "ISO 22000",
     nameId: "Sistem Manajemen Keamanan Pangan",
     nameEn: "Food Safety Management System",
@@ -68,6 +75,7 @@ export const certifications: CertificationItem[] = [
   },
   {
     id: "skp-kkp",
+    logoSrc: "/images/skp.png",
     code: "SKP-KKP",
     nameId: "Sertifikat Kelayakan Pengolahan",
     nameEn: "Fish Processing Eligibility Certificate",

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
+  useInView,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -23,12 +24,22 @@ import { useUiOverlay } from "@/contexts/UiOverlayContext";
 import { siteConfig } from "@/data/site-config";
 import { trackEvent } from "@/lib/analytics";
 
+/** "05:37" -> "PT5M37S" untuk schema.org VideoObject */
+function toIsoDuration(mmss: string): string {
+  const [m = "0", s = "0"] = mmss.split(":");
+  return `PT${Number(m)}M${Number(s)}S`;
+}
+
 export function VideoProfileSection() {
   const { locale, t } = useLanguage();
   const { pushOverlay, popOverlay } = useUiOverlay();
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const previewRef = useRef<HTMLVideoElement | null>(null);
+  // Preview video inline baru dimuat saat kartu terlihat (hemat bandwidth)
+  const isCardInView = useInView(sectionRef, { margin: "200px 0px" });
+  const hasEnteredView = useInView(sectionRef, { once: true, margin: "200px 0px" });
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -45,6 +56,18 @@ export function VideoProfileSection() {
 
   const { profileVideo } = siteConfig.media;
   const hasRealVideo = Boolean(profileVideo.videoSrc || profileVideo.youtubeEmbedId);
+  const showInlinePreview = Boolean(profileVideo.videoSrc) && !prefersReducedMotion;
+
+  // Preview inline: putar saat terlihat, jeda saat keluar layar atau modal dibuka
+  useEffect(() => {
+    const el = previewRef.current;
+    if (!el) return;
+    if (isCardInView && !isModalOpen) {
+      el.play().catch(() => {});
+    } else {
+      el.pause();
+    }
+  }, [isCardInView, isModalOpen, hasEnteredView]);
 
   useEffect(() => {
     if (!isModalOpen) return;
@@ -109,7 +132,10 @@ export function VideoProfileSection() {
       ? `${siteConfig.siteUrl}${profileVideo.posterSrc}`
       : `${siteConfig.siteUrl}/opengraph-image`,
     uploadDate: "2026-12-24",
-    duration: "PT1M15S",
+    duration: toIsoDuration(profileVideo.duration),
+    ...(profileVideo.videoSrc && {
+      contentUrl: `${siteConfig.siteUrl}${profileVideo.videoSrc}`,
+    }),
   };
 
   return (
@@ -135,7 +161,20 @@ export function VideoProfileSection() {
           className="on-dark group relative aspect-[16/9] sm:aspect-[21/10] w-full overflow-hidden bg-navy-950 shadow-[0_28px_64px_-24px_rgba(7,21,38,0.42)]"
         >
           {/* Poster / Latar Sinematik */}
-          {profileVideo.posterSrc ? (
+          {showInlinePreview && profileVideo.videoSrc ? (
+            <video
+              ref={previewRef}
+              src={hasEnteredView ? profileVideo.videoSrc : undefined}
+              poster={profileVideo.posterSrc || undefined}
+              muted
+              loop
+              playsInline
+              preload="none"
+              aria-hidden="true"
+              tabIndex={-1}
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+            />
+          ) : profileVideo.posterSrc ? (
             <Image
               src={profileVideo.posterSrc}
               alt={t(

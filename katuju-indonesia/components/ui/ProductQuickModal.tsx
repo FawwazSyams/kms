@@ -9,7 +9,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useUiOverlay } from "@/contexts/UiOverlayContext";
 import { EditorialProductMedia } from "@/components/ui/EditorialMedia";
 import { MarketplaceLinks } from "@/components/ui/MarketplaceLinks";
-import { formatRupiah } from "@/lib/utils";
+import { formatPriceLabel } from "@/lib/utils";
 
 interface ProductQuickModalProps {
   product: Product | null;
@@ -91,7 +91,7 @@ export function ProductQuickModal({ product, onClose }: ProductQuickModalProps) 
                 </h2>
 
                 <p className="mt-2 tabular-nums text-2xl font-bold text-spice-700">
-                  {formatRupiah(product.price)}
+                  {formatPriceLabel(product.price, locale)}
                 </p>
 
                 <p className="mt-3 text-sm leading-relaxed text-ink-secondary">

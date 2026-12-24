@@ -53,7 +53,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       "@type": "Offer",
       url: product.shopeeUrl || `${siteConfig.siteUrl}/produk/${product.slug}`,
       priceCurrency: "IDR",
-      price: product.price,
+      ...(product.price !== null && { price: product.price }),
       availability: product.inStock
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
