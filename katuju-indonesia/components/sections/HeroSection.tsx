@@ -13,7 +13,7 @@ export function HeroSection() {
   const { t } = useLanguage();
 
   return (
-    <section className="on-dark relative flex min-h-[580px] items-center overflow-x-clip bg-gold-950 px-5 pt-28 pb-14 sm:min-h-[650px] sm:px-8 sm:pt-32 sm:pb-16 lg:min-h-[760px] lg:pt-36 lg:pb-20">
+    <section className="on-dark relative flex min-h-[580px] items-center overflow-x-clip bg-gold-950 px-5 pt-28 pb-32 sm:min-h-[650px] sm:px-8 sm:pt-32 sm:pb-36 lg:min-h-[760px] lg:pt-36 lg:pb-40">
       {/* Full-bleed background hero image */}
       {siteConfig.media.heroImageSrc && (
         <Image
@@ -34,8 +34,9 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/82 via-black/52 to-black/15 sm:from-black/68 sm:via-black/32 sm:to-transparent"
         aria-hidden="true"
       />
+      {/* Gradasi bawah melebur ke kanvas -> menyambung langsung ke logo loop */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/45 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent via-canvas/55 to-canvas sm:h-56"
         aria-hidden="true"
       />
 

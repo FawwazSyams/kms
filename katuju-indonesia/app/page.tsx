@@ -19,9 +19,7 @@ export default function HomePage() {
       {/* 3. Video Profil KATUJU (Scroll-Expand tepat setelah Hero) */}
       <VideoProfileSection />
       {/* 4. Trust Metrics Strip */}
-      <Reveal amount={0.08}>
-        <TrustMetricsStrip />
-      </Reveal>
+      <TrustMetricsStrip />
       {/* 5. Bento Grid 3 Lini Merek */}
       <Reveal amount={0.08}>
         <BrandBento />

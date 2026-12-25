@@ -58,8 +58,22 @@ export function Footer() {
     ];
 
   return (
-    <footer className="on-dark mt-20 rounded-t-[32px] bg-gold-500 text-white/85">
-      <div className="mx-auto max-w-6xl px-5 pt-14 pb-10 sm:px-8 lg:pt-16">
+    <footer className="on-dark relative mt-20 overflow-hidden rounded-t-[32px] bg-gradient-to-br from-[#2a1d06] via-[#4a3410] to-[#7a5418] text-white/85">
+      {/* Garis emas atas & kilau radial */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#8a621c] via-[#f3d58c] to-[#8a621c]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -top-32 right-[-10%] h-[420px] w-[420px] rounded-full bg-[#d4af6a]/25 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute bottom-[-30%] left-[-10%] h-[360px] w-[360px] rounded-full bg-[#b88a3b]/20 blur-3xl"
+        aria-hidden="true"
+      />
+      <div className="minang-pattern-dark pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+      <div className="relative mx-auto max-w-6xl px-5 pt-14 pb-10 sm:px-8 lg:pt-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Kolom Brand & Alamat */}
           <div className="md:col-span-5">
@@ -67,7 +81,7 @@ export function Footer() {
               <img src="/images/logos/logo-only-white.png" alt="Logo Katuju Indonesia" width={40} height={40} />
               <img src="/images/logos/logo-text-white.png" alt="Logo Text Katuju Indonesia" width={160} height={160} />
             </div>
-            <p className="mt-4 font-display text-xl font-semibold text-gold-400">
+            <p className="mt-4 bg-gradient-to-r from-[#f3d58c] via-[#d4af6a] to-[#f7e3ae] bg-clip-text font-display text-xl font-semibold text-transparent">
               &ldquo;{siteConfig.tagline}&rdquo;
             </p>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-justify text-white/75">
@@ -108,7 +122,7 @@ export function Footer() {
 
           {/* Navigasi Cepat */}
           <div className="md:col-span-3">
-            <h2 className="text-eyebrow text-gold-400">
+            <h2 className="text-eyebrow text-[#f3d58c]">
               {t("Navigasi", "Explore")}
             </h2>
             <ul className="mt-4 flex flex-col gap-2.5 text-sm">
@@ -147,7 +161,7 @@ export function Footer() {
 
           {/* Kanal Pembelian & B2B */}
           <div className="md:col-span-4">
-            <h2 className="text-eyebrow text-gold-400">
+            <h2 className="text-eyebrow text-[#f3d58c]">
               {t("Kanal Pembelian Resmi", "Official Channels")}
             </h2>
             <p className="mt-3 text-sm text-white/75">
@@ -200,7 +214,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-[#d4af6a]/25 pt-6 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {siteConfig.entityName} ({siteConfig.siteName}).{" "}
             {t("Hak cipta dilindungi.", "All rights reserved.")}

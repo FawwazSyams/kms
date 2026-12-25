@@ -10,17 +10,8 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import {
-  Film,
-  Maximize2,
-  Pause,
-  Play,
-  Volume2,
-  VolumeX,
-  X,
-} from "lucide-react";
+import { Film, Maximize2, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useUiOverlay } from "@/contexts/UiOverlayContext";
 import { siteConfig } from "@/data/site-config";
 import { trackEvent } from "@/lib/analytics";
 
@@ -30,81 +21,85 @@ function toIsoDuration(mmss: string): string {
   return `PT${Number(m)}M${Number(s)}S`;
 }
 
+function formatTime(sec: number): string {
+  if (!Number.isFinite(sec)) return "00:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+/**
+ * Video profil: saat di-scroll kartu membesar hingga memenuhi layar (sticky),
+ * dan tombol Play memutar video langsung di tempat (tanpa modal).
+ */
 export function VideoProfileSection() {
   const { locale, t } = useLanguage();
-  const { pushOverlay, popOverlay } = useUiOverlay();
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
+  const frameRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const previewRef = useRef<HTMLVideoElement | null>(null);
-  // Preview video inline baru dimuat saat kartu terlihat (hemat bandwidth)
-  const isCardInView = useInView(sectionRef, { margin: "200px 0px" });
-  const hasEnteredView = useInView(sectionRef, { once: true, margin: "200px 0px" });
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const isInView = useInView(frameRef, { amount: 0.35 });
+  const hasEnteredView = useInView(sectionRef, { once: true, margin: "300px 0px" });
+
+  // "preview" = loop tanpa suara; "playing" = pemutaran penuh dengan kontrol
+  const [mode, setMode] = useState<"preview" | "playing">("preview");
+  const [isPaused, setIsPaused] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
-  const [showSubtitles, setShowSubtitles] = useState(true);
+  const [progress, setProgress] = useState(0);
+  const [time, setTime] = useState({ current: 0, duration: 0 });
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start end", "center center"],
+    offset: ["start end", "end end"],
   });
 
-  const scale = useTransform(scrollYProgress, [0, 1], [0.92, 1]);
-  const borderRadius = useTransform(scrollYProgress, [0, 1], [36, 32]);
+  // Fase 1 (masuk layar → menempel): kartu membesar dari 72% hingga memenuhi layar
+  const scale = useTransform(scrollYProgress, [0.15, 0.62], [0.72, 1]);
+  const radius = useTransform(scrollYProgress, [0.15, 0.62], [36, 0]);
+  const captionOpacity = useTransform(scrollYProgress, [0.45, 0.62], [0, 1]);
 
   const { profileVideo } = siteConfig.media;
-  const hasRealVideo = Boolean(profileVideo.videoSrc || profileVideo.youtubeEmbedId);
-  const showInlinePreview = Boolean(profileVideo.videoSrc) && !prefersReducedMotion;
+  const hasVideoFile = Boolean(profileVideo.videoSrc);
 
-  // Preview inline: putar saat terlihat, jeda saat keluar layar atau modal dibuka
+  // Preview otomatis saat terlihat; pemutaran penuh dijeda bila keluar layar
   useEffect(() => {
-    const el = previewRef.current;
+    const el = videoRef.current;
     if (!el) return;
-    if (isCardInView && !isModalOpen) {
-      el.play().catch(() => { });
+    if (isInView) {
+      if (mode === "preview" || !isPaused) el.play().catch(() => {});
     } else {
       el.pause();
     }
-  }, [isCardInView, isModalOpen, hasEnteredView]);
+  }, [isInView, mode, isPaused, hasEnteredView]);
 
-  useEffect(() => {
-    if (!isModalOpen) return;
-    pushOverlay();
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsModalOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      popOverlay();
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [isModalOpen, pushOverlay, popOverlay]);
-
-  const openVideo = () => {
-    trackEvent("play_profile_video", {
-      page: "home",
-      label: hasRealVideo ? "video_modal" : "storyboard_preview",
+  const startPlayback = () => {
+    trackEvent("play_profile_video", { page: "home", label: "inline_player" });
+    const el = videoRef.current;
+    setMode("playing");
+    setIsPaused(false);
+    if (!el) return;
+    el.loop = false;
+    el.currentTime = 0;
+    el.muted = false;
+    setIsMuted(false);
+    el.play().catch(() => {
+      // Autoplay bersuara diblokir browser → putar tanpa suara
+      el.muted = true;
+      setIsMuted(true);
+      el.play().catch(() => {});
     });
-    setIsPlaying(true);
-    setIsModalOpen(true);
   };
 
-  const togglePlay = () => {
+  const togglePause = () => {
     const el = videoRef.current;
     if (!el) return;
     if (el.paused) {
-      el.play().catch(() => { });
-      setIsPlaying(true);
+      el.play().catch(() => {});
+      setIsPaused(false);
     } else {
       el.pause();
-      setIsPlaying(false);
+      setIsPaused(true);
     }
   };
 
@@ -116,10 +111,27 @@ export function VideoProfileSection() {
   };
 
   const enterFullscreen = () => {
-    const el = videoRef.current;
+    const el = frameRef.current;
     if (el && typeof el.requestFullscreen === "function") {
-      el.requestFullscreen().catch(() => { });
+      el.requestFullscreen().catch(() => {});
     }
+  };
+
+  const backToPreview = () => {
+    const el = videoRef.current;
+    setMode("preview");
+    setIsPaused(false);
+    if (!el) return;
+    el.muted = true;
+    el.loop = true;
+    el.play().catch(() => {});
+  };
+
+  const seek = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = videoRef.current;
+    if (!el || !el.duration) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    el.currentTime = ((e.clientX - rect.left) / rect.width) * el.duration;
   };
 
   const videoJsonLd = {
@@ -138,11 +150,14 @@ export function VideoProfileSection() {
     }),
   };
 
+  const isPlaying = mode === "playing";
+
   return (
     <section
       id="video-profil"
       ref={sectionRef}
-      className="scroll-mt-24 px-5 pt-4 pb-12 sm:px-8 sm:pt-8 lg:pb-16"
+      className="relative h-[200vh] scroll-mt-0"
+      aria-label={t("Video Profil KATUJU Indonesia", "KATUJU Indonesia Brand Film")}
     >
       <script
         type="application/ld+json"
@@ -151,320 +166,194 @@ export function VideoProfileSection() {
         }}
       />
 
-      <div className="mx-auto max-w-6xl">
+      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
         <motion.div
+          ref={frameRef}
           style={
             prefersReducedMotion
-              ? { scale: 1, borderRadius: 32 }
-              : { scale, borderRadius }
+              ? { scale: 1, borderRadius: 0 }
+              : { scale, borderRadius: radius }
           }
-          className="on-dark group relative aspect-[16/9] sm:aspect-[21/10] w-full overflow-hidden bg-gold-950 shadow-[0_28px_64px_-24px_rgba(42,29,6,0.42)]"
+          className="on-dark group relative h-full w-full overflow-hidden bg-gold-950 shadow-[0_28px_64px_-24px_rgba(42,29,6,0.42)]"
         >
-          {/* Poster / Latar Sinematik */}
-          {showInlinePreview && profileVideo.videoSrc ? (
+          {/* Video (preview & pemutaran penuh memakai elemen yang sama) */}
+          {hasVideoFile && profileVideo.videoSrc ? (
             <video
-              ref={previewRef}
+              ref={videoRef}
               src={hasEnteredView ? profileVideo.videoSrc : undefined}
               poster={profileVideo.posterSrc || undefined}
               muted
               loop
               playsInline
               preload="none"
-              aria-hidden="true"
-              tabIndex={-1}
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+              onClick={isPlaying ? togglePause : undefined}
+              onTimeUpdate={(e) => {
+                const el = e.currentTarget;
+                if (!isPlaying) return;
+                setTime({ current: el.currentTime, duration: el.duration || 0 });
+                setProgress(el.duration ? el.currentTime / el.duration : 0);
+              }}
+              onEnded={backToPreview}
+              className="absolute inset-0 h-full w-full object-cover"
+            >
+              {profileVideo.subtitlesIdSrc && (
+                <track src={profileVideo.subtitlesIdSrc} kind="subtitles" srcLang="id" label="Bahasa Indonesia" default={locale === "id"} />
+              )}
+              {profileVideo.subtitlesEnSrc && (
+                <track src={profileVideo.subtitlesEnSrc} kind="subtitles" srcLang="en" label="English" default={locale === "en"} />
+              )}
+            </video>
+          ) : profileVideo.youtubeEmbedId && isPlaying ? (
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${profileVideo.youtubeEmbedId}?autoplay=1&rel=0`}
+              title="Video Profil KATUJU Indonesia"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              className="absolute inset-0 h-full w-full border-0"
             />
           ) : profileVideo.posterSrc ? (
             <Image
               src={profileVideo.posterSrc}
-              alt={t(
-                "Poster video profil KATUJU Indonesia",
-                "KATUJU Indonesia brand profile video poster"
-              )}
+              alt={t("Poster video profil KATUJU Indonesia", "KATUJU Indonesia brand profile video poster")}
               fill
-              sizes="(max-width: 1200px) 100vw, 1152px"
-              className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+              sizes="100vw"
+              className="object-cover"
             />
           ) : (
-            <div className="minang-pattern-dark absolute inset-0 bg-gradient-to-br from-[#2A1D06] via-[#3B290B] to-[#5e1f16]">
-              {/* Elemen film strip subtle */}
-              <div
-                className="pointer-events-none absolute inset-0 opacity-20"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(ellipse at 50% 45%, rgba(212,175,106,0.35), transparent 62%)",
-                }}
-              />
-            </div>
+            <div className="minang-pattern-dark absolute inset-0 bg-gradient-to-br from-[#2A1D06] via-[#3B290B] to-[#5e1f16]" />
           )}
 
-          {/* Dark Scrim untuk kontras teks & tombol Play */}
-          <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-gold-950/88 via-gold-950/25 to-gold-950/35"
-            aria-hidden="true"
-          />
+          {/* Overlay mode preview: scrim, label, tombol play, caption */}
+          <AnimatePresence>
+            {!isPlaying && (
+              <motion.div
+                key="overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.4 }}
+                className="absolute inset-0"
+              >
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-gold-950/85 via-gold-950/20 to-gold-950/40"
+                  aria-hidden="true"
+                />
 
-          {/* Label atas */}
-          <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-3 sm:top-6 sm:left-6 sm:right-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-gold-950/50 px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-gold-400 backdrop-blur-md">
-              <Film className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{t("Video Profil Resmi", "Official Brand Film")}</span>
-            </span>
+                <div className="absolute top-24 left-5 z-10 sm:left-10">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-gold-950/50 px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-gold-400 backdrop-blur-md">
+                    <Film className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{t("Video Profil Resmi", "Official Brand Film")}</span>
+                  </span>
+                </div>
 
-            {!hasRealVideo && (
-              <span className="hidden rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[0.6875rem] font-medium text-white/80 sm:inline-flex">
-                {t("Pratinjau Alur · Video 1080p Segera", "Storyboard Preview · 1080p Video Soon")}
-              </span>
-            )}
-          </div>
+                <div className="absolute inset-0 z-10 flex items-center justify-center px-4">
+                  <button
+                    type="button"
+                    onClick={startPlayback}
+                    aria-label={t("Putar video profil", "Play brand film")}
+                    className="relative inline-flex h-20 w-20 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white shadow-2xl backdrop-blur-md transition-all duration-300 hover:scale-[1.08] hover:bg-white/25 sm:h-24 sm:w-24"
+                  >
+                    <span
+                      className="play-pulse-ring pointer-events-none absolute -inset-1 rounded-full border border-gold-400/60"
+                      aria-hidden="true"
+                    />
+                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-gold-400 text-gold-950 sm:h-16 sm:w-16">
+                      <Play className="ml-1 h-6 w-6 fill-current" aria-hidden="true" />
+                    </span>
+                  </button>
+                </div>
 
-          {/* Glass Pill Play Button (Tengah) */}
-          <div className="absolute inset-0 z-10 flex items-center justify-center px-4">
-            <button
-              type="button"
-              onClick={openVideo}
-              className="relative inline-flex min-h-14 items-center  rounded-full border border-white/30 bg-white/15 px-6 py-3.5 text-sm font-semibold text-white shadow-2xl backdrop-blur-md transition-all duration-300 hover:scale-[1.04] hover:bg-white/24 sm:px-7 sm:text-base"
-            >
-              <span
-                className="play-pulse-ring pointer-events-none absolute -inset-1 rounded-full border border-gold-400/60"
-                aria-hidden="true"
-              />
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gold-400 text-gold-950">
-                <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
-              </span>
-            </button>
-          </div>
-
-          {/* Caption Bawah */}
-          <div className="absolute right-4 bottom-4 left-4 z-10 flex flex-col gap-1 sm:right-7 sm:bottom-6 sm:left-7 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-xl">
-              <p className="font-display text-lg font-semibold leading-snug text-white sm:text-2xl">
-                {t(
-                  "Dari Dapur Padang ke Meja Dunia",
-                  "From Padang Kitchens to Tables Worldwide"
-                )}
-              </p>
-              <p className="mt-1 text-xs text-white/80 sm:text-sm">
-                {t(
-                  "Mengenal proses memasak higienis dan teknologi retort ±121°C tanpa pengawet.",
-                  "Discover our hygienic one-way kitchen and ±121°C preservative-free retort technology."
-                )}
-              </p>
-            </div>
-            <span className="hidden text-xs font-medium text-gold-400 sm:inline">
-              Padang · {siteConfig.foundedYear}
-            </span>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* Lightbox Modal rounded-[32px] */}
-      <AnimatePresence>
-        {isModalOpen && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
-            role="dialog"
-            aria-modal="true"
-            aria-label={t("Video Profil KATUJU Indonesia", "KATUJU Indonesia Brand Film")}
-          >
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsModalOpen(false)}
-              className="absolute inset-0 bg-gold-950/90 backdrop-blur-sm"
-            />
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 12 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="on-dark relative z-10 w-full max-w-4xl overflow-hidden rounded-[32px] border border-white/12 bg-gold-900 shadow-2xl"
-            >
-              <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5 sm:px-6">
-                <div>
-                  <p className="text-eyebrow text-gold-400">KATUJU Indonesia</p>
-                  <p className="text-sm font-semibold text-white">
+                <motion.div
+                  style={prefersReducedMotion ? undefined : { opacity: captionOpacity }}
+                  className="absolute right-5 bottom-8 left-5 z-10 mx-auto max-w-6xl sm:right-10 sm:bottom-12 sm:left-10"
+                >
+                  <p className="font-display text-2xl font-semibold leading-snug text-white sm:text-4xl">
+                    {t("Dari Dapur Padang ke Meja Dunia", "From Padang Kitchens to Tables Worldwide")}
+                  </p>
+                  <p className="mt-2 max-w-xl text-sm text-white/80 sm:text-base">
                     {t(
-                      "Video Profil · Dari Dapur Padang ke Meja Dunia",
-                      "Brand Film · From Padang Kitchens to Tables Worldwide"
+                      "Proses memasak higienis & retort ±121°C tanpa pengawet.",
+                      "Hygienic cooking & ±121°C preservative-free retort."
                     )}
                   </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  aria-label={t("Tutup video profil", "Close brand film")}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
-                >
-                  <X className="h-5 w-5" aria-hidden="true" />
-                </button>
-              </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-              <div className="relative aspect-video w-full bg-gold-950">
-                {profileVideo.videoSrc ? (
-                  <>
-                    <video
-                      ref={videoRef}
-                      src={profileVideo.videoSrc}
-                      poster={profileVideo.posterSrc || undefined}
-                      autoPlay
-                      playsInline
-                      controls={false}
-                      preload="metadata"
-                      className="h-full w-full object-contain"
+          {/* Kontrol pemutaran inline */}
+          <AnimatePresence>
+            {isPlaying && hasVideoFile && (
+              <motion.div
+                key="controls"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 16 }}
+                transition={{ duration: 0.35 }}
+                className="absolute right-4 bottom-5 left-4 z-20 mx-auto max-w-4xl sm:bottom-8"
+              >
+                <div className="rounded-full bg-gold-950/70 px-3 py-2 backdrop-blur-md sm:px-4">
+                  <div className="flex items-center gap-2 sm:gap-3">
+                    <button
+                      type="button"
+                      onClick={togglePause}
+                      aria-label={isPaused ? "Play" : "Pause"}
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold-400 text-gold-950 hover:bg-gold-400/90"
                     >
-                      {profileVideo.subtitlesIdSrc && (
-                        <track
-                          src={profileVideo.subtitlesIdSrc}
-                          kind="subtitles"
-                          srcLang="id"
-                          label="Bahasa Indonesia"
-                          default={locale === "id" && showSubtitles}
-                        />
-                      )}
-                      {profileVideo.subtitlesEnSrc && (
-                        <track
-                          src={profileVideo.subtitlesEnSrc}
-                          kind="subtitles"
-                          srcLang="en"
-                          label="English"
-                          default={locale === "en" && showSubtitles}
-                        />
-                      )}
-                    </video>
-
-                    <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-2 rounded-full bg-gold-950/75 px-4 py-2 backdrop-blur-md">
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={togglePlay}
-                          aria-label={isPlaying ? "Pause" : "Play"}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
-                        >
-                          {isPlaying ? (
-                            <Pause className="h-4 w-4" aria-hidden="true" />
-                          ) : (
-                            <Play className="h-4 w-4" aria-hidden="true" />
-                          )}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={toggleMute}
-                          aria-label={isMuted ? "Unmute" : "Mute"}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
-                        >
-                          {isMuted ? (
-                            <VolumeX className="h-4 w-4" aria-hidden="true" />
-                          ) : (
-                            <Volume2 className="h-4 w-4" aria-hidden="true" />
-                          )}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setShowSubtitles((prev) => !prev)}
-                          className="rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/25"
-                        >
-                          CC {showSubtitles ? "ON" : "OFF"}
-                        </button>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={enterFullscreen}
-                        aria-label="Fullscreen"
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
-                      >
-                        <Maximize2 className="h-4 w-4" aria-hidden="true" />
-                      </button>
+                      {isPaused ? <Play className="ml-0.5 h-4 w-4 fill-current" /> : <Pause className="h-4 w-4" />}
+                    </button>
+                    <span className="hidden shrink-0 tabular-nums text-xs text-white/80 sm:inline">
+                      {formatTime(time.current)}
+                    </span>
+                    <div
+                      role="slider"
+                      tabIndex={0}
+                      aria-label={t("Posisi video", "Video position")}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={Math.round(progress * 100)}
+                      onClick={seek}
+                      className="relative h-1.5 flex-1 cursor-pointer rounded-full bg-white/20"
+                    >
+                      <div
+                        className="absolute inset-y-0 left-0 rounded-full bg-gold-400"
+                        style={{ width: `${progress * 100}%` }}
+                      />
                     </div>
-                  </>
-                ) : profileVideo.youtubeEmbedId ? (
-                  <iframe
-                    src={`https://www.youtube-nocookie.com/embed/${profileVideo.youtubeEmbedId}?autoplay=1&rel=0`}
-                    title="Video Profil KATUJU Indonesia"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                    allowFullScreen
-                    className="h-full w-full border-0"
-                  />
-                ) : (
-                  /* Storyboard jujur saat file MP4 1080p belum diberikan (Fase 0 PRD) */
-                  <div className="minang-pattern-dark flex h-full w-full flex-col justify-between p-6 sm:p-10">
-                    <div>
-                      <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/35 bg-gold-400/12 px-3.5 py-1 text-xs font-semibold text-gold-400">
-                        {t(
-                          "Menunggu File Video Resmi (Fase 0 Aset)",
-                          "Awaiting Official Video File (Phase 0 Asset)"
-                        )}
-                      </span>
-                      <h3 className="mt-4 font-display text-2xl font-bold text-white sm:text-3xl">
-                        {t(
-                          "Rencana Alur Video Profil (01:15)",
-                          "Brand Film Storyboard (01:15)"
-                        )}
-                      </h3>
-                      <p className="mt-2 max-w-2xl text-sm text-white/75">
-                        {t(
-                          "Letakkan file katuju-profile.mp4 di public/video/ atau isi youtubeEmbedId pada data/site-config.ts untuk langsung mengaktifkan pemutar video 1080p dengan subtitle ID/EN.",
-                          "Place katuju-profile.mp4 in public/video/ or set youtubeEmbedId in data/site-config.ts to enable the 1080p player with ID/EN subtitles."
-                        )}
-                      </p>
-                    </div>
-
-                    <ol className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-4">
-                      {[
-                        {
-                          time: "00:00",
-                          titleId: "Dapur & Rempah",
-                          titleEn: "Padang Spices",
-                          descId: "Asal mula rendang di Padang sejak 2017.",
-                          descEn: "Origins in Padang since 2017.",
-                        },
-                        {
-                          time: "00:20",
-                          titleId: "Alur Higienis",
-                          titleEn: "One-Way Line",
-                          descId: "9 tahap produksi satu arah bebas silang.",
-                          descEn: "9 hygienic one-way process stages.",
-                        },
-                        {
-                          time: "00:42",
-                          titleId: "Retort ±121°C",
-                          titleEn: "±121°C Retort",
-                          descId: "Steril komersial tanpa pengawet.",
-                          descEn: "Commercial sterilization, zero preservatives.",
-                        },
-                        {
-                          time: "01:00",
-                          titleId: "Meja Dunia",
-                          titleEn: "Global Reach",
-                          descId: "6 sertifikasi menuju pasar internasional.",
-                          descEn: "6 certifications for export markets.",
-                        },
-                      ].map((beat) => (
-                        <li
-                          key={beat.time}
-                          className="rounded-2xl border border-white/10 bg-white/5 p-3.5"
-                        >
-                          <span className="tabular-nums text-[0.7rem] font-bold text-gold-400">
-                            {beat.time}
-                          </span>
-                          <p className="mt-1 text-sm font-bold text-white">
-                            {t(beat.titleId, beat.titleEn)}
-                          </p>
-                          <p className="mt-1 text-xs leading-relaxed text-white/70">
-                            {t(beat.descId, beat.descEn)}
-                          </p>
-                        </li>
-                      ))}
-                    </ol>
+                    <span className="hidden shrink-0 tabular-nums text-xs text-white/60 sm:inline">
+                      {formatTime(time.duration)}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={toggleMute}
+                      aria-label={isMuted ? "Unmute" : "Mute"}
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+                    >
+                      {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={enterFullscreen}
+                      aria-label="Fullscreen"
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+                    >
+                      <Maximize2 className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={backToPreview}
+                      aria-label={t("Kembali ke pratinjau", "Back to preview")}
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+                    >
+                      <RotateCcw className="h-4 w-4" />
+                    </button>
                   </div>
-                )}
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
+      </div>
     </section>
   );
 }
