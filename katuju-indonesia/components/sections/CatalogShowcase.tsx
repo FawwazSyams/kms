@@ -58,7 +58,7 @@ export function CatalogShowcase() {
 
         {/* Filter Pill Chips */}
         <div
-          className="mt-6 flex flex-wrap gap-2"
+          className="scroll-row scroll-row-fade -mx-5 mt-6 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
           role="tablist"
           aria-label={t("Filter kategori produk", "Filter product categories")}
         >
@@ -70,9 +70,12 @@ export function CatalogShowcase() {
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setActiveCategory(cat.id)}
+                onClick={(e) => {
+                  setActiveCategory(cat.id);
+                  e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                }}
                 className={cn(
-                  "relative min-h-10 rounded-full px-4 text-[0.8125rem] font-semibold transition-colors",
+                  "relative min-h-10 shrink-0 snap-start scroll-ml-5 whitespace-nowrap rounded-full px-4 text-[0.8125rem] font-semibold transition-colors sm:scroll-ml-0",
                   active
                     ? "text-white"
                     : "border border-black/8 bg-surface-warm text-gold-900 hover:bg-surface-sand"

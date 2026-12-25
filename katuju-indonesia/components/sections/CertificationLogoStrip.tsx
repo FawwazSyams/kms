@@ -16,7 +16,7 @@ export function CertificationLogoStrip() {
 
   return (
     <section
-      className="relative z-10 -mt-20 px-5 pb-8 sm:-mt-24 sm:px-8 sm:pb-10"
+      className="cert-strip relative z-10 -mt-24 px-0 pb-6 sm:-mt-32 sm:px-8 sm:pb-10"
       aria-label={t("Sertifikasi resmi KATUJU", "KATUJU official certifications")}
     >
       <div className="mx-auto max-w-6xl">

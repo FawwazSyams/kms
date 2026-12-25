@@ -21,9 +21,7 @@ export default function HomePage() {
       {/* 4. Trust Metrics Strip */}
       <TrustMetricsStrip />
       {/* 5. Bento Grid 3 Lini Merek */}
-      <Reveal amount={0.08}>
-        <BrandBento />
-      </Reveal>
+      <BrandBento />
       {/* 6. Katalog Produk Pilihan (Showcase Only) */}
       <CatalogShowcase />
       {/* 7. Blok Gelap: Hot Chain vs Cold Chain + 9 Langkah */}

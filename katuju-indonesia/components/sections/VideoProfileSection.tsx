@@ -6,7 +6,6 @@ import {
   AnimatePresence,
   motion,
   useInView,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "framer-motion";
@@ -14,6 +13,7 @@ import { Film, Maximize2, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucid
 import { useLanguage } from "@/contexts/LanguageContext";
 import { siteConfig } from "@/data/site-config";
 import { trackEvent } from "@/lib/analytics";
+import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
 
 /** "05:37" -> "PT5M37S" untuk schema.org VideoObject */
 function toIsoDuration(mmss: string): string {
@@ -34,7 +34,7 @@ function formatTime(sec: number): string {
  */
 export function VideoProfileSection() {
   const { locale, t } = useLanguage();
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const frameRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);

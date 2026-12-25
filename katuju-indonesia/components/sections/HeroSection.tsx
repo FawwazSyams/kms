@@ -13,7 +13,7 @@ export function HeroSection() {
   const { t } = useLanguage();
 
   return (
-    <section className="on-dark relative flex min-h-[580px] items-center overflow-x-clip bg-gold-950 px-5 pt-28 pb-32 sm:min-h-[650px] sm:px-8 sm:pt-32 sm:pb-36 lg:min-h-[760px] lg:pt-36 lg:pb-40">
+    <section className="on-dark relative flex min-h-[max(600px,94svh)] items-end overflow-x-clip bg-gold-950 px-5 pt-28 pb-36 sm:min-h-[max(660px,94svh)] sm:items-center sm:px-8 sm:pt-32 sm:pb-44 lg:pt-36 lg:pb-48">
       {/* Full-bleed background hero image */}
       {siteConfig.media.heroImageSrc && (
         <Image
@@ -36,7 +36,7 @@ export function HeroSection() {
       />
       {/* Gradasi bawah melebur ke kanvas -> menyambung langsung ke logo loop */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent via-canvas/55 to-canvas sm:h-56"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-b from-transparent via-canvas/60 to-canvas sm:h-72"
         aria-hidden="true"
       />
 
@@ -51,14 +51,14 @@ export function HeroSection() {
             {t("Sejak 2017", "Since 2017")}
           </p>
 
-          <h1 className="text-hero mt-4 text-white">
+          <h1 className="text-hero mt-3 text-white sm:mt-4">
             {t("Rendang Asli Minang, ", "Authentic Minang Rendang, ")}
             <span className="text-gold-400">
               {t("Hangat Kapan Saja.", "Warm Anytime.")}
             </span>
           </h1>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
             <PillLink href="/produk" variant="spice" size="lg">
               <ShoppingBag className="h-4 w-4" aria-hidden="true" />
               <span>{t("Jelajahi Katalog", "Browse Catalog")}</span>
@@ -66,7 +66,7 @@ export function HeroSection() {
           </div>
 
           {/* Baris penegas faktual singkat */}
-          <dl className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/18 pt-5 text-xs font-semibold text-white/90 sm:text-[0.8125rem]">
+          <dl className="mt-8 grid grid-cols-1 gap-y-2.5 border-t border-white/18 pt-5 text-xs font-semibold text-white/90 min-[420px]:flex min-[420px]:flex-wrap min-[420px]:gap-x-6 min-[420px]:gap-y-3 sm:mt-10 sm:text-[0.8125rem]">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-gold-400" aria-hidden="true" />
               <dt className="sr-only">Sertifikasi</dt>

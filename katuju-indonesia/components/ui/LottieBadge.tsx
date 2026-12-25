@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import dynamic from "next/dynamic";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
 import { cn } from "@/lib/utils";
 
 const LottieLightClient = dynamic(
@@ -31,7 +32,7 @@ export function LottieBadge({
 }: LottieBadgeProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const isInView = useInView(containerRef, { once: true, amount: 0.25 });
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
 
   if (prefersReducedMotion) {
     if (name === "seal-check" || name === "rfq-success") {

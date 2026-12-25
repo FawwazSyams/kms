@@ -141,11 +141,11 @@ export function CatalogClient() {
 
             {/* Filter Brand */}
             <div
-              className="flex flex-wrap items-center gap-1.5"
+              className="scroll-row scroll-row-fade -mx-4 flex items-center gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
               role="group"
               aria-label={t("Filter merek", "Filter by brand")}
             >
-              <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
+              <span className="mr-1 inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-ink-secondary">
                 <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                 {t("Merek:", "Brand:")}
               </span>
@@ -158,7 +158,7 @@ export function CatalogClient() {
                     onClick={() => setActiveBrand(brand)}
                     aria-pressed={active}
                     className={cn(
-                      "min-h-9 rounded-full px-3.5 text-xs font-bold transition-colors",
+                      "min-h-9 shrink-0 whitespace-nowrap rounded-full px-3.5 text-xs font-bold transition-colors",
                       active
                         ? "bg-spice-700 text-white"
                         : "bg-surface-warm text-gold-900 hover:bg-surface-sand"
@@ -173,7 +173,7 @@ export function CatalogClient() {
 
           {/* Filter Kategori Chips */}
           <div
-            className="flex flex-wrap gap-2 border-t border-black/6 pt-4"
+            className="scroll-row scroll-row-fade -mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto border-t border-black/6 px-4 pt-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
             role="tablist"
             aria-label={t("Filter kategori", "Filter by category")}
           >
@@ -185,9 +185,12 @@ export function CatalogClient() {
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setActiveCategory(cat.id)}
+                  onClick={(e) => {
+                    setActiveCategory(cat.id);
+                    e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                  }}
                   className={cn(
-                    "relative min-h-10 rounded-full px-4 text-[0.8125rem] font-semibold transition-colors",
+                    "relative min-h-10 shrink-0 snap-start scroll-ml-4 whitespace-nowrap rounded-full px-4 text-[0.8125rem] font-semibold transition-colors sm:scroll-ml-0",
                     active
                       ? "text-white"
                       : "border border-black/8 bg-surface-warm text-gold-900 hover:bg-surface-sand"
