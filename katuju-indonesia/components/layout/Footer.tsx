@@ -6,7 +6,6 @@ import { Mail, MapPin } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { SiShopee, SiTiktok } from "react-icons/si";
 import { InstagramIcon, TokopediaIcon } from "@/components/ui/SocialIcons";
-import { KatujuLogo } from "@/components/ui/KatujuLogo";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { siteConfig } from "@/data/site-config";
 import { buildWhatsAppUrl, cn, isExternalHttpUrl } from "@/lib/utils";
@@ -43,40 +42,40 @@ export function Footer() {
     bgClass: string;
     onClick?: () => void;
   }> = [
-    {
-      id: "shopee",
-      label: shopeeUrl ? "Shopee" : t("Shopee · Lihat Katalog", "Shopee · View Catalog"),
-      href: shopeeUrl || "/produk",
-      internal: !shopeeUrl,
-      icon: SiShopee,
-      bgClass: "bg-[#EE4D2D]",
-      onClick: () =>
-        trackEvent("click_shopee_product", { channel: "shopee", page: "footer" }),
-    },
-    {
-      id: "tokopedia",
-      label: "Tokopedia",
-      href: tokopediaUrl,
-      icon: TokopediaIcon,
-      bgClass: "bg-[#03AC0E]",
-    },
-    {
-      id: "tiktok",
-      label: "TikTok Shop",
-      href: tiktokUrl,
-      icon: SiTiktok,
-      bgClass: "bg-black",
-    },
-    {
-      id: "whatsapp",
-      label: "WhatsApp",
-      href: waUrl,
-      icon: FaWhatsapp,
-      bgClass: "bg-[#25D366]",
-      onClick: () =>
-        trackEvent("click_whatsapp_cta", { channel: "whatsapp", page: "footer" }),
-    },
-  ];
+      {
+        id: "shopee",
+        label: shopeeUrl ? "Shopee" : t("Shopee · Lihat Katalog", "Shopee · View Catalog"),
+        href: shopeeUrl || "/produk",
+        internal: !shopeeUrl,
+        icon: SiShopee,
+        bgClass: "bg-[#EE4D2D]",
+        onClick: () =>
+          trackEvent("click_shopee_product", { channel: "shopee", page: "footer" }),
+      },
+      {
+        id: "tokopedia",
+        label: "Tokopedia",
+        href: tokopediaUrl,
+        icon: TokopediaIcon,
+        bgClass: "bg-[#03AC0E]",
+      },
+      {
+        id: "tiktok",
+        label: "TikTok Shop",
+        href: tiktokUrl,
+        icon: SiTiktok,
+        bgClass: "bg-black",
+      },
+      {
+        id: "whatsapp",
+        label: "WhatsApp",
+        href: waUrl,
+        icon: FaWhatsapp,
+        bgClass: "bg-[#25D366]",
+        onClick: () =>
+          trackEvent("click_whatsapp_cta", { channel: "whatsapp", page: "footer" }),
+      },
+    ];
 
   return (
     <footer className="on-dark mt-20 rounded-t-[32px] bg-gold-500 text-white/85">

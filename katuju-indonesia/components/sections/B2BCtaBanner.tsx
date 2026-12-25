@@ -24,12 +24,6 @@ export function B2BCtaBanner() {
       <div className="on-dark minang-pattern-dark mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-gold-950 bg-gradient-to-br from-gold-950 via-gold-900 to-[#4a1811] px-6 py-10 text-white shadow-[0_24px_56px_-22px_rgba(42,29,6,0.45)] sm:px-10 sm:py-14">
         <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
-            <p className="text-eyebrow text-gold-400">
-              {t(
-                "B2B · Makloon OEM · B2G · Ekspor",
-                "B2B · OEM / Makloon · B2G · Export"
-              )}
-            </p>
             <h2 className="text-section mt-2 text-white">
               {t(
                 "Siap Bermitra untuk Skala Brand, Instansi, atau Pasar Global?",
@@ -64,7 +58,7 @@ export function B2BCtaBanner() {
               }
             >
               <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
-              <span>{t("WhatsApp B2B", "B2B WhatsApp")}</span>
+              <span>{t("WhatsApp", "WhatsApp")}</span>
             </PillLink>
           </div>
         </div>

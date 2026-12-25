@@ -63,7 +63,7 @@ export function VideoProfileSection() {
     const el = previewRef.current;
     if (!el) return;
     if (isCardInView && !isModalOpen) {
-      el.play().catch(() => {});
+      el.play().catch(() => { });
     } else {
       el.pause();
     }
@@ -100,7 +100,7 @@ export function VideoProfileSection() {
     const el = videoRef.current;
     if (!el) return;
     if (el.paused) {
-      el.play().catch(() => {});
+      el.play().catch(() => { });
       setIsPlaying(true);
     } else {
       el.pause();
@@ -118,7 +118,7 @@ export function VideoProfileSection() {
   const enterFullscreen = () => {
     const el = videoRef.current;
     if (el && typeof el.requestFullscreen === "function") {
-      el.requestFullscreen().catch(() => {});
+      el.requestFullscreen().catch(() => { });
     }
   };
 
@@ -223,7 +223,7 @@ export function VideoProfileSection() {
             <button
               type="button"
               onClick={openVideo}
-              className="relative inline-flex min-h-14 items-center gap-3 rounded-full border border-white/30 bg-white/15 px-6 py-3.5 text-sm font-semibold text-white shadow-2xl backdrop-blur-md transition-all duration-300 hover:scale-[1.04] hover:bg-white/24 sm:px-7 sm:text-base"
+              className="relative inline-flex min-h-14 items-center  rounded-full border border-white/30 bg-white/15 px-6 py-3.5 text-sm font-semibold text-white shadow-2xl backdrop-blur-md transition-all duration-300 hover:scale-[1.04] hover:bg-white/24 sm:px-7 sm:text-base"
             >
               <span
                 className="play-pulse-ring pointer-events-none absolute -inset-1 rounded-full border border-gold-400/60"
@@ -231,9 +231,6 @@ export function VideoProfileSection() {
               />
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gold-400 text-gold-950">
                 <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
-              </span>
-              <span className="tabular-nums">
-                {t("Putar Video Profil", "Play Brand Film")} · {profileVideo.duration}
               </span>
             </button>
           </div>
