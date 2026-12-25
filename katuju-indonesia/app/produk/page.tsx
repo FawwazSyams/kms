@@ -6,7 +6,7 @@ import { products } from "@/data/products";
 export const metadata: Metadata = {
   title: "Katalog Produk",
   description:
-    `Jelajahi ${products.length} varian rendang siap saji, nasi siap saji, paket duo, seri vegan, seri anak, bumbu pasta retort, dan hampers KATUJU Indonesia. Pesan langsung melalui Shopee, Tokopedia, TikTok Shop, atau WhatsApp.`,
+    `Jelajahi ${products.length} varian rendang siap saji, nasi siap saji, paket duo, seri vegan, seri anak, bumbu pasta retort, dan hampers KATUJU Indonesia. Pesan langsung melalui Shopee atau WhatsApp.`,
 };
 
 function CatalogLoadingFallback() {

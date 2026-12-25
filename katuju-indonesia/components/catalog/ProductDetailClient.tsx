@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -16,6 +17,7 @@ import { EditorialProductMedia } from "@/components/ui/EditorialMedia";
 import { MarketplaceLinks } from "@/components/ui/MarketplaceLinks";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { formatPriceLabel } from "@/lib/utils";
+import { siteConfig } from "@/data/site-config";
 
 interface ProductDetailClientProps {
   product: Product;
@@ -31,16 +33,31 @@ export function ProductDetailClient({
   const ingredients = locale === "en" ? product.ingredientsEn : product.ingredientsId;
 
   return (
-    <div className="px-5 pt-28 pb-16 sm:px-8 sm:pt-32">
+    <div className="relative isolate px-5 pt-28 pb-16 sm:px-8 sm:pt-32">
+      {/* Header latar: gambar hero + gradasi bawah */}
+      {siteConfig.media.heroImageSrc && (
+        <div className="absolute inset-x-0 top-0 -z-10 h-[420px] overflow-hidden bg-gold-950 sm:h-[460px]" aria-hidden="true">
+          <Image
+            src={siteConfig.media.heroImageSrc}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/50 to-black/25" />
+          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent via-canvas/60 to-canvas" />
+        </div>
+      )}
       <div className="mx-auto max-w-6xl">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-ink-secondary"
+          className="on-dark mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-white/75"
         >
           <Link
             href="/produk"
-            className="inline-flex items-center gap-1.5 font-semibold text-gold-900 hover:text-spice-700"
+            className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-gold-400"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{t("Kembali ke Katalog", "Back to Catalog")}</span>
@@ -48,7 +65,7 @@ export function ProductDetailClient({
           <span>/</span>
           <span>{product.brand}</span>
           <span>/</span>
-          <span className="text-ink-primary">{displayName}</span>
+          <span className="text-white">{displayName}</span>
         </nav>
 
         {/* Grid Utama Detail Produk */}

@@ -15,6 +15,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { ProductQuickModal } from "@/components/ui/ProductQuickModal";
 import { cn } from "@/lib/utils";
+import { PageHero } from "@/components/ui/PageHero";
 
 const brandOptions: Array<"SEMUA" | ProductBrand> = [
   "SEMUA",
@@ -95,26 +96,19 @@ export function CatalogClient() {
   };
 
   return (
-    <div className="px-5 pt-28 pb-16 sm:px-8 sm:pt-32">
-      <div className="mx-auto max-w-6xl">
-        {/* Header Katalog */}
-        <div className="max-w-3xl">
-          <p className="text-eyebrow text-gold-600">
-            {t("Katalog Resmi · Showcase Only", "Official Catalog · Showcase Only")}
-          </p>
-          <h1 className="text-hero mt-3 text-gold-900">
-            {t("Semua Produk KATUJU", "All KATUJU Products")}
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-ink-secondary sm:text-lg">
-            {t(
-              "Pilih varian lauk rendang retort, bumbu pasta, atau hampers. Tidak perlu checkout di website: setiap produk mengarahkan Anda ke Shopee, Tokopedia/TikTok Shop, atau WhatsApp admin.",
-              "Browse retort rendang dishes, spice pastes, and gift hampers. No internal checkout required: every item redirects directly to Shopee, Tokopedia/TikTok Shop, or WhatsApp."
+    <>
+      <PageHero
+        eyebrow={t("Katalog Resmi · Showcase Only", "Official Catalog · Showcase Only")}
+        title={t("Semua Produk KATUJU", "All KATUJU Products")}
+        description={t(
+              "Pilih varian lauk rendang retort, bumbu pasta, atau hampers. Tidak perlu checkout di website: setiap produk mengarahkan Anda ke Shopee atau WhatsApp admin.",
+              "Browse retort rendang dishes, spice pastes, and gift hampers. No internal checkout required: every item redirects directly to Shopee or WhatsApp."
             )}
-          </p>
-        </div>
-
+      />
+      <div className="px-5 pb-16 sm:px-8">
+      <div className="mx-auto max-w-6xl">
         {/* Bar Pencarian & Filter Merek */}
-        <div className="mt-8 flex flex-col gap-4 rounded-[28px] border border-black/6 bg-surface p-4 shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)] sm:p-5">
+        <div className="flex flex-col gap-4 rounded-[28px] border border-black/6 bg-surface p-4 shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)] sm:p-5">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             {/* Search Input */}
             <div className="relative flex-1 md:max-w-md">
@@ -354,8 +348,8 @@ export function CatalogClient() {
           </p>
           <p className="mt-1">
             {locale === "en"
-              ? "Reference pricing reflects the curated Karya Kreatif Indonesia (KKI 2026) catalog. Net weight, final packaging photos, direct Shopee/Tokopedia/TikTok Shop product URLs, and Pasta Rendang retail branding (BARANUSA) will be finalized prior to launch."
-              : "Harga referensi bersumber dari katalog resmi Karya Kreatif Indonesia (KKI 2026). Detail gramasi, foto studio produk asli, tautan langsung per SKU Shopee/Tokopedia/TikTok Shop, serta konfirmasi merek ritel Pasta Rendang (BARANUSA) dan SKU MAMBUMI dilengkapi sebelum peluncuran final."}
+              ? "Reference pricing reflects the curated Karya Kreatif Indonesia (KKI 2026) catalog. Net weight, final packaging photos, direct Shopee product URLs, and Pasta Rendang retail branding (BARANUSA) will be finalized prior to launch."
+              : "Harga referensi bersumber dari katalog resmi Karya Kreatif Indonesia (KKI 2026). Detail gramasi, foto studio produk asli, tautan langsung per SKU Shopee, serta konfirmasi merek ritel Pasta Rendang (BARANUSA) dan SKU MAMBUMI dilengkapi sebelum peluncuran final."}
           </p>
         </div>
       </div>
@@ -365,5 +359,6 @@ export function CatalogClient() {
         onClose={() => setSelectedProduct(null)}
       />
     </div>
+    </>
   );
 }

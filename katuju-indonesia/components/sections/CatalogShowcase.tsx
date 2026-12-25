@@ -107,8 +107,8 @@ export function CatalogShowcase() {
 
         <p className="mt-5 text-xs text-ink-secondary">
           {t(
-            "*Harga referensi KKI 2026. Pembelian ritel diarahkan langsung ke Shopee, kanal cadangan marketplace (Tokopedia/TikTok Shop), atau WhatsApp admin.",
-            "*Reference prices from KKI 2026. Retail orders redirect directly to Shopee, backup marketplaces (Tokopedia/TikTok Shop), or WhatsApp."
+            "*Harga referensi KKI 2026. Pembelian ritel diarahkan langsung ke Shopee atau WhatsApp admin.",
+            "*Reference prices from KKI 2026. Retail orders redirect directly to Shopee or WhatsApp."
           )}
         </p>
       </div>

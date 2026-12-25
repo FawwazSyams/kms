@@ -9,6 +9,8 @@ import { siteConfig } from "@/data/site-config";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
 import { PillLink } from "@/components/ui/PillButton";
+import { PageHero } from "@/components/ui/PageHero";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function FaqContent() {
   const { t } = useLanguage();
@@ -23,22 +25,18 @@ export function FaqContent() {
   );
 
   return (
-    <div className="px-5 pt-28 pb-16 sm:px-8 sm:pt-32">
-      <div className="mx-auto max-w-4xl">
-        <p className="text-eyebrow text-gold-600">
-          {t("Bantuan & Informasi", "Help & Information")}
-        </p>
-        <h1 className="text-hero mt-3 text-gold-900">
-          {t("Pertanyaan yang Sering Diajukan", "Frequently Asked Questions")}
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
-          {t(
+    <>
+      <PageHero
+        eyebrow={t("Bantuan & Informasi", "Help & Information")}
+        title={t("Pertanyaan yang Sering Diajukan", "Frequently Asked Questions")}
+        description={t(
             "Jawaban ringkas mengenai daya tahan retort, cara penyajian, pemesanan melalui Shopee/WhatsApp, perjalanan ibadah, serta kerja sama makloon.",
             "Quick answers about retort shelf life, serving instructions, ordering via Shopee/WhatsApp, travel/Hajj packing, and OEM/makloon partnerships."
           )}
-        </p>
-
-        <div className="mt-10 flex flex-col gap-3">
+      />
+      <div className="px-5 pb-16 sm:px-8">
+      <div className="mx-auto max-w-4xl">
+        <Reveal className="flex flex-col gap-3">
           {faqItems.map((item) => {
             const isOpen = openId === item.id;
             return (
@@ -84,9 +82,9 @@ export function FaqContent() {
               </div>
             );
           })}
-        </div>
+        </Reveal>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[28px] bg-surface-warm p-6 sm:p-8">
+        <Reveal className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[28px] bg-surface-warm p-6 sm:p-8">
           <div>
             <h2 className="font-display text-2xl font-semibold text-gold-900">
               {t("Masih ada pertanyaan lain?", "Still have a question?")}
@@ -102,8 +100,9 @@ export function FaqContent() {
             <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
             <span>{t("Chat KATUJU", "Chat KATUJU")}</span>
           </PillLink>
-        </div>
+        </Reveal>
       </div>
     </div>
+    </>
   );
 }

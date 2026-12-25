@@ -18,8 +18,6 @@ export const siteConfig = {
   // Kanal marketplace toko utama (ganti saat link final diterima dari KATUJU)
   marketplaces: {
     shopeeStoreUrl: process.env.NEXT_PUBLIC_SHOPEE_URL || "",
-    tokopediaStoreUrl: process.env.NEXT_PUBLIC_TOKOPEDIA_URL || "",
-    tiktokShopStoreUrl: process.env.NEXT_PUBLIC_TIKTOK_SHOP_URL || "",
   },
   // Aset hero & video profil (letakkan file real di public/images & public/video)
   media: {

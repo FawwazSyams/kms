@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
-import { KatujuLogo } from "@/components/ui/KatujuLogo";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useUiOverlay } from "@/contexts/UiOverlayContext";
 import { siteConfig } from "@/data/site-config";

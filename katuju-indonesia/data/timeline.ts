@@ -1,7 +1,15 @@
+export type TimelineIcon = "sprout" | "flame" | "shield" | "layers" | "globe";
+
 export interface TimelineEntry {
   year: string;
+  icon: TimelineIcon;
   titleId: string;
   titleEn: string;
+  /** Ringkasan satu baris untuk animasi perjalanan */
+  shortId: string;
+  shortEn: string;
+  /** Poin kunci singkat (chip) */
+  highlights: Array<{ id: string; en: string }>;
   descriptionId: string;
   descriptionEn: string;
 }
@@ -9,8 +17,15 @@ export interface TimelineEntry {
 export const brandTimeline: TimelineEntry[] = [
   {
     year: "2017",
+    icon: "sprout",
     titleId: "Lahir di Kota Padang",
     titleEn: "Founded in Padang",
+    shortId: "Rendang Minang asli dalam kemasan praktis.",
+    shortEn: "Authentic Minang rendang in a convenient pack.",
+    highlights: [
+      { id: "Padang, Sumbar", en: "Padang, West Sumatra" },
+      { id: "CV Kuliner Makmur Sejahtera", en: "CV Kuliner Makmur Sejahtera" },
+    ],
     descriptionId:
       "CV Kuliner Makmur Sejahtera memulai perjalanan menghadirkan cita rasa rendang asli Minangkabau dalam format praktis yang tetap menjaga keaslian rempah.",
     descriptionEn:
@@ -18,8 +33,15 @@ export const brandTimeline: TimelineEntry[] = [
   },
   {
     year: "2019",
+    icon: "flame",
     titleId: "Adopsi Teknologi Hot Chain Retort",
     titleEn: "Hot Chain Retort Adoption",
+    shortId: "Steril retort ±121°C, tahan suhu ruang tanpa pengawet.",
+    shortEn: "±121°C retort sterilization, shelf-stable with no preservatives.",
+    highlights: [
+      { id: "Hot Chain Retort", en: "Hot Chain Retort" },
+      { id: "Tanpa Pengawet", en: "No Preservatives" },
+    ],
     descriptionId:
       "Mengembangkan standar pengemasan steril komersial ±121°C sehingga lauk rendang bertahan lama di suhu ruang tanpa pengawet dan tanpa rantai dingin.",
     descriptionEn:
@@ -27,8 +49,15 @@ export const brandTimeline: TimelineEntry[] = [
   },
   {
     year: "2020–2022",
+    icon: "shield",
     titleId: "Peluasan Sertifikasi & Pasar B2G",
     titleEn: "Certifications & B2G Expansion",
+    shortId: "Sertifikasi lengkap & dipercaya program pemerintah.",
+    shortEn: "Full certification and trusted by government programs.",
+    highlights: [
+      { id: "Halal · BPOM · SNI · HACCP", en: "Halal · BPOM · SNI · HACCP" },
+      { id: "Kemensos 222.860 kemasan", en: "Kemensos 222,860 packs" },
+    ],
     descriptionId:
       "Memperkuat kepatuhan Halal, BPOM, SNI, dan HACCP serta melayani kebutuhan pasokan kemanusiaan dan pengadaan pemerintah termasuk Kemensos (222.860 kemasan) serta BNPB/BPBD.",
     descriptionEn:
@@ -36,8 +65,15 @@ export const brandTimeline: TimelineEntry[] = [
   },
   {
     year: "2023–2024",
+    icon: "layers",
     titleId: "Ekspansi Lini Merek & Mitra Makloon",
     titleEn: "Brand Lines & OEM Growth",
+    shortId: "Tiga lini merek & 9 mitra makloon.",
+    shortEn: "Three brand lines and 9 OEM partners.",
+    highlights: [
+      { id: "KATUJU · BARANUSA · MAMBUMI", en: "KATUJU · BARANUSA · MAMBUMI" },
+      { id: "9 Mitra Makloon", en: "9 OEM Partners" },
+    ],
     descriptionId:
       "Tumbuh melalui tiga pilar merek (KATUJU, BARANUSA, MAMBUMI) serta dipercaya 9 mitra makloon (private label) di sektor kuliner dan ritel.",
     descriptionEn:
@@ -45,8 +81,15 @@ export const brandTimeline: TimelineEntry[] = [
   },
   {
     year: "2025–2026",
+    icon: "globe",
     titleId: "Katalog Kurasi KKI & Kesiapan Ekspor",
     titleEn: "KKI Showcase & Export Readiness",
+    shortId: "600rb+ porsi, kurasi KKI 2026, siap ekspor.",
+    shortEn: "600k+ portions, KKI 2026 curation, export-ready.",
+    highlights: [
+      { id: "ISO 22000 · SKP-KKP", en: "ISO 22000 · SKP-KKP" },
+      { id: "Arab Saudi · ASEAN · China · Eropa", en: "Saudi Arabia · ASEAN · China · Europe" },
+    ],
     descriptionId:
       "Menjangkau lebih dari 600.000 porsi terproduksi, tampil di Karya Kreatif Indonesia (KKI 2026), dan memperkuat standar ISO 22000 serta SKP-KKP menuju pasar Arab Saudi, ASEAN, China, dan Eropa.",
     descriptionEn:
@@ -99,9 +142,9 @@ export const faqItems = [
   {
     id: "how-to-order",
     qId: "Apakah bisa checkout langsung di website ini?",
-    aId: "Website ini berfokus sebagai katalog resmi dan profil merek. Untuk pembelian ritel yang cepat dan aman, setiap produk mengarahkan Anda langsung ke Shopee, dengan opsi cadangan Tokopedia/TikTok Shop serta pemesanan langsung via WhatsApp untuk hampers atau jumlah besar.",
+    aId: "Website ini berfokus sebagai katalog resmi dan profil merek. Untuk pembelian ritel yang cepat dan aman, setiap produk mengarahkan Anda langsung ke Shopee, serta pemesanan langsung via WhatsApp untuk hampers atau jumlah besar.",
     qEn: "Can I check out directly on this website?",
-    aEn: "This site serves as an official catalog and brand hub. Retail purchases redirect directly to Shopee, with Tokopedia/TikTok Shop as backup channels and WhatsApp ordering for hampers or bulk orders.",
+    aEn: "This site serves as an official catalog and brand hub. Retail purchases redirect directly to Shopee, with WhatsApp ordering for hampers or bulk orders.",
   },
   {
     id: "certifications",

@@ -32,10 +32,6 @@ export interface Product {
   inStock: boolean;
   imageSrc: string | null; // letakkan di public/images/products/<slug>.webp saat tersedia
   shopeeUrl: string;
-  fallbackLinks: {
-    tokopediaUrl?: string;
-    tiktokShopUrl?: string;
-  };
   whatsappMessage: string;
   shortDescId: string;
   shortDescEn: string;
@@ -101,7 +97,6 @@ function createProduct(seed: ProductSeed): Product {
     inStock: true,
     imageSrc: `/images/products/${seed.slug}.webp`,
     shopeeUrl: "",
-    fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage: `Halo KATUJU, saya tertarik memesan *${seed.name}*. Boleh info harga${
       isBundle ? ", isi paket," : ""
     } dan ketersediaan stoknya?`,
@@ -242,6 +237,19 @@ const additionalProducts: Product[] = [
     shortDescEn: "Two best-selling variants: Beef Rendang and Lokan Clam Rendang.",
     contentsId: ["1 pouch Rendang Daging", "1 pouch Rendang Lokan"],
     contentsEn: ["1 pouch Beef Rendang", "1 pouch Lokan Clam Rendang"],
+  }),
+  createProduct({
+    slug: "paket-duo-best-seller-2",
+    name: "Paket Duo Best Seller 2",
+    nameEn: "Best Seller Duo Bundle 2",
+    category: "Paket Duo",
+    subCategoryId: "Paket Duo",
+    subCategoryEn: "Duo Bundle",
+    badges: ["Best Seller"],
+    shortDescId: "Paket dua varian terlaris: Rendang Jantung Pisang dan Rendang Daging Giling.",
+    shortDescEn: "Two best-selling variants: Banana Blossom Rendang and Minced Beef Rendang.",
+    contentsId: ["1 pouch Rendang Jantung Pisang", "1 pouch Rendang Daging Giling"],
+    contentsEn: ["1 pouch Banana Blossom Rendang", "1 pouch Minced Beef Rendang"],
   }),
   createProduct({
     slug: "paket-duo-best-seller-3",
@@ -448,7 +456,7 @@ const additionalProducts: Product[] = [
   }),
 ];
 
-export const products: Product[] = [
+const baseProducts: Product[] = [
   {
     slug: "rendang-daging-slice-katuju",
     name: "Rendang Daging Slice Katuju",
@@ -467,7 +475,6 @@ export const products: Product[] = [
     inStock: true,
     imageSrc: "/images/products/rendang-daging.webp",
     shopeeUrl: "",
-    fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Daging Slice Katuju* (Rp 85.000). Apakah stok tersedia?",
     shortDescId: "Irisan daging sapi pilihan dengan bumbu rendang Minang karamelisasi penuh.",
@@ -518,7 +525,6 @@ export const products: Product[] = [
     inStock: true,
     imageSrc: "/images/products/rendang-daging-giling.webp",
     shopeeUrl: "",
-    fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Meatball Katuju* (Rp 85.000). Apakah stok tersedia?",
     shortDescId: "Bola daging sapi padat yang menyerap sempurna pekatnya bumbu rendang Padang.",
@@ -567,7 +573,6 @@ export const products: Product[] = [
     inStock: true,
     imageSrc: "/images/products/rendang-suwir.webp",
     shopeeUrl: "",
-    fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Daging Suwir Katuju* (Rp 80.000). Apakah stok tersedia?",
     shortDescId: "Suwiran daging sapi halus berbalut bumbu rendang kering yang praktis disantap.",
@@ -614,7 +619,6 @@ export const products: Product[] = [
     inStock: true,
     imageSrc: "/images/products/rendang-paru.webp",
     shopeeUrl: "",
-    fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Paru Katuju* (Rp 80.000). Apakah stok tersedia?",
     shortDescId: "Klasik rumah makan Padang dengan potongan paru sapi berbumbu rendang gelap.",
@@ -661,7 +665,6 @@ export const products: Product[] = [
     inStock: true,
     imageSrc: "/images/products/rendang-ayam.webp",
     shopeeUrl: "",
-    fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Ayam Katuju* (Rp 70.000). Apakah stok tersedia?",
     shortDescId: "Potongan ayam lembut berlumur bumbu rendang rempah harum khas Minang.",
@@ -708,7 +711,6 @@ export const products: Product[] = [
     inStock: true,
     imageSrc: "/images/products/rendang-lokan.webp",
     shopeeUrl: "",
-    fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Lokan* (Rp 70.000). Apakah stok tersedia?",
     shortDescId: "Kuliner pesisir Sumatera Barat berbahan kerang lokan dengan bumbu rendang gurih.",
@@ -755,7 +757,6 @@ export const products: Product[] = [
     inStock: true,
     imageSrc: "/images/products/rendang-tuna.webp",
     shopeeUrl: "",
-    fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Tuna* (Rp 70.000). Apakah stok tersedia?",
     shortDescId: "Olahan ikan tuna kaya protein dipadu rempah rendang Padang bersertifikat SKP-KKP.",
@@ -800,7 +801,6 @@ export const products: Product[] = [
     inStock: true,
     imageSrc: "/images/products/rendang-jamur.webp",
     shopeeUrl: "",
-    fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Jamur* (Rp 55.000). Apakah stok tersedia?",
     shortDescId: "Alternatif rendang nabati bertekstur kenyal untuk pencinta kuliner vegan dan traveler.",
@@ -847,7 +847,6 @@ export const products: Product[] = [
     inStock: true,
     imageSrc: "/images/products/rendang-jengkol.webp",
     shopeeUrl: "",
-    fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Jengkol* (Rp 55.000). Apakah stok tersedia?",
     shortDescId: "Sajian klasik Minang bertekstur pulen dengan bumbu rendang pedas menggugah selera.",
@@ -894,7 +893,6 @@ export const products: Product[] = [
     inStock: true,
     imageSrc: "/images/products/rendang-jantung-pisang.webp",
     shopeeUrl: "",
-    fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Jantung Pisang* (Rp 55.000). Apakah stok tersedia?",
     shortDescId: "Serat jantung pisang bersantap seperti daging suwir, kaya rempah dan 100% nabati.",
@@ -940,7 +938,6 @@ export const products: Product[] = [
     inStock: true,
     imageSrc: "/images/products/pasta-rendang.webp",
     shopeeUrl: "",
-    fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Pasta Rendang* (Rp 45.000). Apakah stok tersedia?",
     shortDescId: "Bumbu pasta rendang siap masak berstandar retort untuk dapur rumah & HORECA.",
@@ -987,7 +984,6 @@ export const products: Product[] = [
     inStock: true,
     imageSrc: "/images/products/rendang-suwir-khusus-anak-daging-ayam.webp",
     shopeeUrl: "",
-    fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Ayam For Kids* (Rp 40.000). Apakah stok tersedia?",
     shortDescId: "Racikan rendang ayam gurih lembut ramah anak tanpa rasa pedas menyengat.",
@@ -1032,7 +1028,6 @@ export const products: Product[] = [
     inStock: true,
     imageSrc: "/images/products/rendang-suwir-khusus-anak-rendang-daging.webp",
     shopeeUrl: "",
-    fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Daging For Kids* (Rp 45.000). Apakah stok tersedia?",
     shortDescId: "Rendang daging sapi empuk berbumbu ringan, praktis untuk bekal sekolah dan perjalanan.",
@@ -1077,7 +1072,6 @@ export const products: Product[] = [
     inStock: true,
     imageSrc: "/images/products/hampers-rendang-lebaran.webp",
     shopeeUrl: "",
-    fallbackLinks: { tokopediaUrl: "", tiktokShopUrl: "" },
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Hampers Rendang* (Rp 210.000) untuk hadiah/acara. Boleh info isi paket dan ketersediaan?",
     shortDescId: "Paket hadiah eksklusif berisi pilihan varian rendang unggulan KATUJU.",
@@ -1102,6 +1096,27 @@ export const products: Product[] = [
   },
   ...additionalProducts,
 ];
+
+// ---------------------------------------------------------------------------
+// Tautan Shopee per produk.
+// Tempel URL listing Shopee resmi tiap SKU di sini (key = slug produk), contoh:
+//   "rendang-daging-slice-katuju": "https://shopee.co.id/Rendang-Daging-i.123456.789012",
+// Jika belum diisi, tombol Shopee otomatis membuka pencarian Shopee untuk produk tsb.
+// ---------------------------------------------------------------------------
+export const shopeeProductLinks: Partial<Record<string, string>> = {};
+
+export function buildShopeeSearchUrl(productName: string): string {
+  const keyword = /katuju/i.test(productName) ? productName : `Katuju ${productName}`;
+  return `https://shopee.co.id/search?keyword=${encodeURIComponent(keyword)}`;
+}
+
+export const products: Product[] = baseProducts.map((product) => ({
+  ...product,
+  shopeeUrl:
+    shopeeProductLinks[product.slug] ||
+    product.shopeeUrl ||
+    buildShopeeSearchUrl(product.name),
+}));
 
 export function getProductBySlug(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);

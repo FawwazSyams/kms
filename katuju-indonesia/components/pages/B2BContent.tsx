@@ -5,6 +5,8 @@ import { institutionalTrackRecord } from "@/data/certifications";
 import { exportTargetRegions } from "@/data/timeline";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { RfqForm } from "@/components/forms/RfqForm";
+import { PageHero } from "@/components/ui/PageHero";
+import { Reveal } from "@/components/ui/Reveal";
 
 const solutions = [
   {
@@ -53,29 +55,22 @@ export function B2BContent() {
   const { t } = useLanguage();
 
   return (
-    <div className="px-5 pt-28 pb-16 sm:px-8 sm:pt-32">
-      <div className="mx-auto max-w-6xl">
-        {/* Hero */}
-        <div className="max-w-3xl">
-          <p className="text-eyebrow text-gold-600">
-            {t("Solusi B2B, B2G & Ekspor", "B2B, B2G & Export Solutions")}
-          </p>
-          <h1 className="text-hero mt-3 text-gold-900">
-            {t(
+    <>
+      <PageHero
+        eyebrow={t("Solusi B2B, B2G & Ekspor", "B2B, B2G & Export Solutions")}
+        title={t(
               "Mitra Produksi Pangan Retort untuk Skala Bisnis Anda.",
               "Your Retort Food Manufacturing Partner at Scale."
             )}
-          </h1>
-          <p className="mt-4 text-base leading-[1.7] text-ink-secondary sm:text-lg">
-            {t(
+        description={t(
               "Dari layanan makloon private label hingga pasokan institusional dan ekspor, fasilitas kami di Padang menghadirkan efisiensi suhu ruang dengan standar keamanan pangan berlapis.",
               "From OEM private label to institutional procurement and export, our Padang facility delivers ambient-storage efficiency backed by layered food safety compliance."
             )}
-          </p>
-        </div>
-
+      />
+      <div className="px-5 pb-16 sm:px-8">
+      <div className="mx-auto max-w-6xl">
         {/* 4 Pilar Solusi */}
-        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <Reveal className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {solutions.map((item) => {
             const Icon = item.icon;
             return (
@@ -95,10 +90,10 @@ export function B2BContent() {
               </article>
             );
           })}
-        </div>
+        </Reveal>
 
         {/* Rekam Jejak Publik (tanpa angka rahasia) */}
-        <section className="mt-10 rounded-[28px] bg-surface-warm p-6 sm:p-8">
+        <Reveal as="section" className="mt-10 rounded-[28px] bg-surface-warm p-6 sm:p-8">
           <div className="flex items-center gap-2 text-eyebrow text-gold-900">
             <PackageCheck className="h-4 w-4 text-spice-700" aria-hidden="true" />
             <span>
@@ -120,10 +115,10 @@ export function B2BContent() {
               </div>
             ))}
           </div>
-        </section>
+        </Reveal>
 
         {/* Kawasan Target Ekspor */}
-        <section className="mt-10">
+        <Reveal as="section" className="mt-10">
           <p className="text-eyebrow text-gold-600">
             {t("Jangkauan Internasional", "International Focus")}
           </p>
@@ -145,10 +140,10 @@ export function B2BContent() {
               </div>
             ))}
           </div>
-        </section>
+        </Reveal>
 
         {/* Form RFQ */}
-        <section id="form-rfq" className="mt-14 scroll-mt-24">
+        <Reveal as="section" id="form-rfq" className="mt-14 scroll-mt-24">
           <div className="mb-6 max-w-2xl">
             <p className="text-eyebrow text-gold-600">
               {t("Formulir Permintaan Penawaran", "Request for Quotation")}
@@ -165,8 +160,9 @@ export function B2BContent() {
           </div>
 
           <RfqForm />
-        </section>
+        </Reveal>
       </div>
     </div>
+    </>
   );
 }

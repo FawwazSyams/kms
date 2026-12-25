@@ -87,7 +87,26 @@ export const certifications: CertificationItem[] = [
   },
 ];
 
-export const mediaRecognitions = [
+export type MediaRecognitionAsset =
+  | { type: "image"; src: string; alt: string }
+  | { type: "video"; src: string; posterSrc?: string }
+  | { type: "youtube"; youtubeId: string };
+
+export interface MediaRecognition {
+  id: "natgeo" | "wamen" | "kki";
+  tagId: string;
+  tagEn: string;
+  title: string;
+  titleEn?: string;
+  source: string;
+  descriptionId: string;
+  descriptionEn: string;
+  media: MediaRecognitionAsset;
+  /** Tautan sumber eksternal (opsional) */
+  href?: string;
+}
+
+export const mediaRecognitions: MediaRecognition[] = [
   {
     id: "natgeo",
     tagId: "Liputan Internasional",
@@ -98,17 +117,30 @@ export const mediaRecognitions = [
       "Sorotan kekayaan tradisi kuliner Minangkabau dan autentisitas rempah rendang asal Sumatera Barat ke panggung televisi global.",
     descriptionEn:
       "A global television spotlight on Minangkabau culinary heritage and the spice authenticity of West Sumatran rendang.",
+    // Ganti dengan { type: "youtube", youtubeId: "..." } bila punya tautan video resmi.
+    media: {
+      type: "image",
+      src: "/images/background-hero.jpg",
+      alt: "Hidangan rendang khas Minangkabau",
+    },
+    href: "https://www.nationalgeographic.com/shows/gordon-ramsay-uncharted/gordon-ramsay-s2-indonesia-cooking/",
   },
   {
-    id: "book",
-    tagId: "Referensi Kuliner",
-    tagEn: "Culinary Publication",
-    title: "The Origin of Rendang",
-    source: "Publikasi Buku Kuliner",
+    id: "wamen",
+    tagId: "Kunjungan Pejabat Negara",
+    tagEn: "Government Visit",
+    title: "Kunjungan Wakil Menteri ke Booth KATUJU",
+    titleEn: "Vice Minister Visits the KATUJU Booth",
+    source: "Pameran Produk Unggulan Daerah",
     descriptionId:
-      "Mendokumentasikan akar budaya dan filosofi memasak rendang Minang sebagai warisan gastronomi yang layak dikenal dunia.",
+      "Hampers rendang KATUJU mendapat apresiasi langsung dari Wakil Menteri saat pameran produk unggulan daerah.",
     descriptionEn:
-      "Documenting the cultural roots and slow-cooking philosophy of Minang rendang as a gastronomic heritage for the world.",
+      "KATUJU rendang hampers received direct appreciation from the Vice Minister during a regional products exhibition.",
+    media: {
+      type: "image",
+      src: "/images/wamen.jpg",
+      alt: "Wakil Menteri bersama tim KATUJU memegang hampers rendang di booth pameran",
+    },
   },
   {
     id: "kki",
@@ -120,8 +152,13 @@ export const mediaRecognitions = [
       "Terpilih sebagai bagian dari katalog kurasi UMKM unggulan Indonesia untuk produk pangan olahan berdaya saing ekspor.",
     descriptionEn:
       "Featured in the national curated catalog of Indonesian SMEs recognized for export-ready food products.",
+    media: {
+      type: "video",
+      src: "/images/video/video.mp4",
+      posterSrc: "/images/background-hero.jpg",
+    },
   },
-] as const;
+];
 
 // Catatan kerahasiaan PRD Sec. 1: TIDAK mencantumkan nominal transaksi (Rp14,8 M),
 // hanya jumlah kemasan dan nama program publik yang relevan.

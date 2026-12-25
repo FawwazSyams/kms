@@ -4,8 +4,8 @@ import Link from "next/link";
 import type { ComponentType } from "react";
 import { Mail, MapPin } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
-import { SiShopee, SiTiktok } from "react-icons/si";
-import { InstagramIcon, TokopediaIcon } from "@/components/ui/SocialIcons";
+import { SiShopee } from "react-icons/si";
+import { InstagramIcon } from "@/components/ui/SocialIcons";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { siteConfig } from "@/data/site-config";
 import { buildWhatsAppUrl, cn, isExternalHttpUrl } from "@/lib/utils";
@@ -24,12 +24,6 @@ export function Footer() {
 
   const shopeeUrl = isExternalHttpUrl(siteConfig.marketplaces.shopeeStoreUrl)
     ? siteConfig.marketplaces.shopeeStoreUrl
-    : "";
-  const tokopediaUrl = isExternalHttpUrl(siteConfig.marketplaces.tokopediaStoreUrl)
-    ? siteConfig.marketplaces.tokopediaStoreUrl
-    : "";
-  const tiktokUrl = isExternalHttpUrl(siteConfig.marketplaces.tiktokShopStoreUrl)
-    ? siteConfig.marketplaces.tiktokShopStoreUrl
     : "";
 
   // Kanal resmi: ikon saja dengan warna brand masing-masing
@@ -53,20 +47,6 @@ export function Footer() {
           trackEvent("click_shopee_product", { channel: "shopee", page: "footer" }),
       },
       {
-        id: "tokopedia",
-        label: "Tokopedia",
-        href: tokopediaUrl,
-        icon: TokopediaIcon,
-        bgClass: "bg-[#03AC0E]",
-      },
-      {
-        id: "tiktok",
-        label: "TikTok Shop",
-        href: tiktokUrl,
-        icon: SiTiktok,
-        bgClass: "bg-black",
-      },
-      {
         id: "whatsapp",
         label: "WhatsApp",
         href: waUrl,
@@ -84,8 +64,8 @@ export function Footer() {
           {/* Kolom Brand & Alamat */}
           <div className="md:col-span-5">
             <div className="flex flex-row items-center gap-2">
-              <img src="images/logos/logo-only-white.png" alt="Logo Katuju Indonesia" width={40} height={40} />
-              <img src="images/logos/logo-text-white.png" alt="Logo Text Katuju Indonesia" width={160} height={160} />
+              <img src="/images/logos/logo-only-white.png" alt="Logo Katuju Indonesia" width={40} height={40} />
+              <img src="/images/logos/logo-text-white.png" alt="Logo Text Katuju Indonesia" width={160} height={160} />
             </div>
             <p className="mt-4 font-display text-xl font-semibold text-gold-400">
               &ldquo;{siteConfig.tagline}&rdquo;
@@ -172,8 +152,8 @@ export function Footer() {
             </h2>
             <p className="mt-3 text-sm text-white/75">
               {t(
-                "Website ini berfokus sebagai katalog. Seluruh transaksi ritel diarahkan ke Shopee, kanal cadangan marketplace, atau WhatsApp admin.",
-                "This site is a showcase catalog. Retail orders redirect to Shopee, backup marketplaces, or WhatsApp."
+                "Website ini berfokus sebagai katalog. Seluruh transaksi ritel diarahkan ke Shopee atau WhatsApp admin.",
+                "This site is a showcase catalog. Retail orders redirect to Shopee or WhatsApp."
               )}
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3">

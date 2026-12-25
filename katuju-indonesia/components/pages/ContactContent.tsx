@@ -8,6 +8,8 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { buildWhatsAppUrl, isExternalHttpUrl } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 import { PillLink } from "@/components/ui/PillButton";
+import { PageHero } from "@/components/ui/PageHero";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function ContactContent() {
   const { t } = useLanguage();
@@ -22,35 +24,23 @@ export function ContactContent() {
 
   const shopeeUrl = isExternalHttpUrl(siteConfig.marketplaces.shopeeStoreUrl)
     ? siteConfig.marketplaces.shopeeStoreUrl
-    : "";
-  const tokopediaUrl = isExternalHttpUrl(siteConfig.marketplaces.tokopediaStoreUrl)
-    ? siteConfig.marketplaces.tokopediaStoreUrl
-    : "";
-  const tiktokUrl = isExternalHttpUrl(siteConfig.marketplaces.tiktokShopStoreUrl)
-    ? siteConfig.marketplaces.tiktokShopStoreUrl
-    : "";
+    : "https://shopee.co.id/search?keyword=katuju";
 
   return (
-    <div className="px-5 pt-28 pb-16 sm:px-8 sm:pt-32">
-      <div className="mx-auto max-w-6xl">
-        <div className="max-w-3xl">
-          <p className="text-eyebrow text-gold-600">
-            {t("Kontak & Lokasi", "Contact & Location")}
-          </p>
-          <h1 className="text-hero mt-3 text-gold-900">
-            {t("Terhubung dengan Tim KATUJU.", "Connect with KATUJU.")}
-          </h1>
-          <p className="mt-4 text-base leading-[1.7] text-ink-secondary sm:text-lg">
-            {t(
+    <>
+      <PageHero
+        eyebrow={t("Kontak & Lokasi", "Contact & Location")}
+        title={t("Terhubung dengan Tim KATUJU.", "Connect with KATUJU.")}
+        description={t(
               "Untuk pemesanan ritel, hampers, maupun diskusi makloon/ekspor, hubungi kami melalui kanal resmi di bawah ini atau kunjungi fasilitas kami di Padang.",
               "For retail orders, gift hampers, or OEM/export inquiries, reach us through our official channels below or visit our facility in Padang."
             )}
-          </p>
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
+      />
+      <div className="px-5 pb-16 sm:px-8">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Kartu Informasi Kontak */}
-          <div className="flex flex-col gap-4 lg:col-span-5">
+          <Reveal className="flex flex-col gap-4 lg:col-span-5">
             <div className="rounded-[28px] border border-black/6 bg-surface p-6 shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)]">
               <div className="flex items-start gap-3">
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-warm text-spice-700">
@@ -150,10 +140,10 @@ export function ContactContent() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Panel Peta & Marketplace */}
-          <div className="flex flex-col gap-5 lg:col-span-7">
+          <Reveal className="flex flex-col gap-5 lg:col-span-7">
             {/* Peta Lokasi Padang (OpenStreetMap Embed ringan tanpa API key) */}
             <div className="overflow-hidden rounded-[32px] border border-black/8 bg-surface-warm shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)]">
               <div className="relative aspect-[16/10] w-full bg-surface-sand">
@@ -188,49 +178,22 @@ export function ContactContent() {
               </h2>
               <p className="mt-2 text-sm text-ink-secondary">
                 {t(
-                  "Tautan toko resmi Shopee, Tokopedia, dan TikTok Shop dapat diperbarui langsung melalui data/site-config.ts atau variabel lingkungan.",
-                  "Official Shopee, Tokopedia, and TikTok Shop store URLs are configured directly in data/site-config.ts or environment variables."
+                  "Belanja ritel KATUJU tersedia melalui toko resmi Shopee. Setiap halaman produk juga memiliki tautan langsung ke Shopee.",
+                  "KATUJU retail orders are available via our official Shopee store. Every product page also links directly to Shopee."
                 )}
               </p>
 
               <div className="mt-4 flex flex-wrap gap-2.5">
-                {shopeeUrl ? (
-                  <PillLink href={shopeeUrl} external variant="spice" size="md">
-                    <span>Shopee</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </PillLink>
-                ) : (
-                  <span className="inline-flex min-h-11 items-center rounded-full border border-dashed border-black/15 bg-surface-warm px-4 text-xs font-semibold text-ink-secondary">
-                    Shopee · {t("Menunggu Tautan", "Awaiting URL")}
-                  </span>
-                )}
-
-                {tokopediaUrl ? (
-                  <PillLink href={tokopediaUrl} external variant="warm" size="md">
-                    <span>Tokopedia</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </PillLink>
-                ) : (
-                  <span className="inline-flex min-h-11 items-center rounded-full border border-dashed border-black/15 bg-surface-warm px-4 text-xs font-semibold text-ink-secondary">
-                    Tokopedia · {t("Menunggu Tautan", "Awaiting URL")}
-                  </span>
-                )}
-
-                {tiktokUrl ? (
-                  <PillLink href={tiktokUrl} external variant="warm" size="md">
-                    <span>TikTok Shop</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </PillLink>
-                ) : (
-                  <span className="inline-flex min-h-11 items-center rounded-full border border-dashed border-black/15 bg-surface-warm px-4 text-xs font-semibold text-ink-secondary">
-                    TikTok Shop · {t("Menunggu Tautan", "Awaiting URL")}
-                  </span>
-                )}
+                <PillLink href={shopeeUrl} external variant="spice" size="md">
+                  <span>Shopee</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </PillLink>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </div>
+    </>
   );
 }

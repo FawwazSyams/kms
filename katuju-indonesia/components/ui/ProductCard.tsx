@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
 import type { Product, ProductBadgeType } from "@/data/products";
 import { siteConfig } from "@/data/site-config";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { EditorialProductMedia } from "@/components/ui/EditorialMedia";
 import { MarketplaceLinks } from "@/components/ui/MarketplaceLinks";
-import { buildWhatsAppUrl, cn, formatPriceLabel, isExternalHttpUrl } from "@/lib/utils";
+import { buildWhatsAppUrl, cn, formatPriceLabel } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 
 interface ProductCardProps {
@@ -34,14 +35,15 @@ export function ProductCard({
   const subCategory = locale === "en" ? product.subCategoryEn : product.subCategoryId;
   const waUrl = buildWhatsAppUrl(siteConfig.whatsappNumber, product.whatsappMessage);
 
-  const hasFallbackLink =
-    isExternalHttpUrl(product.fallbackLinks.tokopediaUrl) ||
-    isExternalHttpUrl(product.fallbackLinks.tiktokShopUrl) ||
-    isExternalHttpUrl(siteConfig.marketplaces.tokopediaStoreUrl) ||
-    isExternalHttpUrl(siteConfig.marketplaces.tiktokShopStoreUrl);
 
   return (
-    <article className="katuju-card group flex h-full flex-col rounded-3xl p-3 sm:p-3.5">
+    <motion.article
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className="katuju-card group flex h-full flex-col rounded-3xl p-3 sm:p-3.5"
+    >
       {/* Frame Media + Maks. 2 Badge */}
       <div className="relative">
         <Link
@@ -134,13 +136,8 @@ export function ProductCard({
             </a>
           </div>
 
-          {hasFallbackLink && (
-            <p className="text-center text-[0.6875rem] text-ink-secondary">
-              {t("Juga tersedia di Tokopedia / TikTok Shop", "Also on Tokopedia / TikTok Shop")}
-            </p>
-          )}
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

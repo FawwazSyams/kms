@@ -2,6 +2,7 @@
 
 import { siteConfig } from "@/data/site-config";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { PageHero } from "@/components/ui/PageHero";
 
 interface LegalContentProps {
   type: "privacy" | "terms";
@@ -12,15 +13,15 @@ export function LegalContent({ type }: LegalContentProps) {
 
   if (type === "privacy") {
     return (
-      <div className="px-5 pt-28 pb-16 sm:px-8 sm:pt-32">
+      <>
+        <PageHero
+          compact
+          eyebrow={t("Dokumen Legal", "Legal Document")}
+          title={t("Kebijakan Privasi", "Privacy Policy")}
+        />
+      <div className="px-5 pb-16 sm:px-8">
         <article className="mx-auto max-w-3xl rounded-[32px] border border-black/6 bg-surface p-7 shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)] sm:p-10">
-          <p className="text-eyebrow text-gold-600">
-            {t("Dokumen Legal", "Legal Document")}
-          </p>
-          <h1 className="text-section mt-2 text-gold-900">
-            {t("Kebijakan Privasi", "Privacy Policy")}
-          </h1>
-          <p className="mt-2 text-xs text-ink-secondary">
+          <p className="text-xs text-ink-secondary">
             {t("Terakhir diperbarui: 24 Desember 2026", "Last updated: December 24, 2026")}
           </p>
 
@@ -55,8 +56,8 @@ export function LegalContent({ type }: LegalContentProps) {
               </h2>
               <p className="mt-1.5">
                 {t(
-                  "Pembelian ritel diarahkan ke platform pihak ketiga seperti Shopee, Tokopedia, TikTok Shop, dan WhatsApp. Transaksi dan data yang Anda masukkan di platform tersebut tunduk pada kebijakan privasi masing-masing layanan.",
-                  "Retail purchases redirect to third-party platforms including Shopee, Tokopedia, TikTok Shop, and WhatsApp. Data submitted there is governed by each platform's own privacy policy."
+                  "Pembelian ritel diarahkan ke platform pihak ketiga seperti Shopee dan WhatsApp. Transaksi dan data yang Anda masukkan di platform tersebut tunduk pada kebijakan privasi masing-masing layanan.",
+                  "Retail purchases redirect to third-party platforms including Shopee and WhatsApp. Data submitted there is governed by each platform's own privacy policy."
                 )}
               </p>
             </section>
@@ -75,19 +76,20 @@ export function LegalContent({ type }: LegalContentProps) {
           </div>
         </article>
       </div>
+      </>
     );
   }
 
   return (
-    <div className="px-5 pt-28 pb-16 sm:px-8 sm:pt-32">
+    <>
+      <PageHero
+        compact
+        eyebrow={t("Dokumen Legal", "Legal Document")}
+        title={t("Syarat & Ketentuan", "Terms of Service")}
+      />
+    <div className="px-5 pb-16 sm:px-8">
       <article className="mx-auto max-w-3xl rounded-[32px] border border-black/6 bg-surface p-7 shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)] sm:p-10">
-        <p className="text-eyebrow text-gold-600">
-          {t("Dokumen Legal", "Legal Document")}
-        </p>
-        <h1 className="text-section mt-2 text-gold-900">
-          {t("Syarat & Ketentuan", "Terms of Service")}
-        </h1>
-        <p className="mt-2 text-xs text-ink-secondary">
+        <p className="text-xs text-ink-secondary">
           {t("Terakhir diperbarui: 24 Desember 2026", "Last updated: December 24, 2026")}
         </p>
 
@@ -110,8 +112,8 @@ export function LegalContent({ type }: LegalContentProps) {
             </h2>
             <p className="mt-1.5">
               {t(
-                "Seluruh pesanan ritel diproses langsung melalui toko resmi kami di Shopee, kanal cadangan Tokopedia/TikTok Shop, atau konfirmasi WhatsApp admin. Website ini tidak menyimpan keranjang belanja ataupun menerima pembayaran secara langsung.",
-                "All retail orders are fulfilled directly through our official Shopee store, backup Tokopedia/TikTok Shop listings, or confirmed WhatsApp chat. This site does not maintain a shopping cart or accept direct payments."
+                "Seluruh pesanan ritel diproses langsung melalui toko resmi kami di Shopee atau konfirmasi WhatsApp admin. Website ini tidak menyimpan keranjang belanja ataupun menerima pembayaran secara langsung.",
+                "All retail orders are fulfilled directly through our official Shopee store or confirmed WhatsApp chat. This site does not maintain a shopping cart or accept direct payments."
               )}
             </p>
           </section>
@@ -130,5 +132,6 @@ export function LegalContent({ type }: LegalContentProps) {
         </div>
       </article>
     </div>
+    </>
   );
 }

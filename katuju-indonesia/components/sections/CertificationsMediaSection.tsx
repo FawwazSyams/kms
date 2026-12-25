@@ -1,17 +1,13 @@
 "use client";
 
-import { Award, BookOpen, Globe2, ShieldCheck, Tv } from "lucide-react";
+import { Globe2, ShieldCheck } from "lucide-react";
 import {
   institutionalTrackRecord,
   mediaRecognitions,
 } from "@/data/certifications";
 import { useLanguage } from "@/contexts/LanguageContext";
-
-const mediaIcons = {
-  natgeo: Tv,
-  book: BookOpen,
-  kki: Award,
-} as const;
+import { MediaSpotlightCard } from "@/components/ui/MediaSpotlightCard";
+import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 
 export function CertificationsMediaSection() {
   const { t } = useLanguage();
@@ -48,9 +44,9 @@ export function CertificationsMediaSection() {
               )}
             </span>
           </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <RevealGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {institutionalTrackRecord.map((item) => (
-              <div
+              <RevealItem
                 key={item.id}
                 className="rounded-2xl border border-black/6 bg-surface p-4"
               >
@@ -63,41 +59,25 @@ export function CertificationsMediaSection() {
                 <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
                   {t(item.descriptionId, item.descriptionEn)}
                 </p>
-              </div>
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </div>
 
         {/* Bagian 3: Sorotan Media & Pengakuan Kuliner */}
-        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {mediaRecognitions.map((item) => {
-            const Icon = mediaIcons[item.id];
-            return (
-              <article
-                key={item.id}
-                className="flex flex-col rounded-3xl border border-black/6 bg-surface p-6 shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)]"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-warm text-spice-700">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-gold-600">
-                    {t(item.tagId, item.tagEn)}
-                  </span>
-                </div>
-                <h3 className="mt-4 font-display text-xl font-bold text-gold-900">
-                  {item.title}
-                </h3>
-                <p className="mt-1 text-xs font-semibold text-ink-secondary">
-                  {item.source}
-                </p>
-                <p className="mt-2.5 text-xs leading-relaxed text-ink-secondary sm:text-[0.8125rem]">
-                  {t(item.descriptionId, item.descriptionEn)}
-                </p>
-              </article>
-            );
-          })}
-        </div>
+        <Reveal className="mt-12">
+          <p className="text-eyebrow text-gold-600">
+            {t("Diplomasi Kuliner", "Culinary Diplomacy")}
+          </p>
+          <h3 className="text-section mt-2 text-gold-900">
+            {t("Sorotan Media", "Media Spotlights")}
+          </h3>
+        </Reveal>
+        <RevealGroup className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {mediaRecognitions.map((item) => (
+            <MediaSpotlightCard key={item.id} item={item} />
+          ))}
+        </RevealGroup>
 
         <div className="mt-6 flex items-center gap-2 text-xs text-ink-secondary">
           <Globe2 className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />

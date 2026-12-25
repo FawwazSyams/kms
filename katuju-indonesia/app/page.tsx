@@ -7,6 +7,7 @@ import { CatalogShowcase } from "@/components/sections/CatalogShowcase";
 import { RetortToggle } from "@/components/sections/RetortToggle";
 import { CertificationsMediaSection } from "@/components/sections/CertificationsMediaSection";
 import { B2BCtaBanner } from "@/components/sections/B2BCtaBanner";
+import { Reveal } from "@/components/ui/Reveal";
 
 export default function HomePage() {
   return (
@@ -18,17 +19,27 @@ export default function HomePage() {
       {/* 3. Video Profil KATUJU (Scroll-Expand tepat setelah Hero) */}
       <VideoProfileSection />
       {/* 4. Trust Metrics Strip */}
-      <TrustMetricsStrip />
+      <Reveal amount={0.08}>
+        <TrustMetricsStrip />
+      </Reveal>
       {/* 5. Bento Grid 3 Lini Merek */}
-      <BrandBento />
+      <Reveal amount={0.08}>
+        <BrandBento />
+      </Reveal>
       {/* 6. Katalog Produk Pilihan (Showcase Only) */}
       <CatalogShowcase />
       {/* 7. Blok Gelap: Hot Chain vs Cold Chain + 9 Langkah */}
-      <RetortToggle compact />
+      <Reveal amount={0.08}>
+        <RetortToggle compact />
+      </Reveal>
       {/* 8. Sertifikasi & Pengakuan Media */}
-      <CertificationsMediaSection />
+      <Reveal amount={0.08}>
+        <CertificationsMediaSection />
+      </Reveal>
       {/* 9. Banner CTA B2B, Makloon & Ekspor */}
-      <B2BCtaBanner />
+      <Reveal amount={0.08}>
+        <B2BCtaBanner />
+      </Reveal>
     </>
   );
 }
