@@ -73,7 +73,12 @@ export function RfqForm() {
       if (!res.ok) {
         setStatus("error");
         setErrorMsg(
-          data.error ||
+          data.code === "delivery_failed"
+            ? t(
+                "Permintaan belum terkirim. Silakan coba lagi atau kirim via WhatsApp.",
+                "Your inquiry was not sent. Please try again or send it via WhatsApp."
+              )
+            : data.error ||
             t(
               "Mohon periksa kembali isian formulir Anda.",
               "Please review your form fields and try again."
@@ -124,8 +129,8 @@ Pesan: ${form.message || "Saya ingin berdiskusi tentang kebutuhan B2B/Ekspor."}`
         </h3>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-secondary">
           {t(
-            "Terima kasih. Permintaan Anda telah dicatat dengan nomor referensi di bawah ini. Untuk respons lebih cepat, Anda juga dapat meneruskan ringkasannya ke WhatsApp tim B2B.",
-            "Thank you. Your inquiry has been logged under the reference below. For faster follow-up, you can also forward the summary to our B2B WhatsApp."
+            "Terima kasih. Permintaan Anda sudah terkirim ke email tim B2B dengan nomor referensi di bawah ini. Untuk respons lebih cepat, Anda juga dapat meneruskan ringkasannya ke WhatsApp tim B2B.",
+            "Thank you. Your inquiry has been emailed to our B2B team under the reference below. For faster follow-up, you can also forward the summary to our B2B WhatsApp."
           )}
         </p>
         <p className="mt-4 inline-flex rounded-full bg-surface-warm px-4 py-1.5 tabular-nums text-xs font-bold text-gold-900">

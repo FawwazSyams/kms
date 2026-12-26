@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { sendRfqEmail } from "@/lib/rfq-email";
 
 const rfqSchema = z.object({
   name: z.string().trim().min(2, "Nama lengkap wajib diisi (minimal 2 karakter).").max(120),
@@ -42,14 +43,15 @@ export async function POST(req: Request) {
       1000 + Math.random() * 9000
     )}`;
 
-    // TODO: Sambungkan ke CRM/email webhook/Supabase saat produksi (Fase 2 PRD).
-    // Sengaja tidak mencatat PII lengkap di log publik produksi.
-    if (process.env.NODE_ENV === "development") {
-      console.info("[RFQ received]", {
-        referenceId,
-        serviceType: parsed.data.serviceType,
-        country: parsed.data.country,
-      });
+    const sent = await sendRfqEmail({ ...parsed.data, referenceId });
+    if (!sent) {
+      return NextResponse.json(
+        {
+          code: "delivery_failed",
+          error: "Permintaan belum terkirim. Silakan coba lagi atau kirim via WhatsApp.",
+        },
+        { status: 502 }
+      );
     }
 
     return NextResponse.json(
