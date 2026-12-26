@@ -5,7 +5,8 @@ import { TrustMetricsStrip } from "@/components/sections/TrustMetricsStrip";
 import { BrandBento } from "@/components/sections/BrandBento";
 import { CatalogShowcase } from "@/components/sections/CatalogShowcase";
 import { RetortToggle } from "@/components/sections/RetortToggle";
-import { CertificationsMediaSection } from "@/components/sections/CertificationsMediaSection";
+import { MediaSpotlightSection } from "@/components/sections/MediaSpotlightSection";
+import { TrackRecordSection } from "@/components/sections/TrackRecordSection";
 import { B2BCtaBanner } from "@/components/sections/B2BCtaBanner";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -20,6 +21,8 @@ export default function HomePage() {
       <VideoProfileSection />
       {/* 4. Trust Metrics Strip */}
       <TrustMetricsStrip />
+      {/* 4b. Sorotan Media */}
+      <MediaSpotlightSection />
       {/* 5. Bento Grid 3 Lini Merek */}
       <BrandBento />
       {/* 6. Katalog Produk Pilihan (Showcase Only) */}
@@ -28,9 +31,9 @@ export default function HomePage() {
       <Reveal amount={0.08}>
         <RetortToggle compact />
       </Reveal>
-      {/* 8. Sertifikasi & Pengakuan Media */}
+      {/* 8. Rekam Jejak Kelembagaan */}
       <Reveal amount={0.08}>
-        <CertificationsMediaSection />
+        <TrackRecordSection />
       </Reveal>
       {/* 9. Banner CTA B2B, Makloon & Ekspor */}
       <Reveal amount={0.08}>

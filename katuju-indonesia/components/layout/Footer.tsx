@@ -137,6 +137,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/sorotan-media" className="text-white/80 transition-colors hover:text-white">
+                  {t("Sorotan Media", "Media Spotlights")}
+                </Link>
+              </li>
+              <li>
                 <Link href="/teknologi-mutu" className="text-white/80 transition-colors hover:text-white">
                   {t("Teknologi & Mutu", "Technology & Quality")}
                 </Link>
@@ -216,7 +221,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col gap-4 border-t border-[#d4af6a]/25 pt-6 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {siteConfig.entityName} ({siteConfig.siteName}).{" "}
+            © {new Date().getFullYear()} {siteConfig.entityName}.{" "}
             {t("Hak cipta dilindungi.", "All rights reserved.")}
           </p>
           <div className="flex flex-wrap items-center gap-5">

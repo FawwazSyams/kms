@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/produk",
     "/tentang",
+    "/sorotan-media",
     "/teknologi-mutu",
     "/b2b-ekspor",
     "/kontak",

@@ -7,19 +7,46 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { NavDropdown } from "@/components/layout/NavDropdown";
 import { useUiOverlay } from "@/contexts/UiOverlayContext";
 import { siteConfig } from "@/data/site-config";
 import { buildWhatsAppUrl, cn, isExternalHttpUrl } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 
-const navLinks = [
+interface NavLink {
+  href: string;
+  labelId: string;
+  labelEn: string;
+}
+
+interface NavGroup {
+  id: string;
+  labelId: string;
+  labelEn: string;
+  children: NavLink[];
+}
+
+const navItems: Array<NavLink | NavGroup> = [
   { href: "/", labelId: "Home", labelEn: "Home" },
   { href: "/produk", labelId: "Katalog", labelEn: "Catalog" },
   // { href: "/#video-profil", labelId: "Video", labelEn: "Video" },
-  { href: "/tentang", labelId: "Tentang", labelEn: "About" },
+  {
+    id: "tentang",
+    labelId: "Tentang",
+    labelEn: "About",
+    children: [
+      { href: "/tentang", labelId: "Tentang Kami", labelEn: "About Us" },
+      { href: "/sorotan-media", labelId: "Sorotan Media", labelEn: "Media Spotlights" },
+    ],
+  },
   { href: "/teknologi-mutu", labelId: "Teknologi", labelEn: "Technology" },
   { href: "/b2b-ekspor", labelId: "B2B & Ekspor", labelEn: "B2B & Export" },
-] as const;
+];
+
+// Di drawer mobile semua halaman ditampilkan langsung agar cukup satu ketukan
+const mobileLinks: NavLink[] = navItems.flatMap((item) =>
+  "children" in item ? item.children : [item]
+);
 
 export function PillNavbar() {
   const pathname = usePathname();
@@ -95,7 +122,21 @@ export function PillNavbar() {
 
           {/* Zona 2: Navigasi Desktop dengan sliding active pill */}
           <ul className="hidden items-center gap-0.5 md:flex">
-            {navLinks.map((item) => {
+            {navItems.map((item) => {
+              if ("children" in item) {
+                return (
+                  <NavDropdown
+                    key={item.id}
+                    id={`nav-${item.id}`}
+                    label={t(item.labelId, item.labelEn)}
+                    items={item.children.map((child) => ({
+                      href: child.href,
+                      label: t(child.labelId, child.labelEn),
+                      active: isActive(child.href),
+                    }))}
+                  />
+                );
+              }
               const active = isActive(item.href);
               return (
                 <li key={item.href} className="relative">
@@ -237,7 +278,7 @@ export function PillNavbar() {
               </div>
 
               <ul className="flex flex-col gap-1.5">
-                {navLinks.map((item) => {
+                {mobileLinks.map((item) => {
                   const active = isActive(item.href);
                   return (
                     <li key={item.href}>

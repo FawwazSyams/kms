@@ -1,13 +1,11 @@
 "use client";
 
-import { FileDown, Globe2, ShieldCheck, Users } from "lucide-react";
-import { mediaRecognitions } from "@/data/certifications";
+import { FileDown, ShieldCheck, Users } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { PillLink } from "@/components/ui/PillButton";
 import { PageHero } from "@/components/ui/PageHero";
-import { Reveal, RevealGroup } from "@/components/ui/Reveal";
-import { MediaSpotlightCard } from "@/components/ui/MediaSpotlightCard";
+import { Reveal } from "@/components/ui/Reveal";
 import { JourneyTimeline } from "@/components/sections/JourneyTimeline";
 
 export function AboutContent() {
@@ -109,34 +107,15 @@ export function AboutContent() {
           </div>
         </Reveal>
 
-        {/* Diplomasi Kuliner & Pengakuan */}
-        <section className="mt-14">
-          <Reveal>
-          <div className="flex items-center gap-2 text-eyebrow text-gold-600">
-            <Globe2 className="h-4 w-4" aria-hidden="true" />
-            <span>{t("Diplomasi Kuliner", "Culinary Diplomacy")}</span>
-          </div>
-          <h2 className="text-section mt-2 text-gold-900">
-            {t("Sorotan Media & Kurasi Nasional", "Media Spotlights & National Curations")}
-          </h2>
-          </Reveal>
-
-          <RevealGroup className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {mediaRecognitions.map((item) => (
-              <MediaSpotlightCard key={item.id} item={item} />
-            ))}
-          </RevealGroup>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <PillLink href="/produk" variant="spice" size="lg">
-              {t("Jelajahi Katalog Produk", "Browse Product Catalog")}
-            </PillLink>
-            <PillLink href="/teknologi-mutu" variant="outline" size="lg">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              <span>{t("Lihat Teknologi & Sertifikasi", "View Tech & Certifications")}</span>
-            </PillLink>
-          </div>
-        </section>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <PillLink href="/produk" variant="spice" size="lg">
+            {t("Jelajahi Katalog Produk", "Browse Product Catalog")}
+          </PillLink>
+          <PillLink href="/teknologi-mutu" variant="outline" size="lg">
+            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+            <span>{t("Lihat Teknologi & Sertifikasi", "View Tech & Certifications")}</span>
+          </PillLink>
+        </div>
       </div>
     </div>
     </>

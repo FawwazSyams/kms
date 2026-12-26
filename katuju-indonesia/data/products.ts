@@ -178,6 +178,7 @@ const additionalProducts: Product[] = [
   }),
   createProduct({
     slug: "nasi-gurih-siap-saji-rendang-daging",
+    imageSrc: "/images/products/studio/nasi-gurih-siap-saji-rendang-daging.webp",
     name: "Nasi Gurih Siap Saji Rendang Daging",
     nameEn: "Ready-to-Eat Savory Rice with Beef Rendang",
     category: "Nasi Siap Saji",
@@ -189,6 +190,7 @@ const additionalProducts: Product[] = [
   }),
   createProduct({
     slug: "nasi-gurih-siap-saji-ayam-balado",
+    imageSrc: "/images/products/studio/nasi-gurih-siap-saji-ayam-balado.webp",
     name: "Nasi Gurih Siap Saji Ayam Balado",
     nameEn: "Ready-to-Eat Savory Rice with Chicken Balado",
     category: "Nasi Siap Saji",
@@ -200,6 +202,7 @@ const additionalProducts: Product[] = [
   }),
   createProduct({
     slug: "nasi-gurih-siap-saji-ayam-asam-manis",
+    imageSrc: "/images/products/studio/nasi-gurih-siap-saji-ayam-asam-manis.webp",
     name: "Nasi Gurih Siap Saji Ayam Asam Manis",
     nameEn: "Ready-to-Eat Savory Rice with Sweet & Sour Chicken",
     category: "Nasi Siap Saji",
@@ -212,6 +215,7 @@ const additionalProducts: Product[] = [
   }),
   createProduct({
     slug: "nasi-gurih-siap-saji-gulai-ikan",
+    imageSrc: "/images/products/studio/nasi-gurih-siap-saji-gulai-ikan.webp",
     name: "Nasi Gurih Siap Saji Gulai Ikan",
     nameEn: "Ready-to-Eat Savory Rice with Fish Gulai",
     category: "Nasi Siap Saji",
@@ -358,6 +362,7 @@ const additionalProducts: Product[] = [
   }),
   createProduct({
     slug: "hampers-idul-fitri",
+    imageSrc: "/images/products/studio/hampers-idul-fitri.webp",
     name: "Hampers Idul Fitri",
     nameEn: "Eid al-Fitr Hampers",
     category: "Hampers",
@@ -372,6 +377,7 @@ const additionalProducts: Product[] = [
   }),
   createProduct({
     slug: "hampers-rendang-ramadhan",
+    imageSrc: "/images/products/studio/hampers-rendang-ramadhan.webp",
     name: "Hampers Rendang Ramadhan",
     nameEn: "Ramadan Rendang Hampers",
     category: "Hampers",
@@ -473,7 +479,7 @@ const baseProducts: Product[] = [
     badges: ["Best Seller"],
     featured: true,
     inStock: true,
-    imageSrc: "/images/products/rendang-daging.webp",
+    imageSrc: "/images/products/studio/rendang-daging.webp",
     shopeeUrl: "",
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Daging Slice Katuju* (Rp 85.000). Apakah stok tersedia?",
@@ -523,7 +529,7 @@ const baseProducts: Product[] = [
     badges: ["Best Seller"],
     featured: true,
     inStock: true,
-    imageSrc: "/images/products/rendang-daging-giling.webp",
+    imageSrc: "/images/products/studio/rendang-daging-giling.webp",
     shopeeUrl: "",
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Meatball Katuju* (Rp 85.000). Apakah stok tersedia?",
@@ -571,7 +577,7 @@ const baseProducts: Product[] = [
     badges: [],
     featured: true,
     inStock: true,
-    imageSrc: "/images/products/rendang-suwir.webp",
+    imageSrc: "/images/products/studio/rendang-suwir.webp",
     shopeeUrl: "",
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Daging Suwir Katuju* (Rp 80.000). Apakah stok tersedia?",
@@ -617,7 +623,7 @@ const baseProducts: Product[] = [
     badges: [],
     featured: false,
     inStock: true,
-    imageSrc: "/images/products/rendang-paru.webp",
+    imageSrc: "/images/products/studio/rendang-paru.webp",
     shopeeUrl: "",
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Paru Katuju* (Rp 80.000). Apakah stok tersedia?",
@@ -663,7 +669,7 @@ const baseProducts: Product[] = [
     badges: ["Best Seller"],
     featured: true,
     inStock: true,
-    imageSrc: "/images/products/rendang-ayam.webp",
+    imageSrc: "/images/products/studio/rendang-ayam.webp",
     shopeeUrl: "",
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Ayam Katuju* (Rp 70.000). Apakah stok tersedia?",
@@ -709,7 +715,7 @@ const baseProducts: Product[] = [
     badges: [],
     featured: false,
     inStock: true,
-    imageSrc: "/images/products/rendang-lokan.webp",
+    imageSrc: "/images/products/studio/rendang-lokan.webp",
     shopeeUrl: "",
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Lokan* (Rp 70.000). Apakah stok tersedia?",
@@ -755,7 +761,7 @@ const baseProducts: Product[] = [
     badges: [],
     featured: true,
     inStock: true,
-    imageSrc: "/images/products/rendang-tuna.webp",
+    imageSrc: "/images/products/studio/rendang-tuna.webp",
     shopeeUrl: "",
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Tuna* (Rp 70.000). Apakah stok tersedia?",
@@ -799,7 +805,7 @@ const baseProducts: Product[] = [
     badges: ["Vegan"],
     featured: true,
     inStock: true,
-    imageSrc: "/images/products/rendang-jamur.webp",
+    imageSrc: "/images/products/studio/rendang-jamur.webp",
     shopeeUrl: "",
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Jamur* (Rp 55.000). Apakah stok tersedia?",
@@ -845,7 +851,7 @@ const baseProducts: Product[] = [
     badges: ["Vegan"],
     featured: false,
     inStock: true,
-    imageSrc: "/images/products/rendang-jengkol.webp",
+    imageSrc: "/images/products/studio/rendang-jengkol.webp",
     shopeeUrl: "",
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Jengkol* (Rp 55.000). Apakah stok tersedia?",
@@ -891,7 +897,7 @@ const baseProducts: Product[] = [
     badges: ["Vegan"],
     featured: false,
     inStock: true,
-    imageSrc: "/images/products/rendang-jantung-pisang.webp",
+    imageSrc: "/images/products/studio/rendang-jantung-pisang.webp",
     shopeeUrl: "",
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Jantung Pisang* (Rp 55.000). Apakah stok tersedia?",
@@ -936,7 +942,7 @@ const baseProducts: Product[] = [
     badges: ["Bumbu"],
     featured: true,
     inStock: true,
-    imageSrc: "/images/products/pasta-rendang.webp",
+    imageSrc: "/images/products/studio/pasta-rendang.webp",
     shopeeUrl: "",
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Pasta Rendang* (Rp 45.000). Apakah stok tersedia?",
@@ -982,7 +988,7 @@ const baseProducts: Product[] = [
     badges: ["Kids"],
     featured: false,
     inStock: true,
-    imageSrc: "/images/products/rendang-suwir-khusus-anak-daging-ayam.webp",
+    imageSrc: "/images/products/studio/rendang-suwir-khusus-anak-daging-ayam.webp",
     shopeeUrl: "",
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Ayam For Kids* (Rp 40.000). Apakah stok tersedia?",
@@ -1026,7 +1032,7 @@ const baseProducts: Product[] = [
     badges: ["Kids"],
     featured: false,
     inStock: true,
-    imageSrc: "/images/products/rendang-suwir-khusus-anak-rendang-daging.webp",
+    imageSrc: "/images/products/studio/rendang-suwir-khusus-anak-rendang-daging.webp",
     shopeeUrl: "",
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Rendang Daging For Kids* (Rp 45.000). Apakah stok tersedia?",
@@ -1070,7 +1076,7 @@ const baseProducts: Product[] = [
     badges: ["Hampers"],
     featured: true,
     inStock: true,
-    imageSrc: "/images/products/hampers-rendang-lebaran.webp",
+    imageSrc: "/images/products/studio/hampers-rendang-lebaran.webp",
     shopeeUrl: "",
     whatsappMessage:
       "Halo KATUJU, saya tertarik memesan *Hampers Rendang* (Rp 210.000) untuk hadiah/acara. Boleh info isi paket dan ketersediaan?",

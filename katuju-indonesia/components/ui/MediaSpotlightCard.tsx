@@ -7,6 +7,7 @@ import { Award, ExternalLink, Landmark, Play, Tv, Volume2, VolumeX } from "lucid
 import type { MediaRecognition } from "@/data/certifications";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { revealItemVariants } from "@/components/ui/Reveal";
+import { cn } from "@/lib/utils";
 
 const mediaIcons = {
   natgeo: Tv,
@@ -84,7 +85,18 @@ function SpotlightYoutube({ youtubeId, title }: { youtubeId: string; title: stri
   );
 }
 
-export function MediaSpotlightCard({ item }: { item: MediaRecognition }) {
+interface MediaSpotlightCardProps {
+  item: MediaRecognition;
+  headingAs?: "h2" | "h3";
+  /** Kartu selebar dua kolom: media di kiri, teks di kanan (md ke atas) */
+  wide?: boolean;
+}
+
+export function MediaSpotlightCard({
+  item,
+  headingAs: Heading = "h3",
+  wide = false,
+}: MediaSpotlightCardProps) {
   const { t } = useLanguage();
   const Icon = mediaIcons[item.id];
   const title = item.titleEn ? t(item.title, item.titleEn) : item.title;
@@ -93,15 +105,23 @@ export function MediaSpotlightCard({ item }: { item: MediaRecognition }) {
   return (
     <motion.article
       variants={revealItemVariants}
-      className="group flex flex-col overflow-hidden rounded-3xl border border-black/6 bg-surface shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)] transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(42,29,6,0.35)]"
+      className={cn(
+        "group flex flex-col overflow-hidden rounded-3xl border border-black/6 bg-surface shadow-[0_2px_8px_-2px_rgba(27,25,23,0.04)] transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(42,29,6,0.35)]",
+        wide && "md:col-span-2 md:flex-row"
+      )}
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-gold-950">
+      <div
+        className={cn(
+          "relative aspect-[4/3] overflow-hidden bg-gold-950",
+          wide && "md:aspect-[16/10] md:w-3/5 md:shrink-0"
+        )}
+      >
         {media.type === "image" && (
           <Image
             src={media.src}
             alt={media.alt}
             fill
-            sizes="(max-width: 768px) 100vw, 33vw"
+            sizes={wide ? "(max-width: 768px) 100vw, 700px" : "(max-width: 768px) 100vw, 50vw"}
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
         )}
@@ -120,8 +140,15 @@ export function MediaSpotlightCard({ item }: { item: MediaRecognition }) {
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-xl font-bold text-gold-900">{title}</h3>
+      <div className={cn("flex flex-1 flex-col p-6", wide && "md:justify-center md:p-10")}>
+        <Heading
+          className={cn(
+            "font-display text-xl font-bold text-gold-900",
+            wide && "md:text-3xl"
+          )}
+        >
+          {title}
+        </Heading>
         <p className="mt-1 text-xs font-semibold text-ink-secondary">{item.source}</p>
         <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
           {t(item.descriptionId, item.descriptionEn)}
