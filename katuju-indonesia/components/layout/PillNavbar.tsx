@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { MobileNavGroup } from "@/components/layout/MobileNavGroup";
 import { NavDropdown } from "@/components/layout/NavDropdown";
 import { useUiOverlay } from "@/contexts/UiOverlayContext";
 import { siteConfig } from "@/data/site-config";
@@ -42,11 +43,6 @@ const navItems: Array<NavLink | NavGroup> = [
   { href: "/teknologi-mutu", labelId: "Teknologi", labelEn: "Technology" },
   { href: "/b2b-ekspor", labelId: "B2B & Ekspor", labelEn: "B2B & Export" },
 ];
-
-// Di drawer mobile semua halaman ditampilkan langsung agar cukup satu ketukan
-const mobileLinks: NavLink[] = navItems.flatMap((item) =>
-  "children" in item ? item.children : [item]
-);
 
 export function PillNavbar() {
   const pathname = usePathname();
@@ -237,6 +233,8 @@ export function PillNavbar() {
         {mobileOpen && (
           <div
             className="fixed inset-0 z-50 md:hidden"
+            // Lenis tidak ikut menggulir halaman di belakang drawer
+            data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-label={t("Menu navigasi KATUJU", "KATUJU navigation menu")}
@@ -255,7 +253,7 @@ export function PillNavbar() {
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute right-0 bottom-0 left-0 rounded-t-[32px] bg-canvas p-6 pb-8 shadow-2xl"
+              className="absolute right-0 bottom-0 left-0 max-h-[88dvh] overflow-y-auto overscroll-contain rounded-t-[32px] bg-canvas p-6 pb-8 shadow-2xl"
             >
               <div className="mb-5 flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -278,7 +276,22 @@ export function PillNavbar() {
               </div>
 
               <ul className="flex flex-col gap-1.5">
-                {mobileLinks.map((item) => {
+                {navItems.map((item) => {
+                  if ("children" in item) {
+                    return (
+                      <MobileNavGroup
+                        key={item.id}
+                        id={`mobile-nav-${item.id}`}
+                        label={t(item.labelId, item.labelEn)}
+                        items={item.children.map((child) => ({
+                          href: child.href,
+                          label: t(child.labelId, child.labelEn),
+                          active: isActive(child.href),
+                        }))}
+                        onNavigate={() => setMobileOpen(false)}
+                      />
+                    );
+                  }
                   const active = isActive(item.href);
                   return (
                     <li key={item.href}>
@@ -288,7 +301,7 @@ export function PillNavbar() {
                         className={cn(
                           "flex min-h-12 items-center justify-between rounded-2xl px-4 text-base font-semibold transition-colors",
                           active
-                            ? "bg-gold-500 text-white"
+                            ? "bg-gold-900 text-white"
                             : "bg-white text-gold-900 hover:bg-surface-warm"
                         )}
                       >
