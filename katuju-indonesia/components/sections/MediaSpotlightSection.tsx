@@ -1,6 +1,6 @@
 "use client";
 
-import { mediaRecognitions } from "@/data/certifications";
+import { mediaArticles } from "@/data/media-articles";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { MediaSpotlightCard } from "@/components/ui/MediaSpotlightCard";
 import { PillLink } from "@/components/ui/PillButton";
@@ -26,8 +26,8 @@ export function MediaSpotlightSection() {
           </PillLink>
         </Reveal>
         <RevealGroup className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {mediaRecognitions.map((item) => (
-            <MediaSpotlightCard key={item.id} item={item} />
+          {mediaArticles.map((article) => (
+            <MediaSpotlightCard key={article.slug} article={article} />
           ))}
         </RevealGroup>
       </div>

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { mediaArticles } from "@/data/media-articles";
 import { products } from "@/data/products";
 import { siteConfig } from "@/data/site-config";
 
@@ -32,5 +33,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...pages, ...productPages];
+  const articlePages: MetadataRoute.Sitemap = mediaArticles.map((article) => ({
+    url: `${siteConfig.siteUrl}/sorotan-media/${article.slug}`,
+    lastModified: now,
+    changeFrequency: "yearly",
+    priority: 0.6,
+  }));
+
+  return [...pages, ...productPages, ...articlePages];
 }

@@ -4,7 +4,7 @@ import { MediaContent } from "@/components/pages/MediaContent";
 export const metadata: Metadata = {
   title: "Sorotan Media",
   description:
-    "Liputan tradisi rendang Minangkabau, kunjungan Wakil Menteri ke booth KATUJU, dan kurasi Karya Kreatif Indonesia (KKI 2026).",
+    "KATUJU di Apkasi Otonomi Expo 2026 dan katalog Karya Kreatif Indonesia 2026, serta liputan tradisi rendang Minangkabau.",
 };
 
 export default function SorotanMediaPage() {

@@ -1,6 +1,6 @@
 "use client";
 
-import { mediaRecognitions } from "@/data/certifications";
+import { mediaArticles } from "@/data/media-articles";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { MediaSpotlightCard } from "@/components/ui/MediaSpotlightCard";
 import { PageHero } from "@/components/ui/PageHero";
@@ -16,16 +16,21 @@ export function MediaContent() {
         eyebrow={t("Diplomasi Kuliner", "Culinary Diplomacy")}
         title={t("Sorotan Media & Kurasi Nasional", "Media Spotlights & National Curations")}
         description={t(
-          "Liputan tentang tradisi rendang Minangkabau, kunjungan pejabat negara ke booth KATUJU, dan kurasi produk tingkat nasional.",
-          "Coverage of the Minangkabau rendang tradition, a government visit to the KATUJU booth, and national product curation."
+          "Kabar KATUJU di pameran dan kurasi nasional, serta liputan tentang tradisi rendang Minangkabau.",
+          "KATUJU at national expos and curations, plus coverage of the Minangkabau rendang tradition."
         )}
       />
       <div className="px-5 pb-16 sm:px-8">
         <div className="mx-auto max-w-6xl">
-          {/* Liputan pertama dibuat lebar sebagai fokus halaman */}
+          {/* Artikel terbaru dibuat lebar sebagai berita utama */}
           <RevealGroup className="mt-2 grid grid-cols-1 gap-5 md:grid-cols-2">
-            {mediaRecognitions.map((item, idx) => (
-              <MediaSpotlightCard key={item.id} item={item} headingAs="h2" wide={idx === 0} />
+            {mediaArticles.map((article, idx) => (
+              <MediaSpotlightCard
+                key={article.slug}
+                article={article}
+                headingAs="h2"
+                wide={idx === 0}
+              />
             ))}
           </RevealGroup>
 
