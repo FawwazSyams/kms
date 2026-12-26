@@ -46,7 +46,7 @@ export function MediaArticleContent({ article, others }: MediaArticleContentProp
 
         <ArticleMedia article={article} />
 
-        <div className="mt-8 max-w-[42rem] space-y-5 text-base leading-[1.75] text-ink-primary">
+        <div className="mt-8 max-w-[42rem] space-y-5 text-justify leading-[1.75] text-ink-primary">
           <p className="text-lg leading-[1.7] font-medium">{lead}</p>
           {paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>

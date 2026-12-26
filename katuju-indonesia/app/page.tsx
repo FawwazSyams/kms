@@ -8,6 +8,7 @@ import { RetortToggle } from "@/components/sections/RetortToggle";
 import { MediaSpotlightSection } from "@/components/sections/MediaSpotlightSection";
 import { TrackRecordSection } from "@/components/sections/TrackRecordSection";
 import { B2BCtaBanner } from "@/components/sections/B2BCtaBanner";
+import { getMediaArticles } from "@/lib/media-articles";
 import { Reveal } from "@/components/ui/Reveal";
 
 export default function HomePage() {
@@ -21,8 +22,8 @@ export default function HomePage() {
       <VideoProfileSection />
       {/* 4. Trust Metrics Strip */}
       <TrustMetricsStrip />
-      {/* 4b. Sorotan Media */}
-      <MediaSpotlightSection />
+      {/* 4b. Sorotan Media (3 artikel terbaru) */}
+      <MediaSpotlightSection articles={getMediaArticles().slice(0, 3)} />
       {/* 5. Bento Grid 3 Lini Merek */}
       <BrandBento />
       {/* 6. Katalog Produk Pilihan (Showcase Only) */}

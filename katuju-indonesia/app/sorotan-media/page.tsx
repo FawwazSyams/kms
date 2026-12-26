@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MediaContent } from "@/components/pages/MediaContent";
+import { getMediaArticles } from "@/lib/media-articles";
 
 export const metadata: Metadata = {
   title: "Sorotan Media",
@@ -8,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function SorotanMediaPage() {
-  return <MediaContent />;
+  return <MediaContent articles={getMediaArticles()} />;
 }

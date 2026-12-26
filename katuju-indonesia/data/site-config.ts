@@ -10,9 +10,9 @@ export const siteConfig = {
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Jl.+Lolong+Karan+No.+24+Sungai+Sapih+Kuranji+Padang+Sumatera+Barat+25159",
   // Konfirmasi nomor WhatsApp resmi sebelum launch (format internasional tanpa +)
-  whatsappNumber: process.env.NEXT_PUBLIC_WA_NUMBER || "6281200000000",
-  whatsappNumberDisplay: process.env.NEXT_PUBLIC_WA_DISPLAY || "+62 812-0000-0000 (Konfirmasi)",
-  email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "halo@katuju.co.id",
+  whatsappNumber: process.env.NEXT_PUBLIC_WA_NUMBER || "6282392020915",
+  whatsappNumberDisplay: process.env.NEXT_PUBLIC_WA_DISPLAY || "+62 823-9202-0915",
+  email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "katuju@gmail.com",
   instagramHandle: "@katuju_id",
   instagramUrl: "https://instagram.com/katuju_id",
   // Kanal marketplace toko utama (ganti saat link final diterima dari KATUJU)

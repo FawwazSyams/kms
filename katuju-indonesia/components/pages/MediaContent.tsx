@@ -1,13 +1,13 @@
 "use client";
 
-import { mediaArticles } from "@/data/media-articles";
+import type { MediaArticle } from "@/data/media-articles";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { MediaSpotlightCard } from "@/components/ui/MediaSpotlightCard";
 import { PageHero } from "@/components/ui/PageHero";
 import { PillLink } from "@/components/ui/PillButton";
 import { RevealGroup } from "@/components/ui/Reveal";
 
-export function MediaContent() {
+export function MediaContent({ articles }: { articles: MediaArticle[] }) {
   const { t } = useLanguage();
 
   return (
@@ -24,7 +24,7 @@ export function MediaContent() {
         <div className="mx-auto max-w-6xl">
           {/* Artikel terbaru dibuat lebar sebagai berita utama */}
           <RevealGroup className="mt-2 grid grid-cols-1 gap-5 md:grid-cols-2">
-            {mediaArticles.map((article, idx) => (
+            {articles.map((article, idx) => (
               <MediaSpotlightCard
                 key={article.slug}
                 article={article}

@@ -1,0 +1,42 @@
+{
+  "draft": false,
+  "tagId": "Tradisi Rendang",
+  "tagEn": "Rendang Tradition",
+  "titleId": "Gordon Ramsay Belajar Memasak Rendang di Sumatera Barat",
+  "titleEn": "Gordon Ramsay Learns to Cook Rendang in West Sumatra",
+  "source": "National Geographic",
+  "date": "2020-06-28",
+  "excerptId": "Serial Gordon Ramsay: Uncharted membawa rendang Minangkabau ke penonton televisi dunia.",
+  "excerptEn": "The series Gordon Ramsay: Uncharted brought Minangkabau rendang to a worldwide television audience.",
+  "bodyId": [
+    "Dalam serial Gordon Ramsay: Uncharted musim kedua, Gordon Ramsay datang ke Sumatera Barat untuk mempelajari masakan Minangkabau. Chef William Wongso menantangnya menguasai rendang daging.",
+    "Ramsay belajar menghaluskan bumbu rendang dengan cobek dan ulekan. Di akhir perjalanan, ia memasak rendang daging dan rendang ikan untuk gubernur Sumatera Barat.",
+    "Episode ini mengangkat tradisi rendang Minangkabau secara umum, bukan ulasan produk KATUJU. Tradisi yang sama menjadi dasar resep kami di Padang."
+  ],
+  "bodyEn": [
+    "In season two of Gordon Ramsay: Uncharted, Gordon Ramsay travels to West Sumatra to study Minangkabau cooking. Chef William Wongso challenges him to master beef rendang.",
+    "Ramsay learns to grind rendang paste with a cobek and ulekan, the local mortar and pestle. At the end of the trip, he cooks beef rendang and fish rendang for the governor of West Sumatra.",
+    "The episode covers the Minangkabau rendang tradition in general and is not a review of KATUJU products. That same tradition is the basis of our recipes in Padang."
+  ],
+  "sources": [
+    {
+      "label": "National Geographic",
+      "href": "https://www.nationalgeographic.com/shows/gordon-ramsay-uncharted/gordon-ramsay-s2-indonesia-cooking/"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/watch?v=7Pe0AwDgNws"
+    }
+  ],
+  "cover": {
+    "src": "https://i.ytimg.com/vi/7Pe0AwDgNws/sddefault.jpg",
+    "altId": "Cuplikan video Gordon Ramsay memasak rendang",
+    "altEn": "Preview of the video of Gordon Ramsay cooking rendang"
+  },
+  "media": {
+    "type": "youtube",
+    "youtubeId": "7Pe0AwDgNws",
+    "captionId": "Video: kanal YouTube Viva Indonesia, dari serial National Geographic",
+    "captionEn": "Video: Viva Indonesia YouTube channel, from the National Geographic series"
+  }
+}

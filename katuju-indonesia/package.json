@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sorotan:baru": "node scripts/sorotan-baru.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

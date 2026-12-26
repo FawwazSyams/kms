@@ -1,0 +1,36 @@
+{
+  "draft": false,
+  "tagId": "Kurasi Nasional",
+  "tagEn": "National Curation",
+  "titleId": "KATUJU Masuk Katalog Karya Kreatif Indonesia 2026",
+  "titleEn": "KATUJU Joins the Karya Kreatif Indonesia 2026 Catalog",
+  "source": "Karya Kreatif Indonesia",
+  "excerptId": "Terpilih sebagai bagian dari katalog kurasi UMKM unggulan Indonesia untuk produk pangan olahan.",
+  "excerptEn": "Selected for the curated catalog of leading Indonesian small businesses in processed food.",
+  "bodyId": [
+    "KATUJU terpilih masuk katalog kurasi Karya Kreatif Indonesia (KKI) 2026 untuk kategori pangan olahan. Katalog ini memuat UMKM unggulan dari berbagai daerah di Indonesia.",
+    "Video profil di halaman ini memperlihatkan proses di balik produknya: rempah yang ditakar, daging yang dimasak bersama bumbu di kuali, sampai pengemasan."
+  ],
+  "bodyEn": [
+    "KATUJU was selected for the Karya Kreatif Indonesia (KKI) 2026 curated catalog in processed food. The catalog features leading small businesses from regions across Indonesia.",
+    "The profile video on this page shows the work behind the products: measured spices, meat cooked with the paste in a large wok, and packing."
+  ],
+  "sources": [
+    {
+      "label": "karyakreatifindonesia.co.id",
+      "href": "https://karyakreatifindonesia.co.id"
+    }
+  ],
+  "cover": {
+    "src": "/images/media/profil-katuju-rempah.webp",
+    "altId": "Wadah berisi aneka rempah di dapur KATUJU",
+    "altEn": "Containers of assorted spices in the KATUJU kitchen"
+  },
+  "sortDate": "2026-01-01",
+  "media": {
+    "type": "video",
+    "src": "/images/video/video.mp4",
+    "captionId": "Video profil KATUJU",
+    "captionEn": "KATUJU profile video"
+  }
+}

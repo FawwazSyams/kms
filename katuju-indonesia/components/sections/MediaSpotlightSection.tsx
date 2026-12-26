@@ -1,12 +1,12 @@
 "use client";
 
-import { mediaArticles } from "@/data/media-articles";
+import type { MediaArticle } from "@/data/media-articles";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { MediaSpotlightCard } from "@/components/ui/MediaSpotlightCard";
 import { PillLink } from "@/components/ui/PillButton";
 import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 
-export function MediaSpotlightSection() {
+export function MediaSpotlightSection({ articles }: { articles: MediaArticle[] }) {
   const { t } = useLanguage();
 
   return (
@@ -26,7 +26,7 @@ export function MediaSpotlightSection() {
           </PillLink>
         </Reveal>
         <RevealGroup className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {mediaArticles.map((article) => (
+          {articles.map((article) => (
             <MediaSpotlightCard key={article.slug} article={article} />
           ))}
         </RevealGroup>
