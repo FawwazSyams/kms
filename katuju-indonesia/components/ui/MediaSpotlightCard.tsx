@@ -16,7 +16,7 @@ interface MediaSpotlightCardProps {
   wide?: boolean;
   /** Lebar gambar di layar bila kartu tidak mengikuti grid 2 kolom */
   sizes?: string;
-  /** Judul lebih kecil untuk kartu sempit di slider */
+  /** Untuk kartu sempit di slider: judul lebih kecil, deskripsi dipotong 2 baris secara visual */
   compact?: boolean;
 }
 
@@ -79,7 +79,12 @@ export function MediaSpotlightCard({
             {t(article.titleId, article.titleEn)}
           </Link>
         </Heading>
-        <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+        <p
+          className={cn(
+            "mt-2.5 text-sm leading-relaxed text-ink-secondary",
+            compact && "line-clamp-2"
+          )}
+        >
           {t(article.excerptId, article.excerptEn)}
         </p>
         <p className={cn("pt-4 text-xs font-medium text-ink-secondary", !wide && "mt-auto")}>
