@@ -112,13 +112,10 @@ export function ProductDetailClient({
             <p className="mt-1 text-xs text-ink-secondary">
               {product.price === null
                 ? t(
-                    "Harga & ketersediaan dikonfirmasi langsung oleh admin via WhatsApp atau marketplace.",
-                    "Pricing & availability are confirmed directly by our admin via WhatsApp or marketplace."
-                  )
-                : t(
-                    "Harga referensi katalog KKI 2026 (harga akhir mengikuti kanal marketplace).",
-                    "Reference price from KKI 2026 catalog (final pricing follows marketplace channel)."
-                  )}
+                  "Harga & ketersediaan dikonfirmasi langsung oleh admin via WhatsApp atau marketplace.",
+                  "Pricing & availability are confirmed directly by our admin via WhatsApp or marketplace."
+                )
+                : null}
             </p>
 
             <p className="mt-5 text-[0.9375rem] leading-[1.7] text-ink-primary">
