@@ -2,6 +2,8 @@ export interface MediaPhoto {
   src: string;
   altId: string;
   altEn: string;
+  /** "contain": foto tampil utuh di galeri, untuk foto yang sangat lebar */
+  fit?: "contain";
 }
 
 export type MediaArticleAsset =

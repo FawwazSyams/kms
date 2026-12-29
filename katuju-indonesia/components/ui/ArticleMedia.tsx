@@ -36,49 +36,57 @@ function PhotoGallery({ photos }: { photos: MediaPhoto[] }) {
               fill
               priority={index === 0}
               sizes="(max-width: 900px) 100vw, 832px"
-              className="object-cover"
+              className={photo.fit === "contain" ? "object-contain" : "object-cover"}
             />
           </motion.div>
         </AnimatePresence>
-        <button
-          type="button"
-          onClick={() => step(-1)}
-          aria-label={t("Foto sebelumnya", "Previous photo")}
-          className={cn(arrowClass, "left-3")}
-        >
-          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          onClick={() => step(1)}
-          aria-label={t("Foto berikutnya", "Next photo")}
-          className={cn(arrowClass, "right-3")}
-        >
-          <ChevronRight className="h-5 w-5" aria-hidden="true" />
-        </button>
-      </div>
-
-      <ul className="mt-3 grid grid-cols-6 gap-2">
-        {photos.map((item, i) => (
-          <li key={item.src}>
+        {photos.length > 1 && (
+          <>
             <button
               type="button"
-              onClick={() => setIndex(i)}
-              aria-label={t(`Tampilkan foto ${i + 1}`, `Show photo ${i + 1}`)}
-              aria-current={i === index}
-              className={cn(
-                "relative block aspect-square w-full cursor-pointer overflow-hidden rounded-xl border-2 transition-opacity sm:aspect-[3/2]",
-                i === index ? "border-spice-700" : "border-transparent opacity-65 hover:opacity-100"
-              )}
+              onClick={() => step(-1)}
+              aria-label={t("Foto sebelumnya", "Previous photo")}
+              className={cn(arrowClass, "left-3")}
             >
-              <Image src={item.src} alt="" fill sizes="140px" className="object-cover" />
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
-          </li>
-        ))}
-      </ul>
-      <p aria-live="polite" className="sr-only">
-        {t(`Foto ${index + 1} dari ${photos.length}`, `Photo ${index + 1} of ${photos.length}`)}
-      </p>
+            <button
+              type="button"
+              onClick={() => step(1)}
+              aria-label={t("Foto berikutnya", "Next photo")}
+              className={cn(arrowClass, "right-3")}
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </>
+        )}
+      </div>
+
+      {photos.length > 1 && (
+        <>
+          <ul className="mt-3 grid grid-cols-6 gap-2">
+            {photos.map((item, i) => (
+              <li key={item.src}>
+                <button
+                  type="button"
+                  onClick={() => setIndex(i)}
+                  aria-label={t(`Tampilkan foto ${i + 1}`, `Show photo ${i + 1}`)}
+                  aria-current={i === index}
+                  className={cn(
+                    "relative block aspect-square w-full cursor-pointer overflow-hidden rounded-xl border-2 transition-opacity sm:aspect-[3/2]",
+                    i === index ? "border-spice-700" : "border-transparent opacity-65 hover:opacity-100"
+                  )}
+                >
+                  <Image src={item.src} alt="" fill sizes="140px" className="object-cover" />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p aria-live="polite" className="sr-only">
+            {t(`Foto ${index + 1} dari ${photos.length}`, `Photo ${index + 1} of ${photos.length}`)}
+          </p>
+        </>
+      )}
     </div>
   );
 }

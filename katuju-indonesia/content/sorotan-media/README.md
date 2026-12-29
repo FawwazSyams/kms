@@ -33,7 +33,7 @@ Artikel draft hanya terlihat saat `npm run dev`, tidak di website yang tayang.
 | `bodyId` | Isi artikel, satu teks per paragraf |
 | `media` | Galeri foto, YouTube, atau file video |
 | `cover` | Opsional untuk foto dan YouTube, wajib untuk file video |
-| `sources` | Daftar link sumber |
+| `sources` | Daftar link sumber. Hapus baris ini bila sumbernya dokumentasi KATUJU sendiri |
 
 Kolom berakhiran `En` adalah versi Inggris. Bila kosong, teks Indonesia yang dipakai.
 
@@ -49,6 +49,8 @@ Foto (foto pertama menjadi gambar kartu):
 }
 ```
 
+Bila foto sangat lebar dan orang di tepinya terpotong, tambahkan `"fit": "contain"` pada foto itu.
+
 YouTube (untuk `https://youtu.be/7Pe0AwDgNws`, ID-nya `7Pe0AwDgNws`):
 
 ```json
@@ -63,6 +65,6 @@ File video. Unggah ke YouTube bila ukurannya lebih dari 20 MB:
 
 ## Yang perlu diingat
 
-- Home menampilkan 3 artikel terbaru. Halaman Sorotan Media menampilkan semuanya.
+- Home menampilkan 8 artikel terbaru dalam deretan yang bisa digeser. Halaman Sorotan Media menampilkan semuanya.
 - Minta izin pemilik foto dan cantumkan namanya di `creditId`.
 - Bila ada isian yang salah, build berhenti dan menyebut nama file serta kolomnya. Website yang sedang tayang tidak berubah.

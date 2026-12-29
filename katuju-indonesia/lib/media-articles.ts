@@ -15,12 +15,14 @@ const localFile = z
   });
 
 // Teks Inggris boleh kosong; teks Indonesia dipakai sebagai gantinya
-const withEnglish = (p: { src: string; altId: string; altEn?: string }): MediaPhoto => ({
+const withEnglish = (p: Omit<MediaPhoto, "altEn"> & { altEn?: string }): MediaPhoto => ({
   ...p,
   altEn: p.altEn || p.altId,
 });
 const photoText = { altId: text, altEn: z.string().optional() };
-const photo = z.object({ src: localFile, ...photoText }).transform(withEnglish);
+const photo = z
+  .object({ src: localFile, ...photoText, fit: z.literal("contain").optional() })
+  .transform(withEnglish);
 // Sampul juga boleh memakai thumbnail YouTube
 const coverSrc = z.union([z.string().startsWith("https://i.ytimg.com/"), localFile]);
 const coverPhoto = z.object({ src: coverSrc, ...photoText }).transform(withEnglish);
@@ -61,7 +63,7 @@ const articleSchema = z.strictObject({
   bodyEn: z.array(text).optional(),
   cover: coverPhoto.optional(),
   media,
-  sources: z.array(z.object({ label: text, href: z.url("harus link lengkap https://") })).min(1),
+  sources: z.array(z.object({ label: text, href: z.url("harus link lengkap https://") })).default([]),
 });
 
 function readArticle(file: string) {

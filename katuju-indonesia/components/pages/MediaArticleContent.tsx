@@ -30,7 +30,7 @@ export function MediaArticleContent({ article, others }: MediaArticleContentProp
 
         <header className="mt-4 mb-7">
           <p className="text-sm font-semibold text-spice-700">{t(article.tagId, article.tagEn)}</p>
-          <h1 className="text-section mt-2 text-balance text-gold-900">
+          <h1 className="text-section mt-2 text-gold-900">
             {t(article.titleId, article.titleEn)}
           </h1>
           <p className="mt-4 text-sm text-ink-secondary">
@@ -46,29 +46,31 @@ export function MediaArticleContent({ article, others }: MediaArticleContentProp
 
         <ArticleMedia article={article} />
 
-        <div className="mt-8 max-w-[42rem] space-y-5 text-justify leading-[1.75] text-ink-primary">
+        <div className="mt-8 space-y-5 text-justify leading-[1.75] text-ink-primary">
           <p className="text-lg leading-[1.7] font-medium">{lead}</p>
           {paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
 
-        <p className="mt-6 flex flex-wrap items-center gap-x-4 text-sm text-ink-secondary">
-          <span>{t("Sumber:", "Sources:")}</span>
-          {article.sources.map((source) => (
-            <a
-              key={source.href}
-              href={source.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-spice-700 underline-offset-4 hover:underline"
-            >
-              {source.label}
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="sr-only">{t("(tab baru)", "(new tab)")}</span>
-            </a>
-          ))}
-        </p>
+        {article.sources.length > 0 && (
+          <p className="mt-6 flex flex-wrap items-center gap-x-4 text-sm text-ink-secondary">
+            <span>{t("Sumber:", "Sources:")}</span>
+            {article.sources.map((source) => (
+              <a
+                key={source.href}
+                href={source.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-spice-700 underline-offset-4 hover:underline"
+              >
+                {source.label}
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="sr-only">{t("(tab baru)", "(new tab)")}</span>
+              </a>
+            ))}
+          </p>
+        )}
       </article>
 
       <section

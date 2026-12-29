@@ -22,8 +22,8 @@ export default function HomePage() {
       <VideoProfileSection />
       {/* 4. Trust Metrics Strip */}
       <TrustMetricsStrip />
-      {/* 4b. Sorotan Media (3 artikel terbaru) */}
-      <MediaSpotlightSection articles={getMediaArticles().slice(0, 3)} />
+      {/* 4b. Sorotan Media (slider, 8 artikel terbaru) */}
+      <MediaSpotlightSection articles={getMediaArticles().slice(0, 8)} />
       {/* 5. Bento Grid 3 Lini Merek */}
       <BrandBento />
       {/* 6. Katalog Produk Pilihan (Showcase Only) */}

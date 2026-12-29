@@ -33,15 +33,6 @@ export function MediaContent({ articles }: { articles: MediaArticle[] }) {
               />
             ))}
           </RevealGroup>
-
-          <div className="mt-10 flex flex-wrap gap-3">
-            <PillLink href="/tentang" variant="spice" size="lg">
-              {t("Baca Cerita KATUJU", "Read the KATUJU Story")}
-            </PillLink>
-            <PillLink href="/kontak" variant="outline" size="lg">
-              {t("Hubungi Kami", "Contact Us")}
-            </PillLink>
-          </div>
         </div>
       </div>
     </>

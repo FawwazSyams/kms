@@ -36,7 +36,7 @@ export function TrackRecordSection() {
             <h3 className="mt-4 text-lg font-bold text-ink-primary">
               {t(`kemasan untuk ${kemensos.title}`, `packs for ${kemensos.title}`)}
             </h3>
-            <p className="mt-2 max-w-md text-base leading-relaxed text-ink-secondary">
+            <p className="mt-2 max-w-md text-base text-justify leading-relaxed text-ink-secondary">
               {t(kemensos.descriptionId, kemensos.descriptionEn)}
             </p>
           </div>
@@ -55,20 +55,13 @@ export function TrackRecordSection() {
                     {t(item.metricId, item.metricEn)}
                   </p>
                 </div>
-                <p className="text-sm leading-relaxed text-ink-secondary">
+                <p className="text-sm text-justify leading-relaxed text-ink-secondary">
                   {t(item.descriptionId, item.descriptionEn)}
                 </p>
               </li>
             ))}
           </ul>
         </div>
-
-        <p className="mt-6 text-xs text-ink-secondary">
-          {t(
-            "Catatan keterbukaan: hanya data publik terverifikasi yang ditampilkan pada website ini.",
-            "Disclosure note: only verified public information is displayed on this website."
-          )}
-        </p>
       </div>
     </section>
   );

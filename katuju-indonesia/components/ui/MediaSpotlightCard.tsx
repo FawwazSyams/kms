@@ -14,12 +14,18 @@ interface MediaSpotlightCardProps {
   headingAs?: "h2" | "h3";
   /** Berita utama: media di kiri, teks di kanan (md ke atas) */
   wide?: boolean;
+  /** Lebar gambar di layar bila kartu tidak mengikuti grid 2 kolom */
+  sizes?: string;
+  /** Judul lebih kecil untuk kartu sempit di slider */
+  compact?: boolean;
 }
 
 export function MediaSpotlightCard({
   article,
   headingAs: Heading = "h3",
   wide = false,
+  sizes = wide ? "(max-width: 768px) 100vw, 700px" : "(max-width: 768px) 100vw, 50vw",
+  compact = false,
 }: MediaSpotlightCardProps) {
   const { locale, t } = useLanguage();
   const { cover, media } = article;
@@ -28,7 +34,7 @@ export function MediaSpotlightCard({
     <motion.article
       variants={revealItemVariants}
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-3xl border border-black/6 bg-surface transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(42,29,6,0.35)]",
+        "group relative flex w-full flex-col overflow-hidden rounded-3xl border border-black/6 bg-surface transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(42,29,6,0.35)]",
         wide && "md:col-span-2 md:flex-row"
       )}
     >
@@ -43,7 +49,7 @@ export function MediaSpotlightCard({
           alt={t(cover.altId, cover.altEn)}
           fill
           unoptimized={cover.src.startsWith("https://")}
-          sizes={wide ? "(max-width: 768px) 100vw, 700px" : "(max-width: 768px) 100vw, 50vw"}
+          sizes={sizes}
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
         {media.type !== "gallery" && (
@@ -61,13 +67,14 @@ export function MediaSpotlightCard({
         <Heading
           className={cn(
             "mt-2 font-display text-xl leading-snug font-bold text-gold-900",
-            wide && "md:text-3xl md:leading-tight"
+            wide && "md:text-3xl md:leading-tight",
+            compact && "text-lg leading-snug"
           )}
         >
           {/* after:inset-0 membuat seluruh kartu bisa diklik lewat satu tautan */}
           <Link
             href={`/sorotan-media/${article.slug}`}
-            className="decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-3xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-spice-700"
+            className="decoration-2 underline-offset-4 group-hover:text-gold-400 after:absolute after:inset-0 after:rounded-3xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-spice-700"
           >
             {t(article.titleId, article.titleEn)}
           </Link>
