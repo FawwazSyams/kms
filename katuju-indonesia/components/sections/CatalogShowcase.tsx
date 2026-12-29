@@ -1,33 +1,74 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import {
   filterCategories,
   products,
-  type Product,
   type ProductFilterCategory,
 } from "@/data/products";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { ProductCard } from "@/components/ui/ProductCard";
-import { ProductQuickModal } from "@/components/ui/ProductQuickModal";
+import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
+
+interface CategoryTile {
+  id: ProductFilterCategory;
+  imageSrc: string;
+  /** Posisi petak di mosaik desktop (4 kolom x 2 baris) */
+  gridClass: string;
+  imageClass?: string;
+  sizes: string;
+}
+
+const smallSizes = "(max-width: 767px) 100vw, (max-width: 1152px) 25vw, 280px";
+const wideSizes = "(max-width: 767px) 100vw, (max-width: 1152px) 50vw, 571px";
+
+const categoryTiles: CategoryTile[] = [
+  {
+    id: "Daging",
+    imageSrc: "/images/products/studio/rendang-daging.webp",
+    gridClass: "md:col-span-2 md:row-span-2",
+    sizes: wideSizes,
+  },
+  {
+    id: "Ayam & Ikan",
+    imageSrc: "/images/products/studio/rendang-ayam.webp",
+    gridClass: "",
+    sizes: smallSizes,
+  },
+  {
+    id: "Vegan",
+    imageSrc: "/images/products/studio/rendang-jengkol.webp",
+    gridClass: "",
+    sizes: smallSizes,
+  },
+  {
+    id: "Hampers",
+    imageSrc: "/images/products/studio/hampers-rendang-lebaran.webp",
+    gridClass: "md:col-span-2",
+    imageClass: "object-[center_60%]",
+    sizes: wideSizes,
+  },
+];
+
+const otherCategories = filterCategories.filter(
+  (cat) => cat.id !== "Semua" && !categoryTiles.some((tile) => tile.id === cat.id)
+);
+
+const categoryHref = (id: ProductFilterCategory) =>
+  `/produk?kategori=${encodeURIComponent(id)}`;
+
+const countProducts = (id: ProductFilterCategory) =>
+  products.filter((p) => p.category === id).length;
 
 export function CatalogShowcase() {
   const { t } = useLanguage();
-  const [activeCategory, setActiveCategory] =
-    useState<ProductFilterCategory>("Semua");
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
-  const visibleProducts = useMemo(() => {
-    const filtered =
-      activeCategory === "Semua"
-        ? products.filter((p) => p.featured)
-        : products.filter((p) => p.category === activeCategory);
-    return filtered.slice(0, 8);
-  }, [activeCategory]);
+  const categoryLabel = (id: ProductFilterCategory) => {
+    const cat = filterCategories.find((item) => item.id === id);
+    return cat ? t(cat.labelId, cat.labelEn) : id;
+  };
 
   return (
     <section
@@ -38,7 +79,7 @@ export function CatalogShowcase() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-eyebrow text-gold-600">
-              {t("Katalog Pilihan", "Featured Catalog")}
+              {t("Kategori Pilihan", "Featured Categories")}
             </p>
             <h2 className="text-section mt-2 text-gold-900">
               {t("Pilih Varian Favorit Anda", "Choose Your Favorite Rendang")}
@@ -47,7 +88,7 @@ export function CatalogShowcase() {
 
           <Link
             href="/produk"
-            className="inline-flex min-h-10 items-center gap-1.5 self-start rounded-full border border-gold-900/15 bg-surface px-4 text-sm font-semibold text-gold-900 transition-colors hover:bg-surface-warm sm:self-auto"
+            className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-full border border-gold-900/15 bg-surface px-4 text-sm font-semibold text-gold-900 transition-colors hover:bg-surface-warm sm:self-auto"
           >
             <span>
               {t(`Lihat Semua (${products.length} SKU)`, `View All (${products.length} SKUs)`)}
@@ -56,70 +97,55 @@ export function CatalogShowcase() {
           </Link>
         </div>
 
-        {/* Filter Pill Chips */}
-        <div
-          className="scroll-row scroll-row-fade -mx-5 mt-6 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
-          role="tablist"
-          aria-label={t("Filter kategori produk", "Filter product categories")}
-        >
-          {filterCategories.map((cat) => {
-            const active = activeCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={(e) => {
-                  setActiveCategory(cat.id);
-                  e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-                }}
-                className={cn(
-                  "relative min-h-10 shrink-0 snap-start scroll-ml-5 whitespace-nowrap rounded-full px-4 text-[0.8125rem] font-semibold transition-colors sm:scroll-ml-0",
-                  active
-                    ? "text-white"
-                    : "border border-black/8 bg-surface-warm text-gold-900 hover:bg-surface-sand"
-                )}
+        {/* Mosaik kategori: 1 petak besar, 2 kecil, 1 lebar */}
+        <RevealGroup className="mt-7 grid gap-2.5 md:aspect-[2/1] md:grid-cols-4 md:grid-rows-2">
+          {categoryTiles.map((tile) => (
+            <RevealItem
+              key={tile.id}
+              className={cn("h-48 min-h-0 md:h-auto", tile.gridClass)}
+            >
+              <Link
+                href={categoryHref(tile.id)}
+                className="category-tile group relative block h-full overflow-hidden rounded-[20px] bg-gold-950"
               >
-                {active && (
-                  <motion.span
-                    layoutId="homeCatalogFilterPill"
-                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 -z-0 rounded-full bg-gold-900"
-                  />
-                )}
-                <span className="relative z-10">
-                  {t(cat.labelId, cat.labelEn)}
+                <Image
+                  src={tile.imageSrc}
+                  alt=""
+                  fill
+                  sizes={tile.sizes}
+                  className={cn("category-tile-image object-cover", tile.imageClass)}
+                />
+                <span className="absolute inset-x-0 bottom-0 bg-linear-to-b from-transparent via-black/65 via-55% to-black/90 px-5 pt-20 pb-5 text-white">
+                  <span className="category-tile-title block font-display text-2xl leading-tight font-semibold">
+                    {categoryLabel(tile.id)}
+                  </span>
+                  <span className="category-tile-count mt-1 block text-sm font-medium tabular-nums">
+                    {t(`${countProducts(tile.id)} produk`, `${countProducts(tile.id)} products`)}
+                  </span>
                 </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Grid 4 Kolom Desktop / 2 Kolom Mobile */}
-        <div className="mt-7 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
-          {visibleProducts.map((product) => (
-            <ProductCard
-              key={product.slug}
-              product={product}
-              onQuickView={setSelectedProduct}
-              pageContext="home_showcase"
-            />
+              </Link>
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
 
-        <p className="mt-5 text-xs text-ink-secondary">
-          {t(
-            "*Harga referensi KKI 2026. Pembelian ritel diarahkan langsung ke Shopee atau WhatsApp admin.",
-            "*Reference prices from KKI 2026. Retail orders redirect directly to Shopee or WhatsApp."
-          )}
-        </p>
+        <nav
+          className="mt-5 flex flex-wrap items-center gap-2"
+          aria-label={t("Kategori produk lainnya", "Other product categories")}
+        >
+          <span className="mr-1 text-sm text-ink-secondary">
+            {t("Kategori lainnya:", "Other categories:")}
+          </span>
+          {otherCategories.map((cat) => (
+            <Link
+              key={cat.id}
+              href={categoryHref(cat.id)}
+              className="inline-flex min-h-11 items-center rounded-full border border-black/8 bg-surface-warm px-4 text-[0.8125rem] font-semibold text-gold-900 transition-colors hover:bg-surface-sand"
+            >
+              {t(cat.labelId, cat.labelEn)}
+            </Link>
+          ))}
+        </nav>
       </div>
-
-      <ProductQuickModal
-        product={selectedProduct}
-        onClose={() => setSelectedProduct(null)}
-      />
     </section>
   );
 }

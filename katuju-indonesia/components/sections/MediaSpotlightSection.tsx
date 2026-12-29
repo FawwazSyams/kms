@@ -22,7 +22,7 @@ export function MediaSpotlightSection({ articles }: { articles: MediaArticle[] }
             </h2>
           </div>
           <PillLink href="/sorotan-media" variant="outline">
-            {t("Buka halaman Sorotan Media", "Open the Media Spotlights page")}
+            {t("Buka Katujuspot", "Open the Katujuspot")}
           </PillLink>
         </Reveal>
         <RevealGroup className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">

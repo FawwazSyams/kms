@@ -47,7 +47,7 @@ export const trustMetrics = [
     detailEn: "West Sumatra",
   },
   {
-    value: "600rb+",
+    value: "1jt+",
     labelId: "Porsi Terproduksi",
     labelEn: "Portions Produced",
     detailId: "Ritel, B2B & B2G",

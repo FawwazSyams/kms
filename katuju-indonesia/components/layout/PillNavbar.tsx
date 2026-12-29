@@ -36,8 +36,9 @@ const navItems: Array<NavLink | NavGroup> = [
     labelId: "Tentang",
     labelEn: "About",
     children: [
-      { href: "/tentang", labelId: "Tentang Kami", labelEn: "About Us" },
-      { href: "/sorotan-media", labelId: "Sorotan Media", labelEn: "Media Spotlights" },
+      { href: "/tentang", labelId: "Sejarah", labelEn: "About Us" },
+      { href: "/sorotan-media", labelId: "Katujuspot", labelEn: "Katujuspot" },
+      { href: "/kontak", labelId: "Kontak", labelEn: "Contact" },
     ],
   },
   { href: "/teknologi-mutu", labelId: "Teknologi", labelEn: "Technology" },

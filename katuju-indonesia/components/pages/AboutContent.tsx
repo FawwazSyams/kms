@@ -14,7 +14,7 @@ export function AboutContent() {
   return (
     <>
       <PageHero
-        eyebrow={t("Tentang Kami · Sejak 2017", "About Us · Since 2017")}
+        eyebrow={t("Sejarah", "History")}
         title={t(
           "Dari Padang Membawa Rempah Indonesia ke Dunia.",
           "From Padang, Bringing Indonesian Spices to the World."
@@ -52,72 +52,72 @@ export function AboutContent() {
           )
         }
       />
-    <div className="px-5 pb-16 sm:px-8">
-      <div className="mx-auto max-w-6xl">
-        {/* Visi */}
-        <Reveal className="on-dark minang-pattern-dark mt-2 rounded-[32px] bg-gold-900 p-7 text-white sm:p-10">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div>
-              <p className="text-eyebrow text-gold-400">
-                {t("Visi Merek", "Brand Vision")}
-              </p>
-              <p className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
-                &ldquo;{siteConfig.tagline}&rdquo;
-              </p>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed text-white/80">
-              {t(
-                "Menjadikan kuliner autentik Minangkabau mudah dinikmati kapan saja di rumah, perjalanan ibadah, bantuan kemanusiaan, hingga meja makan internasional.",
-                "Making authentic Minangkabau cuisine effortless to enjoy at home, on pilgrim journeys, in humanitarian relief, and across global dining tables."
-              )}
-            </p>
-          </div>
-        </Reveal>
-
-        {/* Timeline 2017–2026 (animasi perjalanan) */}
-        <section className="mt-16">
-          <Reveal className="text-center">
-            <p className="text-eyebrow text-gold-600">
-              {t("Perjalanan Kami", "Our Journey")}
-            </p>
-            <h2 className="text-section mt-2 text-gold-900">
-              {t("Tonggak Sejarah 2017–2026", "Milestones 2017–2026")}
-            </h2>
-          </Reveal>
-          <JourneyTimeline />
-        </section>
-
-        {/* Manajemen (Honest Placeholder tanpa nama fiktif) */}
-        <Reveal as="section" className="mt-6 rounded-[28px] border border-black/6 bg-surface-warm p-6 sm:p-8">
-          <div className="flex items-start gap-3.5">
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold-900 text-gold-400">
-              <Users className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div>
-              <h2 className="font-display text-2xl font-semibold text-gold-900">
-                {t("Tim & Manajemen", "Team & Leadership")}
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+      <div className="px-5 pb-16 sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          {/* Visi */}
+          <Reveal className="on-dark minang-pattern-dark mt-2 rounded-[32px] bg-gold-900 p-7 text-white sm:p-10">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div>
+                <p className="text-eyebrow text-gold-400">
+                  {t("Visi Merek", "Brand Vision")}
+                </p>
+                <p className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
+                  &ldquo;{siteConfig.tagline}&rdquo;
+                </p>
+              </div>
+              <p className="max-w-md text-sm leading-relaxed text-white/80">
                 {t(
-                  "Profil resmi pimpinan, foto tim dapur, dan struktur manajemen CV Kuliner Makmur Sejahtera akan ditampilkan di bagian ini setelah konfirmasi persetujuan publikasi aset dari pihak KATUJU.",
-                  "Official leadership profiles, kitchen team photography, and management structure of CV Kuliner Makmur Sejahtera will be published here once approved."
+                  "Menjadikan kuliner autentik Minangkabau mudah dinikmati kapan saja di rumah, perjalanan ibadah, bantuan kemanusiaan, hingga meja makan internasional.",
+                  "Making authentic Minangkabau cuisine effortless to enjoy at home, on pilgrim journeys, in humanitarian relief, and across global dining tables."
                 )}
               </p>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
 
-        <div className="mt-10 flex flex-wrap gap-3">
-          <PillLink href="/produk" variant="spice" size="lg">
-            {t("Jelajahi Katalog Produk", "Browse Product Catalog")}
-          </PillLink>
-          <PillLink href="/teknologi-mutu" variant="outline" size="lg">
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            <span>{t("Lihat Teknologi & Sertifikasi", "View Tech & Certifications")}</span>
-          </PillLink>
+          {/* Timeline 2017–2026 (animasi perjalanan) */}
+          <section className="mt-16">
+            <Reveal className="text-center">
+              <p className="text-eyebrow text-gold-600">
+                {t("Perjalanan Kami", "Our Journey")}
+              </p>
+              <h2 className="text-section mt-2 text-gold-900">
+                {t("Tonggak Sejarah 2017–2026", "Milestones 2017–2026")}
+              </h2>
+            </Reveal>
+            <JourneyTimeline />
+          </section>
+
+          {/* Manajemen (Honest Placeholder tanpa nama fiktif) */}
+          <Reveal as="section" className="mt-6 rounded-[28px] border border-black/6 bg-surface-warm p-6 sm:p-8">
+            <div className="flex items-start gap-3.5">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold-900 text-gold-400">
+                <Users className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <h2 className="font-display text-2xl font-semibold text-gold-900">
+                  {t("Tim & Manajemen", "Team & Leadership")}
+                </h2>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+                  {t(
+                    "Profil resmi pimpinan, foto tim dapur, dan struktur manajemen CV Kuliner Makmur Sejahtera akan ditampilkan di bagian ini setelah konfirmasi persetujuan publikasi aset dari pihak KATUJU.",
+                    "Official leadership profiles, kitchen team photography, and management structure of CV Kuliner Makmur Sejahtera will be published here once approved."
+                  )}
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          <div className="mt-10 flex flex-wrap gap-3">
+            <PillLink href="/produk" variant="spice" size="lg">
+              {t("Jelajahi Katalog Produk", "Browse Product Catalog")}
+            </PillLink>
+            <PillLink href="/teknologi-mutu" variant="outline" size="lg">
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              <span>{t("Lihat Teknologi & Sertifikasi", "View Tech & Certifications")}</span>
+            </PillLink>
+          </div>
         </div>
       </div>
-    </div>
     </>
   );
 }
