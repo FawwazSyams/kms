@@ -15,9 +15,9 @@ export const siteConfig = {
   email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "katuju@gmail.com",
   instagramHandle: "@katuju_id",
   instagramUrl: "https://instagram.com/katuju_id",
-  // Kanal marketplace toko utama (ganti saat link final diterima dari KATUJU)
+  // Kanal marketplace toko utama
   marketplaces: {
-    shopeeStoreUrl: process.env.NEXT_PUBLIC_SHOPEE_URL || "",
+    shopeeStoreUrl: process.env.NEXT_PUBLIC_SHOPEE_URL || "https://shopee.co.id/katujuindonesia",
   },
   // Aset hero & video profil (letakkan file real di public/images & public/video)
   media: {
